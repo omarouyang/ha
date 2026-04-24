@@ -1,0 +1,44 @@
+blueprint:
+  name: 傳感器狀態觸發指定場景
+  description: 當傳感器狀態發生改變時（例如從「有人」變為「无人」），自動啟動指定的場景。
+  domain: automation
+  input:
+    sensor_entity:
+      name: 觸發傳感器
+      description: 用來監聽狀態變化的傳感器 (例如：人體存在傳感器)
+      selector:
+        entity: {}
+    state_from:
+      name: 原始狀態 (From)
+      description: 狀態變化前的數值或文字 (預設：有人)
+      default: 有人
+      selector:
+        text: {}
+    state_to:
+      name: 目標狀態 (To)
+      description: 狀態變化後的數值或文字 (預設：无人)
+      default: 无人
+      selector:
+        text: {}
+    target_scene:
+      name: 要啟動的場景
+      description: 狀態達成時要執行的場景 (例如：廚房關燈)
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+trigger:
+  - trigger: state
+    entity_id: !input sensor_entity
+    from: !input state_from
+    to: !input state_to
+
+condition: []
+
+action:
+  - action: scene.turn_on
+    target:
+      entity_id: !input target_scene
+
+mode: single
