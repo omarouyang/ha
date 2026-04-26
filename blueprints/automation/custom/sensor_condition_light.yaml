@@ -1,0 +1,81 @@
+blueprint:
+  name: 傳感器觸發開燈 (帶條件判斷)
+  description: 當傳感器狀態改變（例如從「無人」變為「有人」），並符合特定條件（例如睡眠模式為關閉）時，開啟指定的燈光並設定亮度與色溫。
+  domain: automation
+  input:
+    trigger_sensor:
+      name: 觸發傳感器
+      description: 監聽狀態變化的傳感器 (例如：房間傳感器)
+      selector:
+        entity: {}
+    trigger_from:
+      name: 觸發原始狀態 (From)
+      description: 狀態變化前的數值或文字 (預設：無人)
+      default: 無人
+      selector:
+        text: {}
+    trigger_to:
+      name: 觸發目標狀態 (To)
+      description: 狀態變化後的數值或文字 (預設：有人)
+      default: 有人
+      selector:
+        text: {}
+    condition_switch:
+      name: 條件判斷實體
+      description: 需符合特定狀態才能執行的實體 (例如：睡眠模式開關)
+      selector:
+        entity: {}
+    condition_state:
+      name: 條件判斷狀態
+      description: 條件實體必須為此狀態才會執行開燈 (預設：off)
+      default: "off"
+      selector:
+        text: {}
+    target_light:
+      name: 目標燈光
+      description: 要開啟的燈光或燈光群組
+      selector:
+        entity:
+          filter:
+            - domain: light
+    light_kelvin:
+      name: 色溫 (Kelvin)
+      description: 燈光開啟時的色溫
+      default: 5000
+      selector:
+        number:
+          min: 2000
+          max: 6500
+          step: 100
+          mode: slider
+    light_brightness:
+      name: 亮度 (%)
+      description: 燈光開啟時的亮度百分比
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          mode: slider
+
+trigger:
+  - trigger: state
+    entity_id: !input trigger_sensor
+    from: !input trigger_from
+    to: !input trigger_to
+
+condition:
+  - condition: state
+    entity_id: !input condition_switch
+    state: !input condition_state
+
+action:
+  - action: light.turn_on
+    target:
+      entity_id: !input target_light
+    data:
+      kelvin: !input light_kelvin
+      brightness_pct: !input light_brightness
+
+mode: single
