@@ -1,6 +1,6 @@
 id: '1780836622237'
 alias: 工作區感應開燈
-description: 升級分時段護眼開燈：廚房開關右鍵單擊切換工作區燈；感應有人依時段套用白天／晚上閱讀亮度色溫，19:00 若開燈中自動切換
+description: 工作區手作固定明亮模式（全天候 100% / 5000K，不分早晚）：廚房開關右鍵單擊切換工作區燈；感應有人自動開啟 100% / 5000K
 triggers:
 - id: switch_click
   alias: 廚房開關右鍵單擊
@@ -19,14 +19,10 @@ triggers:
   - sensor.work
   from: 无人
   to: 有人
-- id: evening_shift
-  alias: 19:00 柔和切換為晚上護眼亮度色溫
-  trigger: time
-  at: '19:00:00'
 conditions: []
 actions:
 - choose:
-  - alias: 廚房開關右鍵單擊 → 切換工作區分時段護眼燈
+  - alias: 廚房開關右鍵單擊 → 切換工作區手作明亮燈（100% / 5000K）
     conditions:
     - condition: trigger
       id: switch_click
@@ -34,26 +30,19 @@ actions:
     - action: script.toggle_bedroom_light
       data:
         room: work
-  - alias: 感應有人 → 分時段護眼開燈
+  - alias: 感應有人 → 開啟工作區手作明亮燈（100% / 5000K）
     conditions:
     - condition: trigger
       id: occupied
     sequence:
-    - action: script.bedroom_reading_light_on
-      data:
-        target_light: light.work_group
-  - alias: 19:00 若工作區燈開著 → 轉為晚上護眼亮度色溫
-    conditions:
-    - condition: trigger
-      id: evening_shift
-    - condition: state
-      entity_id: light.work_group
-      state: 'on'
-    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.work_group
+    - delay: 00:00:02
     - action: light.turn_on
       target:
         entity_id: light.work_group
       data:
-        brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
-        color_temp_kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
+        brightness_pct: 100
+        color_temp_kelvin: 5000
 mode: restart
