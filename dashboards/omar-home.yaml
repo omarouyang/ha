@@ -1374,10 +1374,15 @@ views:
         close_on_click: false
       - type: tile
         entity: light.bath_group
-        name: 浴室燈組
-        features:
-        - type: light-brightness
-        - type: light-color-temp
+        name: 浴室燈光
+        icon: mdi:ceiling-light
+        color: amber
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1392,10 +1397,15 @@ views:
         close_on_click: false
       - type: tile
         entity: light.bath_door_group
-        name: 浴室門口燈組
-        features:
-        - type: light-brightness
-        - type: light-color-temp
+        name: 浴室門口燈光
+        icon: mdi:ceiling-light
+        color: amber
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
