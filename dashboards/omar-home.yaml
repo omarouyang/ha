@@ -882,18 +882,6 @@ views:
         entity: switch.dmaker_cn_921873682_p28_vertical_swing_p_2_7
         name: 客廳風扇上下擺風
         icon: mdi:arrow-up-down
-      - type: grid
-        columns: 2
-        square: false
-        cards:
-        - type: tile
-          entity: sensor.living
-          name: 客廳有人狀態
-          icon: mdi:motion-sensor
-        - type: tile
-          entity: sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
-          name: 客廳攝影機人數
-          icon: mdi:account-group
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1008,10 +996,6 @@ views:
         features:
         - type: fan-speed
         - type: fan-preset-modes
-      - type: tile
-        entity: sensor.room1
-        name: 主臥有人狀態
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1194,10 +1178,6 @@ views:
         features:
         - type: fan-speed
         - type: fan-preset-modes
-      - type: tile
-        entity: sensor.room2
-        name: 哥哥房間有人
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1380,10 +1360,6 @@ views:
         features:
         - type: fan-speed
         - type: fan-preset-modes
-      - type: tile
-        entity: sensor.room3
-        name: 弟弟房間有人
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1402,10 +1378,6 @@ views:
         features:
         - type: light-brightness
         - type: light-color-temp
-      - type: tile
-        entity: sensor.bath
-        name: 浴室有人狀態
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1424,10 +1396,6 @@ views:
         features:
         - type: light-brightness
         - type: light-color-temp
-      - type: tile
-        entity: sensor.bath_door
-        name: 浴室門口有人狀態
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1457,10 +1425,6 @@ views:
             room: work
         hold_action:
           action: more-info
-      - type: tile
-        entity: sensor.work
-        name: 工作區有人狀態
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1506,10 +1470,6 @@ views:
         - type: tile
           entity: sensor.ows_cn_829532754_s_temperature_p_2_3
           name: 毛巾架溫度
-      - type: tile
-        entity: sensor.kitchen
-        name: 廚房有人狀態
-        icon: mdi:motion-sensor
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
