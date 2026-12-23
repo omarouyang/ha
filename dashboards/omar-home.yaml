@@ -1523,18 +1523,11 @@ views:
         entity: sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021
         name: 大門門鎖狀態
         icon: mdi:lock
-      - type: grid
-        columns: 2
-        square: false
-        cards:
-        - type: tile
-          entity: input_boolean.home_away_mode
-          name: 全家出門狀態
-        - type: tile
-          entity: counter.doorbell_ring_count
-          name: 門鈴計數（點擊歸零）
-          tap_action:
-            action: perform-action
-            perform_action: counter.reset
-            target:
-              entity_id: counter.doorbell_ring_count
+      - type: tile
+        entity: counter.doorbell_ring_count
+        name: 門鈴計數（點擊歸零）
+        tap_action:
+          action: perform-action
+          perform_action: counter.reset
+          target:
+            entity_id: counter.doorbell_ring_count
