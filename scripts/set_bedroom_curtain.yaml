@@ -93,7 +93,7 @@ sequence:
       target:
         entity_id: '{{ day_cover }}'
       data:
-        position: 20
+        position: 80
   - alias: 停止窗簾
     conditions:
     - condition: template
