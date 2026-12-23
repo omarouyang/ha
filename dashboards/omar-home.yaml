@@ -9,6 +9,55 @@ views:
   - type: grid
     column_span: 2
     cards:
+    - type: conditional
+      grid_options:
+        columns: full
+      conditions:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006
+          state: 是
+        - condition: state
+          entity: sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123
+          state: 真
+      card:
+        type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123
+        tap_action:
+          action: navigate
+          navigation_path: '#kitchen'
+        custom_fields:
+          alert: "[[[\n  const sub = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+            \ === '是';\n  const drip = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123']\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
+            \ === '真';\n  const parts = [];\n  if (sub) parts.push('浸水');\n  if (drip)\
+            \ parts.push('上方滴水');\n  const txt = parts.length ? parts.join('＋') :\
+            \ '漏水';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\"\
+            >\n      <ha-icon icon=\"mdi:water-alert\" style=\"--mdc-icon-size:20px;color:#fef08a;\"\
+            ></ha-icon>\n      廚房偵測到${txt}！\n    </span>\n    <span style=\"font-size:12px;opacity:0.92;white-space:nowrap;\"\
+            >點擊查看 →</span>\n  </div>`;\n]]]"
+        styles:
+          card:
+          - padding: 11px 14px
+          - border-radius: 14px
+          - background: 'linear-gradient(135deg, #ef4444, #b91c1c)'
+          - border: '1.5px solid #fca5a5'
+          - box-shadow: 0 0 18px rgba(239, 68, 68, 0.7)
+          - cursor: pointer
+          grid:
+          - grid-template-areas: '"alert"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            alert:
+            - width: 100%
     - type: custom:button-card
       show_icon: false
       show_name: false
@@ -143,14 +192,29 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
-              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''rgba(220, 38, 38, 0.96)''; return (entity && entity.state
+              === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255, 255,
+              0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
-              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
-              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''1.5px solid #fca5a5''; return (entity && entity.state
+              === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23, 42,
+              0.14)''; ]]]'
+          - box-shadow: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''0 0 18px rgba(239, 68, 68, 0.85)''; return (entity
+              && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)''
+              : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -166,8 +230,12 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
-              ''#1e293b''; ]]]'
+          - color: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''#ffffff''; return (entity && entity.state ===
+              ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -179,13 +247,22 @@ views:
             - align-items: center
         triggers_update:
         - sensor.kitchen
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.kitchen'] && states['sensor.kitchen'].state\
-            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
-            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+          occ: "[[[\n  const leak = ((states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+            \ === '是') || (states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123']\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
+            \ === '真'));\n  const occ = states['sensor.kitchen'] && states['sensor.kitchen'].state\
+            \ === '有人';\n  const leakHtml = leak ? `<span style=\"display:inline-flex;align-items:center;color:#fef08a;\"\
+            ><ha-icon icon=\"mdi:water-alert\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
+            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
+            \    : (leak ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
             ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`;\n]]]"
+            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
+            >${leakHtml}${occHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: light.room3_group
         name: 弟弟房
@@ -1949,6 +2026,73 @@ views:
         - type: tile
           entity: sensor.ows_cn_829532754_s_temperature_p_2_3
           name: 毛巾架溫度
+      - type: custom:button-card
+        entity: sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003
+        - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004
+        tap_action:
+          action: more-info
+        custom_fields:
+          info: "[[[\n  const sub = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+            \ === '是';\n  const drip = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123']\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
+            \ === '真';\n  const leak = sub || drip;\n  const bat = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003']\
+            \ ? states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003'].state\
+            \ : '--';\n  const batNum = parseInt(bat, 10);\n  const batLow = !isNaN(batNum)\
+            \ && batNum < 20;\n  const comm = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004']\
+            \ ? states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004'].state\
+            \ : '';\n  const offline = !states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
+            \ || states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+            \ === 'unavailable';\n  const icon = leak ? 'mdi:water-alert' : 'mdi:water-check';\n\
+            \  const iconBg = leak ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.16)';\n\
+            \  const iconColor = leak ? '#f87171' : '#10b981';\n  const statusTxt\
+            \ = leak\n    ? ('警告：偵測到' + [sub ? '浸水' : '', drip ? '上方滴水' : ''].filter(Boolean).join('＋'))\n\
+            \    : (offline ? '裝置離線' : '正常（無浸水・無滴水）');\n  const statusColor = leak\
+            \ ? '#fca5a5' : (offline ? '#f59e0b' : 'var(--secondary-text-color)');\n\
+            \  const batColor = batLow ? '#f87171' : '#10b981';\n  return `<div style=\"\
+            display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:center;gap:10px;min-width:0;\"\
+            >\n      <span style=\"display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${iconBg};color:${iconColor};flex-shrink:0;\"\
+            >\n        <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;\"></ha-icon>\n\
+            \      </span>\n      <div style=\"display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;\"\
+            >\n        <span style=\"font-size:14px;font-weight:600;color:var(--primary-text-color);\"\
+            >廚房水浸衛士</span>\n        <span style=\"font-size:12px;color:${statusColor};font-weight:${leak\
+            \ ? '700' : '400'};\">${statusTxt}</span>\n      </div>\n    </div>\n\
+            \    <span style=\"display:inline-flex;align-items:center;gap:3px;padding:3px\
+            \ 8px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:12px;font-weight:600;color:${batColor};white-space:nowrap;\"\
+            >\n      <ha-icon icon=\"${batLow ? 'mdi:battery-alert' : 'mdi:battery'}\"\
+            \ style=\"--mdc-icon-size:14px;\"></ha-icon>${bat}%\n    </span>\n  </div>`;\n\
+            ]]]"
+        styles:
+          card:
+          - padding: 10px 12px
+          - border-radius: 12px
+          - cursor: pointer
+          - border: '[[[ const leak = (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''); return leak ? ''1.5px solid #ef4444'' : ''1px solid var(--divider-color,
+              rgba(255,255,255,0.08))''; ]]]'
+          - background: '[[[ const leak = (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''); return leak ? ''rgba(239, 68, 68, 0.14)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          grid:
+          - grid-template-areas: '"info"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            info:
+            - width: 100%
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
