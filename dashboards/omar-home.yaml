@@ -250,17 +250,27 @@ views:
         triggers_update:
         - sensor.room3
         - switch.room3_sleep
+        - fan.dmaker_cn_921994209_p28_s_2
+        - humidifier.xiaomi_cn_742320603_13l
         custom_fields:
           occ: "[[[\n  const sleeping = (states['switch.room3_sleep'] && states['switch.room3_sleep'].state\
             \ === 'on');\n  const occ = states['sensor.room3'] && states['sensor.room3'].state\
-            \ === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            \ === '有人';\n  const fanOn = states['fan.dmaker_cn_921994209_p28_s_2']\
+            \ && states['fan.dmaker_cn_921994209_p28_s_2'].state === 'on';\n  const\
+            \ humOn = states['humidifier.xiaomi_cn_742320603_13l'] && states['humidifier.xiaomi_cn_742320603_13l'].state\
+            \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
             ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
             \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
             ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
             \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
             ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
-            >${sleepHtml}${occHtml}</span>`;\n]]]"
+            ></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"\
+            ></ha-icon></span>` : '';\n  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#93c5fd' : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"\
+            --mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
+            display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
+            ]]]"
       - type: custom:button-card
         entity: script.call_younger_brother
         icon: mdi:bullhorn
@@ -360,17 +370,27 @@ views:
         triggers_update:
         - sensor.room2
         - switch.room2_sleep
+        - fan.dmaker_cn_921873818_p28_s_2
+        - humidifier.xiaomi_cn_742298833_13l
         custom_fields:
           occ: "[[[\n  const sleeping = (states['switch.room2_sleep'] && states['switch.room2_sleep'].state\
             \ === 'on');\n  const occ = states['sensor.room2'] && states['sensor.room2'].state\
-            \ === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            \ === '有人';\n  const fanOn = states['fan.dmaker_cn_921873818_p28_s_2']\
+            \ && states['fan.dmaker_cn_921873818_p28_s_2'].state === 'on';\n  const\
+            \ humOn = states['humidifier.xiaomi_cn_742298833_13l'] && states['humidifier.xiaomi_cn_742298833_13l'].state\
+            \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
             ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
             \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
             ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
             \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
             ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
-            >${sleepHtml}${occHtml}</span>`;\n]]]"
+            ></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"\
+            ></ha-icon></span>` : '';\n  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#93c5fd' : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"\
+            --mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
+            display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
+            ]]]"
       - type: custom:button-card
         entity: script.call_brother
         icon: mdi:bullhorn
@@ -652,18 +672,23 @@ views:
         triggers_update:
         - sensor.living
         - sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
+        - fan.dmaker_cn_921873682_p28_s_2
         custom_fields:
           occ: "[[[\n  const occ = states['sensor.living'] && states['sensor.living'].state\
             \ === '有人';\n  const raw = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
             \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state,\
-            \ 10) : 0;\n  const cnt = isNaN(raw) ? 0 : raw;\n  if (occ || cnt > 0)\
-            \ {\n    const num = cnt > 0 ? `<span style=\"margin-left:1px;font-weight:700;\"\
-            >${cnt}</span>` : '';\n    return `<span style=\"display:inline-flex;align-items:center;background:#10b981;color:#fff;border-radius:999px;padding:1px\
+            \ 10) : 0;\n  const cnt = isNaN(raw) ? 0 : raw;\n  const fanOn = states['fan.dmaker_cn_921873682_p28_s_2']\
+            \ && states['fan.dmaker_cn_921873682_p28_s_2'].state === 'on';\n  const\
+            \ occHtml = (occ || cnt > 0)\n    ? `<span style=\"display:inline-flex;align-items:center;background:#10b981;color:#fff;border-radius:999px;padding:1px\
             \ 5px;font-size:11px;line-height:14px;\"><ha-icon icon=\"mdi:account\"\
-            \ style=\"--mdc-icon-size:12px;\"></ha-icon>${num}</span>`;\n  }\n  return\
+            \ style=\"--mdc-icon-size:12px;\"></ha-icon>${cnt > 0 ? `<span style=\"\
+            margin-left:1px;font-weight:700;\">${cnt}</span>` : ''}</span>`\n    :\
             \ `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
             ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`;\n]]]"
+            ></ha-icon></span>`;\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:#0891b2;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>`\
+            \ : '';\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
+            >${occHtml}${fanHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: light.room1_group
         name: 主臥
@@ -733,18 +758,28 @@ views:
         - sensor.room1
         - switch.room1_sleep
         - input_select.room1_mode
+        - fan.dmaker_cn_921873813_p28_s_2
+        - humidifier.xiaomi_cn_742059730_13l
         custom_fields:
           occ: "[[[\n  const sleeping = ((states['switch.room1_sleep'] && states['switch.room1_sleep'].state\
             \ === 'on') || (states['input_select.room1_mode'] && states['input_select.room1_mode'].state\
             \ === '睡眠'));\n  const occ = states['sensor.room1'] && states['sensor.room1'].state\
-            \ === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            \ === '有人';\n  const fanOn = states['fan.dmaker_cn_921873813_p28_s_2']\
+            \ && states['fan.dmaker_cn_921873813_p28_s_2'].state === 'on';\n  const\
+            \ humOn = states['humidifier.xiaomi_cn_742059730_13l'] && states['humidifier.xiaomi_cn_742059730_13l'].state\
+            \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
             ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
             \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
             ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
             \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
             ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
-            >${sleepHtml}${occHtml}</span>`;\n]]]"
+            ></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"\
+            ></ha-icon></span>` : '';\n  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#93c5fd' : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"\
+            --mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
+            display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
+            ]]]"
       - type: custom:button-card
         entity: switch.xiaomi_cn_710439292_86v1_on_p_12_1
         name: 前陽台
@@ -794,6 +829,207 @@ views:
           - text-overflow: clip
           - padding: '0'
           - justify-self: center
+    - type: horizontal-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - fan.dmaker_cn_921873813_p28_s_2
+        - humidifier.xiaomi_cn_742059730_13l
+        tap_action:
+          action: navigate
+          navigation_path: '#room1'
+        custom_fields:
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873813_p28_s_2'];\n \
+            \ const hum = states['humidifier.xiaomi_cn_742059730_13l'];\n  const fanOn\
+            \ = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n\
+            \  const curHum = hum && hum.attributes && hum.attributes.current_humidity\
+            \ != null ? hum.attributes.current_humidity : null;\n  const humTxt =\
+            \ curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !==\
+            \ null && curHum >= 65 ? '#f59e0b' : 'var(--secondary-text-color)';\n\
+            \  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n\
+            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
+            \  const humBadge = humOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
+            >主臥</span>\n      <span style=\"font-size:11px;font-weight:600;color:${humColor};\"\
+            >${humTxt}</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
+            >\n      ${fanBadge}${humBadge}\n    </div>\n  </div>`;\n]]]"
+        styles:
+          card:
+          - padding: 7px 4px
+          - border-radius: 12px
+          - cursor: pointer
+          - border: '[[[ return ((states[''fan.dmaker_cn_921873813_p28_s_2''] && states[''fan.dmaker_cn_921873813_p28_s_2''].state
+              === ''on'') || (states[''humidifier.xiaomi_cn_742059730_13l''] && states[''humidifier.xiaomi_cn_742059730_13l''].state
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
+              rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921873813_p28_s_2'']
+              && states[''fan.dmaker_cn_921873813_p28_s_2''].state === ''on'') ||
+              (states[''humidifier.xiaomi_cn_742059730_13l''] && states[''humidifier.xiaomi_cn_742059730_13l''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          grid:
+          - grid-template-areas: '"tile"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            tile:
+            - width: 100%
+      - type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - fan.dmaker_cn_921873818_p28_s_2
+        - humidifier.xiaomi_cn_742298833_13l
+        tap_action:
+          action: navigate
+          navigation_path: '#room2'
+        custom_fields:
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873818_p28_s_2'];\n \
+            \ const hum = states['humidifier.xiaomi_cn_742298833_13l'];\n  const fanOn\
+            \ = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n\
+            \  const curHum = hum && hum.attributes && hum.attributes.current_humidity\
+            \ != null ? hum.attributes.current_humidity : null;\n  const humTxt =\
+            \ curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !==\
+            \ null && curHum >= 65 ? '#f59e0b' : 'var(--secondary-text-color)';\n\
+            \  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n\
+            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
+            \  const humBadge = humOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
+            >哥哥</span>\n      <span style=\"font-size:11px;font-weight:600;color:${humColor};\"\
+            >${humTxt}</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
+            >\n      ${fanBadge}${humBadge}\n    </div>\n  </div>`;\n]]]"
+        styles:
+          card:
+          - padding: 7px 4px
+          - border-radius: 12px
+          - cursor: pointer
+          - border: '[[[ return ((states[''fan.dmaker_cn_921873818_p28_s_2''] && states[''fan.dmaker_cn_921873818_p28_s_2''].state
+              === ''on'') || (states[''humidifier.xiaomi_cn_742298833_13l''] && states[''humidifier.xiaomi_cn_742298833_13l''].state
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
+              rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921873818_p28_s_2'']
+              && states[''fan.dmaker_cn_921873818_p28_s_2''].state === ''on'') ||
+              (states[''humidifier.xiaomi_cn_742298833_13l''] && states[''humidifier.xiaomi_cn_742298833_13l''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          grid:
+          - grid-template-areas: '"tile"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            tile:
+            - width: 100%
+      - type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - fan.dmaker_cn_921994209_p28_s_2
+        - humidifier.xiaomi_cn_742320603_13l
+        tap_action:
+          action: navigate
+          navigation_path: '#room3'
+        custom_fields:
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921994209_p28_s_2'];\n \
+            \ const hum = states['humidifier.xiaomi_cn_742320603_13l'];\n  const fanOn\
+            \ = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n\
+            \  const curHum = hum && hum.attributes && hum.attributes.current_humidity\
+            \ != null ? hum.attributes.current_humidity : null;\n  const humTxt =\
+            \ curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !==\
+            \ null && curHum >= 65 ? '#f59e0b' : 'var(--secondary-text-color)';\n\
+            \  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n\
+            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
+            \  const humBadge = humOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
+            >弟弟</span>\n      <span style=\"font-size:11px;font-weight:600;color:${humColor};\"\
+            >${humTxt}</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
+            >\n      ${fanBadge}${humBadge}\n    </div>\n  </div>`;\n]]]"
+        styles:
+          card:
+          - padding: 7px 4px
+          - border-radius: 12px
+          - cursor: pointer
+          - border: '[[[ return ((states[''fan.dmaker_cn_921994209_p28_s_2''] && states[''fan.dmaker_cn_921994209_p28_s_2''].state
+              === ''on'') || (states[''humidifier.xiaomi_cn_742320603_13l''] && states[''humidifier.xiaomi_cn_742320603_13l''].state
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
+              rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921994209_p28_s_2'']
+              && states[''fan.dmaker_cn_921994209_p28_s_2''].state === ''on'') ||
+              (states[''humidifier.xiaomi_cn_742320603_13l''] && states[''humidifier.xiaomi_cn_742320603_13l''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          grid:
+          - grid-template-areas: '"tile"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            tile:
+            - width: 100%
+      - type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - fan.dmaker_cn_921873682_p28_s_2
+        tap_action:
+          action: navigate
+          navigation_path: '#living'
+        custom_fields:
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873682_p28_s_2'];\n \
+            \ const fanOn = fan && fan.state === 'on';\n  const pct = fanOn && fan.attributes\
+            \ && fan.attributes.percentage != null ? `${fan.attributes.percentage}%`\
+            \ : '';\n  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;gap:3px;height:22px;padding:0\
+            \ 7px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;font-size:11px;font-weight:600;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon>${pct}</span>`\n\
+            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
+            \  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
+            >客廳</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
+            >\n      ${fanBadge}\n    </div>\n  </div>`;\n]]]"
+        styles:
+          card:
+          - padding: 7px 4px
+          - border-radius: 12px
+          - cursor: pointer
+          - border: '[[[ return ((states[''fan.dmaker_cn_921873682_p28_s_2''] && states[''fan.dmaker_cn_921873682_p28_s_2''].state
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
+              rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921873682_p28_s_2'']
+              && states[''fan.dmaker_cn_921873682_p28_s_2''].state === ''on'')) ?
+              ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background, var(--card-background-color))'';
+              ]]]'
+          grid:
+          - grid-template-areas: '"tile"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            tile:
+            - width: 100%
     - type: custom:button-card
       entity: input_boolean.home_away_mode
       show_icon: false
