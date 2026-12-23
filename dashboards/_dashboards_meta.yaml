@@ -16,6 +16,6 @@
   url_path: omar-home
   title: 歐馬的家
   icon: mdi:floor-plan
-  show_in_sidebar: true
+  show_in_sidebar: false
   require_admin: false
   mode: storage

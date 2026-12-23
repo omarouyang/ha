@@ -32,25 +32,31 @@ views:
       grid_options:
         columns: full
       custom_fields:
-        summary: "[[[\n  const rooms = [['sensor.living', '客廳'], ['sensor.work', '工作區'], ['sensor.kitchen', '廚房'], ['sensor.room1',\
-          \ '主臥'], ['sensor.room2', '哥哥房'], ['sensor.room3', '弟弟房'], ['sensor.bath', '浴室'], ['sensor.bath_door', '浴室門口']];\n\
-          \  const sleeps = [['switch.room1_sleep', '主臥'], ['switch.room2_sleep', '哥哥房'], ['switch.room3_sleep', '弟弟房']];\n\
-          \  const active = rooms.filter(([e]) => states[e] && states[e].state === '有人').map(([, n]) => n);\n  const sleeping\
-          \ = sleeps.filter(([e, n]) => (states[e] && states[e].state === 'on') || (n === '主臥' && states['input_select.room1_mode']\
-          \ && states['input_select.room1_mode'].state === '睡眠')).map(([, n]) => n);\n  const rawCnt = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
-          \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state, 10) : 0;\n  const camCnt\
-          \ = isNaN(rawCnt) ? 0 : rawCnt;\n  const leftHtml = active.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:5px;color:#059669;font-weight:600;\"\
-          ><ha-icon icon=\"mdi:account-check\" style=\"--mdc-icon-size:18px;color:#10b981;\"></ha-icon>有人 (${active.length}區)：<span\
-          \ style=\"color:var(--primary-text-color);font-weight:500;\">${active.join('、')}</span></span>`\n    : `<span style=\"\
-          display:inline-flex;align-items:center;gap:5px;color:var(--secondary-text-color);\"><ha-icon icon=\"mdi:home-outline\"\
-          \ style=\"--mdc-icon-size:18px;\"></ha-icon>目前全屋感應無人</span>`;\n  const sleepBadge = sleeping.length > 0\n    ? `<span\
-          \ style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(99,102,241,0.18);color:#818cf8;border-radius:999px;padding:2px\
-          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:14px;\"\
-          ></ha-icon>睡眠：${sleeping.join('、')}</span>`\n    : '';\n  const camBadge = `<span style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);color:#059669;border-radius:999px;padding:2px\
-          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"mdi:cctv\" style=\"--mdc-icon-size:14px;\"\
-          ></ha-icon>客廳 ${camCnt} 人</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;font-size:13px;\"\
-          >${leftHtml}<span style=\"display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;\">${sleepBadge}${camBadge}</span></div>`;\n\
-          ]]]"
+        summary: "[[[\n  const rooms = [['sensor.living', '客廳'], ['sensor.work', '工作區'],\
+          \ ['sensor.kitchen', '廚房'], ['sensor.room1', '主臥'], ['sensor.room2', '哥哥房'],\
+          \ ['sensor.room3', '弟弟房'], ['sensor.bath', '浴室'], ['sensor.bath_door', '浴室門口']];\n\
+          \  const sleeps = [['switch.room1_sleep', '主臥'], ['switch.room2_sleep',\
+          \ '哥哥房'], ['switch.room3_sleep', '弟弟房']];\n  const active = rooms.filter(([e])\
+          \ => states[e] && states[e].state === '有人').map(([, n]) => n);\n  const\
+          \ sleeping = sleeps.filter(([e, n]) => (states[e] && states[e].state ===\
+          \ 'on') || (n === '主臥' && states['input_select.room1_mode'] && states['input_select.room1_mode'].state\
+          \ === '睡眠')).map(([, n]) => n);\n  const rawCnt = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
+          \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state,\
+          \ 10) : 0;\n  const camCnt = isNaN(rawCnt) ? 0 : rawCnt;\n  const leftHtml\
+          \ = active.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:5px;color:#059669;font-weight:600;\"\
+          ><ha-icon icon=\"mdi:account-check\" style=\"--mdc-icon-size:18px;color:#10b981;\"\
+          ></ha-icon>有人 (${active.length}區)：<span style=\"color:var(--primary-text-color);font-weight:500;\"\
+          >${active.join('、')}</span></span>`\n    : `<span style=\"display:inline-flex;align-items:center;gap:5px;color:var(--secondary-text-color);\"\
+          ><ha-icon icon=\"mdi:home-outline\" style=\"--mdc-icon-size:18px;\"></ha-icon>目前全屋感應無人</span>`;\n\
+          \  const sleepBadge = sleeping.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(99,102,241,0.18);color:#818cf8;border-radius:999px;padding:2px\
+          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"\
+          mdi:weather-night\" style=\"--mdc-icon-size:14px;\"></ha-icon>睡眠：${sleeping.join('、')}</span>`\n\
+          \    : '';\n  const camBadge = `<span style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);color:#059669;border-radius:999px;padding:2px\
+          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"\
+          mdi:cctv\" style=\"--mdc-icon-size:14px;\"></ha-icon>客廳 ${camCnt} 人</span>`;\n\
+          \  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;font-size:13px;\"\
+          >${leftHtml}<span style=\"display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;\"\
+          >${sleepBadge}${camBadge}</span></div>`;\n]]]"
       styles:
         card:
         - padding: 10px 14px
@@ -88,14 +94,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -110,7 +116,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -136,14 +143,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -159,7 +166,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -172,11 +180,12 @@ views:
         triggers_update:
         - sensor.kitchen
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.kitchen'] && states['sensor.kitchen'].state === '有人';\n  if (occ) {\n  \
-            \  return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
-            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.kitchen'] && states['sensor.kitchen'].state\
+            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
+            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.room3_group
         name: 弟弟房
@@ -197,17 +206,20 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return
-              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
-              ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
+              === ''on'')) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state
+              === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255,
+              255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return ''1.5px
-              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
-              rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return
-              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
-              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
+              === ''on'')) return ''1.5px solid #818cf8''; if (entity && entity.state
+              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15,
+              23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
+              === ''on'')) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity
+              && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)'';
+              return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -223,8 +235,9 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return ''#ffffff'';
-              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
+              === ''on'')) return ''#ffffff''; if (entity && entity.state === ''on'')
+              return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -238,13 +251,15 @@ views:
         - sensor.room3
         - switch.room3_sleep
         custom_fields:
-          occ: "[[[\n  const sleeping = (states['switch.room3_sleep'] && states['switch.room3_sleep'].state === 'on');\n \
-            \ const occ = states['sensor.room3'] && states['sensor.room3'].state === '有人';\n  const sleepHtml = sleeping ?\
-            \ `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"\
-            --mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
-            \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
+          occ: "[[[\n  const sleeping = (states['switch.room3_sleep'] && states['switch.room3_sleep'].state\
+            \ === 'on');\n  const occ = states['sensor.room3'] && states['sensor.room3'].state\
+            \ === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
+            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
+            \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
             >${sleepHtml}${occHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: script.call_younger_brother
@@ -301,17 +316,20 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return
-              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
-              ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
+              === ''on'')) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state
+              === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255,
+              255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return ''1.5px
-              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
-              rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return
-              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
-              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
+              === ''on'')) return ''1.5px solid #818cf8''; if (entity && entity.state
+              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15,
+              23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
+              === ''on'')) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity
+              && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)'';
+              return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -327,8 +345,9 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return ''#ffffff'';
-              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
+              === ''on'')) return ''#ffffff''; if (entity && entity.state === ''on'')
+              return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -342,13 +361,15 @@ views:
         - sensor.room2
         - switch.room2_sleep
         custom_fields:
-          occ: "[[[\n  const sleeping = (states['switch.room2_sleep'] && states['switch.room2_sleep'].state === 'on');\n \
-            \ const occ = states['sensor.room2'] && states['sensor.room2'].state === '有人';\n  const sleepHtml = sleeping ?\
-            \ `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"\
-            --mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
-            \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
+          occ: "[[[\n  const sleeping = (states['switch.room2_sleep'] && states['switch.room2_sleep'].state\
+            \ === 'on');\n  const occ = states['sensor.room2'] && states['sensor.room2'].state\
+            \ === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
+            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
+            \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
             >${sleepHtml}${occHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: script.call_brother
@@ -405,14 +426,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -428,7 +449,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -441,11 +463,12 @@ views:
         triggers_update:
         - sensor.bath_door
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.bath_door'] && states['sensor.bath_door'].state === '有人';\n  if (occ) {\n\
-            \    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
-            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.bath_door'] && states['sensor.bath_door'].state\
+            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
+            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.bath_group
         name: 浴室
@@ -466,14 +489,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -489,7 +512,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -502,11 +526,12 @@ views:
         triggers_update:
         - sensor.bath
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.bath'] && states['sensor.bath'].state === '有人';\n  if (occ) {\n    return\
-            \ `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
-            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.bath'] && states['sensor.bath'].state\
+            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
+            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.work_group
         name: 工作區
@@ -527,14 +552,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -550,7 +575,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -563,11 +589,12 @@ views:
         triggers_update:
         - sensor.work
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.work'] && states['sensor.work'].state === '有人';\n  if (occ) {\n    return\
-            \ `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
-            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.work'] && states['sensor.work'].state\
+            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
+            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.living_group
         name: 客廳
@@ -588,14 +615,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -611,7 +638,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -625,13 +653,17 @@ views:
         - sensor.living
         - sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.living'] && states['sensor.living'].state === '有人';\n  const raw = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
-            \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state, 10) : 0;\n  const cnt\
-            \ = isNaN(raw) ? 0 : raw;\n  if (occ || cnt > 0) {\n    const num = cnt > 0 ? `<span style=\"margin-left:1px;font-weight:700;\"\
+          occ: "[[[\n  const occ = states['sensor.living'] && states['sensor.living'].state\
+            \ === '有人';\n  const raw = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
+            \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state,\
+            \ 10) : 0;\n  const cnt = isNaN(raw) ? 0 : raw;\n  if (occ || cnt > 0)\
+            \ {\n    const num = cnt > 0 ? `<span style=\"margin-left:1px;font-weight:700;\"\
             >${cnt}</span>` : '';\n    return `<span style=\"display:inline-flex;align-items:center;background:#10b981;color:#fff;border-radius:999px;padding:1px\
-            \ 5px;font-size:11px;line-height:14px;\"><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon>${num}</span>`;\n\
-            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"\
-            mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
+            \ 5px;font-size:11px;line-height:14px;\"><ha-icon icon=\"mdi:account\"\
+            \ style=\"--mdc-icon-size:12px;\"></ha-icon>${num}</span>`;\n  }\n  return\
+            \ `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.room1_group
         name: 主臥
@@ -652,18 +684,23 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''rgba(67, 56, 202, 0.93)''; if (entity &&
-              entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
+              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
+              === ''睡眠''))) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state
+              === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255,
+              255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''1.5px solid #818cf8''; if (entity && entity.state
-              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if
-              (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)''; return ''0 3px 10px rgba(0,
-              0, 0, 0.18)''; ]]]'
+          - border: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
+              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
+              === ''睡眠''))) return ''1.5px solid #818cf8''; if (entity && entity.state
+              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15,
+              23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
+              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
+              === ''睡眠''))) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity
+              && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)'';
+              return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -679,9 +716,10 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''#ffffff''; if (entity && entity.state ===
-              ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
+              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
+              === ''睡眠''))) return ''#ffffff''; if (entity && entity.state === ''on'')
+              return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -696,14 +734,16 @@ views:
         - switch.room1_sleep
         - input_select.room1_mode
         custom_fields:
-          occ: "[[[\n  const sleeping = ((states['switch.room1_sleep'] && states['switch.room1_sleep'].state === 'on') ||\
-            \ (states['input_select.room1_mode'] && states['input_select.room1_mode'].state === '睡眠'));\n  const occ = states['sensor.room1']\
-            \ && states['sensor.room1'].state === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
-            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml\
-            \ = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
-            \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
-            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
+          occ: "[[[\n  const sleeping = ((states['switch.room1_sleep'] && states['switch.room1_sleep'].state\
+            \ === 'on') || (states['input_select.room1_mode'] && states['input_select.room1_mode'].state\
+            \ === '睡眠'));\n  const occ = states['sensor.room1'] && states['sensor.room1'].state\
+            \ === '有人';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
+            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
+            \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
+            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
+            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
             >${sleepHtml}${occHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: switch.xiaomi_cn_710439292_86v1_on_p_12_1
@@ -725,14 +765,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
-              255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
+              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
-              42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
-              10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
+              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
+              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -747,7 +787,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
+              ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -773,14 +814,16 @@ views:
         target:
           entity_id: input_boolean.home_away_mode
       custom_fields:
-        bar: "[[[\n  const away = entity && entity.state === 'on';\n  const leftHtml = away\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;\"\
-          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#fff;\"></ha-icon>全家已出門（啟動中）</span>`\n\
-          \    : `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
-          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#ef4444;\"></ha-icon>全家已出門</span>`;\n\
-          \  const rightHtml = away\n    ? `<span style=\"font-size:12px;color:rgba(255,255,255,0.9);\">返家自動開燈 · 長按解除</span>`\n\
-          \    : `<span style=\"font-size:12px;color:var(--secondary-text-color);\">點擊執行關燈並標記出門</span>`;\n  return `<div style=\"\
-          display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\">${leftHtml}${rightHtml}</div>`;\n\
-          ]]]"
+        bar: "[[[\n  const away = entity && entity.state === 'on';\n  const leftHtml\
+          \ = away\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;\"\
+          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#fff;\"\
+          ></ha-icon>全家已出門（啟動中）</span>`\n    : `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
+          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#ef4444;\"\
+          ></ha-icon>全家已出門</span>`;\n  const rightHtml = away\n    ? `<span style=\"\
+          font-size:12px;color:rgba(255,255,255,0.9);\">返家自動開燈 · 長按解除</span>`\n  \
+          \  : `<span style=\"font-size:12px;color:var(--secondary-text-color);\"\
+          >點擊執行關燈並標記出門</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\"\
+          >${leftHtml}${rightHtml}</div>`;\n]]]"
       styles:
         card:
         - padding: 12px 16px
@@ -1721,3 +1764,7 @@ views:
           perform_action: counter.reset
           target:
             entity_id: counter.doorbell_ring_count
+kiosk_mode:
+  non_admin_settings:
+    hide_sidebar: true
+    hide_header: true
