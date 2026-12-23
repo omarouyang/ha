@@ -1,19 +1,8 @@
 id: migrated_bath_door_light
 alias: 浴室門口 | 燈光
-description: 從米家「浴室門口 | 燈光」搬移；開關 3 鍵切換燈組，並依 06:00/08:00/16:00/21:00 時段與開燈時自動套用亮度色溫變數
+description: 中央走道常駐分時段調光（已解除浴室門口開關誤觸）：06:00 早上(40%/4000K)、08:00 白天(50%/4800K)、16:00 晚上(40%/4000K)、22:00 夜間(1%/2700K)；夜間 22:00-05:59
+  走過感應有人自動微亮至 10%/2700K，離開後降回 1%
 triggers:
-- id: switch_click
-  alias: 浴室門口開關左／中／右鍵單擊
-  trigger: state
-  entity_id:
-  - event.090615_cn_886789010_akult3_click_e_5_1
-  - event.090615_cn_886789010_akult3_click_e_6_1
-  - event.090615_cn_886789010_akult3_click_e_7_1
-  not_from:
-  - unavailable
-  not_to:
-  - unavailable
-  - unknown
 - id: schedule
   alias: 早上時段 06:00
   trigger: time
@@ -27,9 +16,9 @@ triggers:
   trigger: time
   at: '16:00:00'
 - id: schedule
-  alias: 夜間時段 21:00
+  alias: 夜間時段 22:00
   trigger: time
-  at: '21:00:00'
+  at: '22:00:00'
 - id: light_on
   alias: 浴室門口燈組開啟時套用當下時段參數
   trigger: state
@@ -37,35 +26,70 @@ triggers:
   - light.bath_door_group
   from: 'off'
   to: 'on'
-conditions: []
+- id: night_occupied
+  alias: 夜間感應有人 → 柔和提亮至 10%
+  trigger: state
+  entity_id:
+  - sensor.bath_door
+  from: 无人
+  to: 有人
+- id: night_unoccupied
+  alias: 夜間感應無人 → 恢復 1% 夜燈
+  trigger: state
+  entity_id:
+  - sensor.bath_door
+  from: 有人
+  to: 无人
+conditions:
+- condition: state
+  entity_id: light.bath_door_group
+  state: 'on'
 actions:
 - choose:
-  - alias: 開關單擊 → 切換開關燈
+  - alias: 夜間（22:00-05:59）感應有人 → 提亮至 10% / 2700K
     conditions:
     - condition: trigger
-      id: switch_click
+      id: night_occupied
+    - condition: time
+      after: '22:00:00'
+      before: 06:00:00
     sequence:
-    - action: light.toggle
+    - action: light.turn_on
       target:
         entity_id: light.bath_door_group
-  - alias: 時段切換或剛開燈（燈組開啟中）→ 套用對應時段亮度與色溫
+      data:
+        brightness_pct: 10
+        kelvin: '{{ states(''input_number.mi_kelvin_night'') | int(2700) }}'
+  - alias: 夜間（22:00-05:59）感應無人 → 恢復 1% / 2700K 夜燈
+    conditions:
+    - condition: trigger
+      id: night_unoccupied
+    - condition: time
+      after: '22:00:00'
+      before: 06:00:00
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.bath_door_group
+      data:
+        brightness_pct: '{{ states(''input_number.mi_brightness_night'') | int(1) }}'
+        kelvin: '{{ states(''input_number.mi_kelvin_night'') | int(2700) }}'
+  - alias: 時段切換或剛開燈 → 套用當下時段亮度與色溫
     conditions:
     - condition: trigger
       id:
       - schedule
       - light_on
-    - condition: state
-      entity_id: light.bath_door_group
-      state: 'on'
     sequence:
     - variables:
         hr: '{{ now().hour }}'
+        is_occ: '{{ is_state(''sensor.bath_door'', ''有人'') }}'
         target_brightness: '{% if 6 <= hr < 8 %}{{ states(''input_number.mi_brightness_morning'') | int(40) }}{% elif 8 <=
-          hr < 16 %}{{ states(''input_number.mi_brightness_day'') | int(50) }}{% elif 16 <= hr < 21 %}{{ states(''input_number.mi_brightness_evening'')
-          | int(40) }}{% else %}{{ states(''input_number.mi_brightness_night'') | int(1) }}{% endif %}'
+          hr < 16 %}{{ states(''input_number.mi_brightness_day'') | int(50) }}{% elif 16 <= hr < 22 %}{{ states(''input_number.mi_brightness_evening'')
+          | int(40) }}{% else %}{{ 10 if is_occ else (states(''input_number.mi_brightness_night'') | int(1)) }}{% endif %}'
         target_kelvin: '{% if 6 <= hr < 8 %}{{ states(''input_number.mi_kelvin_morning'') | int(4000) }}{% elif 8 <= hr <
-          16 %}{{ states(''input_number.mi_kelvin_day'') | int(5000) }}{% elif 16 <= hr < 21 %}{{ states(''input_number.mi_kelvin_evening'')
-          | int(4500) }}{% else %}{{ states(''input_number.mi_kelvin_night'') | int(3000) }}{% endif %}'
+          16 %}{{ states(''input_number.mi_kelvin_day'') | int(4800) }}{% elif 16 <= hr < 22 %}{{ states(''input_number.mi_kelvin_evening'')
+          | int(4000) }}{% else %}{{ states(''input_number.mi_kelvin_night'') | int(2700) }}{% endif %}'
     - action: light.turn_on
       target:
         entity_id: light.bath_door_group

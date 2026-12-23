@@ -765,13 +765,13 @@ views:
       - entity: input_number.mi_kelvin_day
         name: 白天 08:00-15:59 色溫
       - entity: input_number.mi_brightness_evening
-        name: 晚上 16:00-20:59 亮度
+        name: 晚上 16:00-21:59 亮度
       - entity: input_number.mi_kelvin_evening
-        name: 晚上 16:00-20:59 色溫
+        name: 晚上 16:00-21:59 色溫
       - entity: input_number.mi_brightness_night
-        name: 夜間 21:00-05:59 亮度
+        name: 夜間 22:00-05:59 亮度
       - entity: input_number.mi_kelvin_night
-        name: 夜間 21:00-05:59 色溫
+        name: 夜間 22:00-05:59 色溫
   - type: grid
     cards:
     - type: heading
