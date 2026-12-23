@@ -1,7 +1,19 @@
 id: migrated_living_light
 alias: 客廳 | 感應開關燈
-description: 從米家搬移並升級分時段護眼光：非電影模式時客廳有人依時段開燈、19:00 自動轉晚上護眼色溫；客廳＋工作區＋廚房皆無人時關燈，並於客廳關燈時自動解除電影模式標記
+description: 從米家搬移並升級分時段護眼光：貓跳台旁開關 3 鍵單擊切換客廳燈；非電影模式時客廳有人依時段開燈、19:00 自動轉晚上護眼色溫；客廳＋工作區＋廚房皆無人時關燈，並於客廳關燈時自動解除電影模式標記
 triggers:
+- id: switch_click
+  alias: 貓跳台旁開關左／中／右鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886764889_akult3_click_e_5_1
+  - event.090615_cn_886764889_akult3_click_e_6_1
+  - event.090615_cn_886764889_akult3_click_e_7_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
 - id: living_occupied
   alias: 客廳感應到有人
   trigger: state
@@ -32,6 +44,14 @@ triggers:
 conditions: []
 actions:
 - choose:
+  - alias: 貓跳台旁開關單擊 → 切換客廳分時段護眼燈（同時解除電影模式標記）
+    conditions:
+    - condition: trigger
+      id: switch_click
+    sequence:
+    - action: script.toggle_bedroom_light
+      data:
+        room: living
   - alias: 客廳有人且非電影模式 → 分時段護眼開燈
     conditions:
     - condition: trigger
