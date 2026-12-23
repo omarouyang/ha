@@ -35,6 +35,29 @@ sequence:
       - action: script.turn_on
         target:
           entity_id: script.room1_work
+  - alias: 客廳（開燈時順便清除客廳電影模式標記）
+    conditions:
+    - condition: template
+      value_template: '{{ room == ''living'' }}'
+    sequence:
+    - if:
+      - condition: state
+        entity_id: light.living_group
+        state: 'on'
+      then:
+      - action: light.turn_off
+        target:
+          entity_id: light.living_group
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.living_movie_mode_active
+      else:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.living_movie_mode_active
+      - action: script.bedroom_reading_light_on
+        data:
+          target_light: light.living_group
   default:
   - variables:
       room_map:

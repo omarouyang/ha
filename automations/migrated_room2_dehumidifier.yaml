@@ -1,6 +1,6 @@
 id: migrated_room2_dehumidifier
 alias: 哥哥房間 | 除濕機
-description: 從米家「哥哥房間 | 除濕機」搬移（統一除濕機樣板）；07:00-17:00 無人滿 10 分且非睡眠、濕度>60%自動開啟；有人滿 3 分或 17:00 自動關閉
+description: 從米家「哥哥房間 | 除濕機」搬移（統一除濕機樣板）；07:00-17:00 無人滿 10 分且非睡眠、濕度>60%自動開啟；有人滿 3 分或 17:00 自動關閉（含 07:00 補檢，避免 7 點前出門漏開）
 triggers:
 - id: unoccupied_10m
   alias: 房間無人持續 10 分鐘
@@ -10,6 +10,10 @@ triggers:
   from: 有人
   to: 无人
   for: 00:10:00
+- id: morning_0700
+  alias: 每天 07:00 補檢（若 7 點前已無人滿 10 分）
+  trigger: time
+  at: 07:00:00
 - id: occupied_3m
   alias: 房間有人持續 3 分鐘（180秒）
   trigger: state
@@ -39,6 +43,28 @@ actions:
     - condition: time
       after: 07:00:00
       before: '17:00:00'
+    - condition: state
+      entity_id: humidifier.xiaomi_cn_742298833_13l
+      state: 'off'
+    sequence:
+    - action: humidifier.turn_on
+      target:
+        entity_id: humidifier.xiaomi_cn_742298833_13l
+  - alias: 07:00 補檢：已無人滿 10 分且非睡眠、濕度 > 60% → 開啟除濕機
+    conditions:
+    - condition: trigger
+      id: morning_0700
+    - condition: state
+      entity_id: sensor.room2
+      state: 无人
+      for: 00:10:00
+    - condition: state
+      entity_id: switch.room2_sleep
+      state: 'off'
+    - condition: numeric_state
+      entity_id: humidifier.xiaomi_cn_742298833_13l
+      attribute: current_humidity
+      above: 60
     - condition: state
       entity_id: humidifier.xiaomi_cn_742298833_13l
       state: 'off'

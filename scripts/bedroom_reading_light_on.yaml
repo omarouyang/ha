@@ -26,4 +26,4 @@ sequence:
     entity_id: '{{ target_light }}'
   data:
     brightness_pct: '{{ target_brightness }}'
-    kelvin: '{{ target_kelvin }}'
+    color_temp_kelvin: '{{ target_kelvin }}'

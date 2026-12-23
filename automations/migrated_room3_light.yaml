@@ -133,7 +133,7 @@ actions:
         entity_id: light.room3_group
       data:
         brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
-        kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
+        color_temp_kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
   - alias: 每天 00:00 → 關燈
     conditions:
     - condition: trigger

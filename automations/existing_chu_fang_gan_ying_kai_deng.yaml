@@ -37,5 +37,5 @@ actions:
         entity_id: light.kitchen_group
       data:
         brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
-        kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
+        color_temp_kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
 mode: restart

@@ -23,4 +23,4 @@ sequence:
     entity_id: light.ftd_cn_1165482293_nomain_s_2
   data:
     brightness_pct: 1
-    kelvin: 4500
+    color_temp_kelvin: 4500

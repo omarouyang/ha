@@ -25,7 +25,7 @@ sequence:
         - light.ftd_cn_1129943717_nomain_s_2
       data:
         brightness_pct: 10
-        kelvin: 3000
+        color_temp_kelvin: 3000
   - alias: 分支 2：客廳風扇（直吹風、3檔/75%、關左右擺風、上下擺風 6 秒定位）
     sequence:
     - action: fan.turn_on

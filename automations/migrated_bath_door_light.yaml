@@ -59,7 +59,7 @@ actions:
         entity_id: light.bath_door_group
       data:
         brightness_pct: 10
-        kelvin: '{{ states(''input_number.mi_kelvin_night'') | int(2700) }}'
+        color_temp_kelvin: '{{ states(''input_number.mi_kelvin_night'') | int(2700) }}'
   - alias: 夜間（22:00-05:59）感應無人 → 恢復 1% / 2700K 夜燈
     conditions:
     - condition: trigger
@@ -73,7 +73,7 @@ actions:
         entity_id: light.bath_door_group
       data:
         brightness_pct: '{{ states(''input_number.mi_brightness_night'') | int(1) }}'
-        kelvin: '{{ states(''input_number.mi_kelvin_night'') | int(2700) }}'
+        color_temp_kelvin: '{{ states(''input_number.mi_kelvin_night'') | int(2700) }}'
   - alias: 時段切換或剛開燈 → 套用當下時段亮度與色溫
     conditions:
     - condition: trigger
@@ -95,5 +95,5 @@ actions:
         entity_id: light.bath_door_group
       data:
         brightness_pct: '{{ target_brightness }}'
-        kelvin: '{{ target_kelvin }}'
+        color_temp_kelvin: '{{ target_kelvin }}'
 mode: restart

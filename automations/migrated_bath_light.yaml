@@ -1,6 +1,6 @@
 id: migrated_bath_light
 alias: 浴室 | 燈光
-description: 從米家「浴室 | 燈光」搬移；感應與開關 3 鍵切換浴室燈光、設定三燈亮度色溫，照度 <30 lux 最多自動重試 3 次
+description: 從米家「浴室 | 燈光」搬移並優化：感應與開關 3 鍵切換浴室燈光、設定三燈亮度色溫；僅在燈組實際仍為關閉時最多重試 3 次（修正原本感應器照度恆為 0 導致每次連打 4 次的問題）
 triggers:
 - id: occupied
   alias: 浴室感應到有人
@@ -51,26 +51,26 @@ actions:
               entity_id: light.seomsh_cn_2000011347_wy0a01_s_2
             data:
               brightness_pct: 20
-              kelvin: 3000
+              color_temp_kelvin: 3000
           - alias: 浴室射燈2：70%、4000K
             action: light.turn_on
             target:
               entity_id: light.seomsh_cn_2000020988_wy0a01_s_2
             data:
               brightness_pct: 70
-              kelvin: 4000
+              color_temp_kelvin: 4000
           - alias: 浴室間接照明：50%、3500K
             action: light.turn_on
             target:
               entity_id: light.ftd_cn_1121301829_nomain_s_2
             data:
               brightness_pct: 50
-              kelvin: 3500
+              color_temp_kelvin: 3500
         - delay: 00:00:03
-        - alias: 若照度仍 < 30 lux 繼續重試，否則結束迴圈
-          condition: numeric_state
-          entity_id: sensor.izq_cn_1115337856_24_illumination_p_2_5
-          below: 30
+        - alias: 僅在燈組仍未成功亮起（off）時才重試，已亮則立即結束
+          condition: state
+          entity_id: light.bath_group
+          state: 'off'
   - alias: 無人 → 關燈
     conditions:
     - condition: trigger
@@ -104,26 +104,26 @@ actions:
                 entity_id: light.seomsh_cn_2000011347_wy0a01_s_2
               data:
                 brightness_pct: 20
-                kelvin: 3000
+                color_temp_kelvin: 3000
             - alias: 浴室射燈2：70%、4000K
               action: light.turn_on
               target:
                 entity_id: light.seomsh_cn_2000020988_wy0a01_s_2
               data:
                 brightness_pct: 70
-                kelvin: 4000
+                color_temp_kelvin: 4000
             - alias: 浴室間接照明：50%、3500K
               action: light.turn_on
               target:
                 entity_id: light.ftd_cn_1121301829_nomain_s_2
               data:
                 brightness_pct: 50
-                kelvin: 3500
+                color_temp_kelvin: 3500
           - delay: 00:00:03
-          - alias: 若照度仍 < 30 lux 繼續重試，否則結束迴圈
-            condition: numeric_state
-            entity_id: sensor.izq_cn_1115337856_24_illumination_p_2_5
-            below: 30
+          - alias: 僅在燈組仍未成功亮起（off）時才重試，已亮則立即結束
+            condition: state
+            entity_id: light.bath_group
+            state: 'off'
       else:
       - action: light.turn_off
         target:
