@@ -1495,8 +1495,14 @@ views:
       - type: tile
         entity: light.xiaomi_cn_966191427_pro3_s_3
         name: 晾衣機燈（10 分鐘自動關）
-        features:
-        - type: light-brightness
+        icon: mdi:ceiling-light
+        color: amber
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
