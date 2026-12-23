@@ -1,26 +1,12 @@
 alias: 客廳開燈
-description: 從米家「虛擬事件 | 客廳開燈」搬移並升級分時段護眼開燈；若 4 小時內開過電影模式則順便打開客廳窗簾
+description: 從米家「虛擬事件 | 客廳開燈」搬移並升級分時段護眼開燈；同時清除電影模式標記（不動客廳窗簾）
 icon: mdi:sofa
 mode: restart
 sequence:
-- alias: 若 4 小時內曾開啟客廳電影模式，同步打開客廳窗簾
-  if:
-  - condition: state
+- alias: 清除電影模式標記
+  action: input_boolean.turn_off
+  target:
     entity_id: input_boolean.living_movie_mode_active
-    state: 'on'
-  then:
-  - if:
-    - condition: template
-      value_template: '{{ (now() - states.input_boolean.living_movie_mode_active.last_changed).total_seconds() <= 14400 }}'
-    then:
-    - alias: 打開客廳窗簾
-      action: cover.open_cover
-      target:
-        entity_id: cover.bjkcz_cn_929930664_kcz4_s_2
-  - alias: 清除電影模式標記
-    action: input_boolean.turn_off
-    target:
-      entity_id: input_boolean.living_movie_mode_active
 - alias: 先關閉客廳全部燈組
   action: light.turn_off
   target:

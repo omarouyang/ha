@@ -814,7 +814,6 @@ views:
       title: 進出門、安全與虛擬事件
       entities:
       - automation.qian_yang_tai_you_ren_hui_lai_liao
-      - automation.qian_yang_tai_jin_men_zi_dong_kai_chuang_lian
       - automation.qian_yang_tai_jin_men_zi_dong_kai_deng
       - automation.qian_yang_tai_you_ren_an_men_ling
       - automation.quan_jia_zi_dong_pan_duan_chu_men_yu_fan_jia_kai_deng
