@@ -1,32 +1,50 @@
 id: '1794127804112'
 alias: 主臥窗簾排程
-description: 從米家主臥窗簾搬移；08時關日簾，17時開日簾後2分鐘關夜簾
+description: 主臥每日日夜窗簾排程（遮80%下留20%）：08:00 日簾遮80%下留20%，17:00 收日簾後夜簾遮80%下留20%
 triggers:
-- trigger: time
+- id: morning
+  alias: 每天 08:00（白天日簾遮80%下留20%）
+  trigger: time
   at: 08:00:00
-  id: morning
-- trigger: time
+- id: evening
+  alias: 每天 17:00（晚上夜簾遮80%下留20%）
+  trigger: time
   at: '17:00:00'
-  id: evening
 conditions: []
 actions:
 - choose:
-  - conditions:
+  - alias: 08:00 白天 → 日簾遮 80%、下留 20%
+    conditions:
     - condition: trigger
       id: morning
     sequence:
-    - action: cover.close_cover
+    - action: cover.set_cover_position
       target:
-        entity_id: cover.novo_cn_1162116970_e38_s_2
-  - conditions:
+        entity_id:
+        - cover.novo_cn_1162116970_e38_s_3
+        - cover.novo_cn_1162116970_e38_s_2
+      data:
+        position: 20
+  - alias: 17:00 晚上 → 先收日簾到頂，再降夜簾遮 80%、下留 20%
+    conditions:
     - condition: trigger
       id: evening
     sequence:
     - action: cover.open_cover
       target:
         entity_id: cover.novo_cn_1162116970_e38_s_2
-    - delay: 00:02:00
-    - action: cover.close_cover
+    - delay: 00:00:02
+    - if:
+      - condition: state
+        entity_id: cover.novo_cn_1162116970_e38_s_2
+        state: opening
+      then:
+      - wait_template: '{{ not is_state(''cover.novo_cn_1162116970_e38_s_2'', ''opening'') }}'
+        timeout: 00:01:30
+        continue_on_timeout: true
+    - action: cover.set_cover_position
       target:
         entity_id: cover.novo_cn_1162116970_e38_s_3
-mode: single
+      data:
+        position: 20
+mode: restart
