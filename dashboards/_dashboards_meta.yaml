@@ -10,7 +10,7 @@
   title: 智慧家中控
   icon: mdi:home-automation
   show_in_sidebar: true
-  require_admin: false
+  require_admin: true
   mode: storage
 - id: omar_home
   url_path: omar-home
