@@ -790,7 +790,6 @@ views:
       - automation.zhu_wo_chuang_lian_pai_cheng
       - automation.ge_ge_fang_jian_chuang_lian_pai_cheng
       - automation.di_di_fang_jian_chuang_lian_pai_cheng
-      - automation.ke_ting_chuang_lian_pai_cheng
       - automation.chu_fang_chuang_lian_pai_cheng
   - type: grid
     cards:
