@@ -358,6 +358,8 @@ views:
           service: script.turn_on
           target:
             entity_id: script.call_younger_brother
+          confirmation:
+            text: 確定要廣播「請弟弟出來」？
         style:
           left: 44.8%
           top: 33.2%
@@ -478,6 +480,8 @@ views:
           service: script.turn_on
           target:
             entity_id: script.call_brother
+          confirmation:
+            text: 確定要廣播「請哥哥出來」？
         style:
           left: 79.5%
           top: 33.2%
