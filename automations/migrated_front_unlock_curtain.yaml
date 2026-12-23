@@ -1,0 +1,28 @@
+id: migrated_front_unlock_curtain
+alias: 前陽台 | 進門自動開窗簾
+description: 從米家「前陽台 | 進門自動開窗簾」搬移；門外開鎖時將客廳窗簾與紗簾設為 100%
+triggers:
+- alias: M30 Pro 門鎖事件
+  trigger: state
+  entity_id:
+  - event.xiaomi_cn_1150503623_s20pro_lock_event_e_2_1020
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+conditions:
+- alias: 確認為門外(2)且開鎖(2)
+  condition: template
+  value_template: '{{ trigger.to_state.attributes.get(''操作位置'') | int(-1) == 2 and trigger.to_state.attributes.get(''锁动作'')
+    | int(-1) == 2 }}'
+actions:
+- alias: 打開客廳窗簾與客廳紗簾至 100%
+  action: cover.set_cover_position
+  target:
+    entity_id:
+    - cover.bjkcz_cn_929930664_kcz4_s_2
+    - cover.bjkcz_cn_929982050_kcz4_s_2
+  data:
+    position: 100
+mode: single

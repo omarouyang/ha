@@ -1,0 +1,19 @@
+id: '1782477788462'
+alias: 主臥電影模式
+description: ''
+triggers:
+- trigger: state
+  entity_id:
+  - event.virtual_event_2
+conditions:
+- condition: state
+  entity_id: event.virtual_event_2
+  attribute: 事件名称
+  state: 主臥電影模式
+actions:
+- action: script.turn_on
+  target:
+    entity_id: script.room1_movie
+  metadata: {}
+  data: {}
+mode: single

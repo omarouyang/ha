@@ -1,0 +1,16 @@
+id: '1780836670268'
+alias: 工作區感應關燈
+description: ''
+triggers:
+- trigger: state
+  entity_id:
+  - sensor.work
+  from: 有人
+  to: 无人
+conditions: []
+actions:
+- type: turn_off
+  device_id: b31a1f7ab22e044b5cf012fa6692c6d4
+  entity_id: 7b13d48b0141788989732c5636f6b308
+  domain: light
+mode: single

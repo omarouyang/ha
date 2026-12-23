@@ -1,0 +1,28 @@
+alias: 臥室閱讀燈開關切換
+description: 哥哥／弟弟房間一鍵開關燈：關閉時呼叫分時段護眼閱讀開燈，開啟時直接關燈
+icon: mdi:ceiling-light
+mode: parallel
+max: 3
+fields:
+  room:
+    name: 房間代碼
+    required: true
+    selector:
+      select:
+        options:
+        - room2
+        - room3
+sequence:
+- variables:
+    target_light: '{{ ''light.room2_group'' if room == ''room2'' else ''light.room3_group'' }}'
+- if:
+  - condition: template
+    value_template: '{{ is_state(target_light, ''on'') }}'
+  then:
+  - action: light.turn_off
+    target:
+      entity_id: '{{ target_light }}'
+  else:
+  - action: script.bedroom_reading_light_on
+    data:
+      target_light: '{{ target_light }}'

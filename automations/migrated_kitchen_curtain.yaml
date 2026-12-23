@@ -1,0 +1,36 @@
+id: migrated_kitchen_curtain
+alias: 廚房 | 窗簾排程
+description: 從米家「廚房 | 窗簾」搬移；06:00 開啟卷簾 15 秒後停止，21:00 關閉
+triggers:
+- id: morning
+  alias: 每天 06:00
+  trigger: time
+  at: 06:00:00
+- id: night
+  alias: 每天 21:00
+  trigger: time
+  at: '21:00:00'
+conditions: []
+actions:
+- choose:
+  - alias: 06:00 開啟 15 秒後停止
+    conditions:
+    - condition: trigger
+      id: morning
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.novo_cn_1155230910_k25_s_2
+    - delay: 00:00:15
+    - action: cover.stop_cover
+      target:
+        entity_id: cover.novo_cn_1155230910_k25_s_2
+  - alias: 21:00 關閉卷簾
+    conditions:
+    - condition: trigger
+      id: night
+    sequence:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.novo_cn_1155230910_k25_s_2
+mode: single

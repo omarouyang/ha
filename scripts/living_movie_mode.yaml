@@ -1,0 +1,63 @@
+alias: 客廳電影模式
+description: 從米家「虛擬事件 | 客廳電影模式」搬移；關窗簾、開氛圍燈帶(10%/3000K)、設定客廳風扇並記錄電影模式狀態
+icon: mdi:movie-open
+mode: restart
+sequence:
+- alias: 記錄電影模式已啟用（先關再確保更新時間戳）
+  action: input_boolean.turn_off
+  target:
+    entity_id: input_boolean.living_movie_mode_active
+- action: input_boolean.turn_on
+  target:
+    entity_id: input_boolean.living_movie_mode_active
+- parallel:
+  - alias: 分支 1：關閉客廳窗簾
+    action: cover.close_cover
+    target:
+      entity_id: cover.bjkcz_cn_929930664_kcz4_s_2
+  - alias: 分支 2：關閉客廳全部燈組後開啟 3 條氛圍燈（10%、3000K）
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.living_group
+    - delay: 00:00:02
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.zhunen_cn_2042347611_wy0a01_s_2
+        - light.ftd_cn_1129959085_nomain_s_2
+        - light.ftd_cn_1129943717_nomain_s_2
+      data:
+        brightness_pct: 10
+        kelvin: 3000
+  - alias: 分支 3：客廳風扇（直吹風、3檔/75%、關左右擺風、上下擺風 6 秒定位）
+    sequence:
+    - action: fan.turn_on
+      target:
+        entity_id: fan.dmaker_cn_921873682_p28_s_2
+    - delay: 00:00:01
+    - action: fan.set_preset_mode
+      target:
+        entity_id: fan.dmaker_cn_921873682_p28_s_2
+      data:
+        preset_mode: 直吹风
+    - delay: 00:00:01
+    - action: fan.set_percentage
+      target:
+        entity_id: fan.dmaker_cn_921873682_p28_s_2
+      data:
+        percentage: 75
+    - delay: 00:00:01
+    - action: fan.oscillate
+      target:
+        entity_id: fan.dmaker_cn_921873682_p28_s_2
+      data:
+        oscillating: false
+    - delay: 00:00:01
+    - action: switch.turn_on
+      target:
+        entity_id: switch.dmaker_cn_921873682_p28_vertical_swing_p_2_7
+    - delay: 00:00:06
+    - action: switch.turn_off
+      target:
+        entity_id: switch.dmaker_cn_921873682_p28_vertical_swing_p_2_7

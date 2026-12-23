@@ -1,0 +1,24 @@
+alias: 請弟弟出來
+description: 從米家「虛擬事件 | 請弟弟出來」搬移；調高音量至 50% 播報語音，5 秒後恢復 30%
+icon: mdi:bullhorn
+mode: single
+sequence:
+- alias: 音量設為 50%
+  action: number.set_value
+  target:
+    entity_id: number.xiaomi_cn_710431552_86v1_volume_p_2_1
+  data:
+    value: 50
+- alias: 播報語音
+  action: notify.send_message
+  target:
+    entity_id: notify.xiaomi_cn_710431552_86v1_play_text_a_5_3
+  data:
+    message: 注意～爸爸媽媽請你出來
+- delay: 00:00:05
+- alias: 音量恢復為 30%
+  action: number.set_value
+  target:
+    entity_id: number.xiaomi_cn_710431552_86v1_volume_p_2_1
+  data:
+    value: 30

@@ -1,0 +1,18 @@
+id: '1777813217527'
+alias: 主臥睡眠模式
+description: ''
+triggers:
+- alias: 實體按鍵按下
+  trigger: state
+  entity_id:
+  - event.room1_bed_right
+conditions: []
+actions:
+- alias: 睡眠模式腳本
+  action: script.turn_on
+  metadata: {}
+  data: {}
+  target:
+    entity_id:
+    - script.room1_sleep
+mode: single

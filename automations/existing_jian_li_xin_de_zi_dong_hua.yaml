@@ -1,0 +1,17 @@
+id: '1777810782127'
+alias: 主臥開燈
+description: 舊邏輯開關僅在工作模式有效
+triggers:
+- trigger: state
+  entity_id: input_boolean.room1_light_logic_switch
+  from: 'off'
+  to: 'on'
+conditions:
+- condition: state
+  entity_id: input_select.room1_mode
+  state: 工作
+actions:
+- action: script.turn_on
+  target:
+    entity_id: script.room1_work
+mode: single

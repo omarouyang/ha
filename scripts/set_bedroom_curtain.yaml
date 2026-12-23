@@ -1,0 +1,97 @@
+alias: 臥室日夜窗簾情境控制
+description: 統一控制哥哥／弟弟房間日夜窗簾：日簾全降、夜簾全降、打開20%、停止
+icon: mdi:curtains
+mode: restart
+fields:
+  room:
+    name: 房間代碼
+    required: true
+    selector:
+      select:
+        options:
+        - room2
+        - room3
+  action_mode:
+    name: 窗簾模式
+    required: true
+    selector:
+      select:
+        options:
+        - day
+        - night
+        - open20
+        - stop
+sequence:
+- variables:
+    day_cover: '{{ ''cover.novo_cn_1162115077_e38_s_2'' if room == ''room2'' else ''cover.novo_cn_1161978346_e38_s_2'' }}'
+    night_cover: '{{ ''cover.novo_cn_1162115077_e38_s_3'' if room == ''room2'' else ''cover.novo_cn_1161978346_e38_s_3'' }}'
+- choose:
+  - alias: 日簾全降（先收夜簾再降日簾）
+    conditions:
+    - condition: template
+      value_template: '{{ action_mode == ''day'' }}'
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: '{{ night_cover }}'
+    - delay: 00:00:02
+    - if:
+      - condition: template
+        value_template: '{{ is_state(night_cover, ''opening'') }}'
+      then:
+      - wait_template: '{{ not is_state(night_cover, ''opening'') }}'
+        timeout: 00:01:30
+        continue_on_timeout: true
+    - action: cover.close_cover
+      target:
+        entity_id: '{{ day_cover }}'
+  - alias: 夜簾全降（先收日簾等收完再降夜簾）
+    conditions:
+    - condition: template
+      value_template: '{{ action_mode == ''night'' }}'
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: '{{ day_cover }}'
+    - delay: 00:00:02
+    - if:
+      - condition: template
+        value_template: '{{ is_state(day_cover, ''opening'') }}'
+      then:
+      - wait_template: '{{ not is_state(day_cover, ''opening'') }}'
+        timeout: 00:01:30
+        continue_on_timeout: true
+    - action: cover.close_cover
+      target:
+        entity_id: '{{ night_cover }}'
+  - alias: 打開 20%（收夜簾＋日簾設 20%）
+    conditions:
+    - condition: template
+      value_template: '{{ action_mode == ''open20'' }}'
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: '{{ night_cover }}'
+    - delay: 00:00:02
+    - if:
+      - condition: template
+        value_template: '{{ is_state(night_cover, ''opening'') }}'
+      then:
+      - wait_template: '{{ not is_state(night_cover, ''opening'') }}'
+        timeout: 00:01:30
+        continue_on_timeout: true
+    - action: cover.set_cover_position
+      target:
+        entity_id: '{{ day_cover }}'
+      data:
+        position: 20
+  - alias: 停止窗簾
+    conditions:
+    - condition: template
+      value_template: '{{ action_mode == ''stop'' }}'
+    sequence:
+    - action: cover.stop_cover
+      target:
+        entity_id:
+        - '{{ day_cover }}'
+        - '{{ night_cover }}'

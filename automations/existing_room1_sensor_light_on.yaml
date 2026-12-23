@@ -1,0 +1,19 @@
+id: '1777800597981'
+alias: 主臥感應邏輯開燈
+description: ''
+triggers:
+- trigger: state
+  entity_id:
+  - sensor.room1
+  from: 无人
+  to: 有人
+  alias: 感應到有人
+conditions:
+- condition: state
+  entity_id: input_select.room1_mode
+  state: 工作
+actions:
+- action: script.turn_on
+  target:
+    entity_id: script.room1_work
+mode: single

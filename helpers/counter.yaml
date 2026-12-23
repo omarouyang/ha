@@ -1,0 +1,8 @@
+- id: doorbell_ring_count
+  name: 門鈴播報次數計數
+  initial: 0
+  step: 1
+  minimum: 0
+  maximum: 10
+  restore: true
+  icon: mdi:bell-ring

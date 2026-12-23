@@ -1,0 +1,12 @@
+- id: room1_light_logic_switch
+  name: room1.light_logic_switch
+  icon: mdi:ceiling-light
+- id: kitchen_light_logic_switch
+  name: kitchen.light_logic_switch
+  icon: mdi:ceiling-light
+- id: home_away_mode
+  name: 全家出門狀態
+  icon: mdi:home-export-outline
+- id: living_movie_mode_active
+  name: 客廳電影模式啟用中
+  icon: mdi:movie-open

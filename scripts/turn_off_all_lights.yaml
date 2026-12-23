@@ -1,0 +1,17 @@
+alias: 關閉全家的燈
+description: 從米家「虛擬事件 | 關閉全家的燈」搬移；一次關閉全家 8 組燈光
+icon: mdi:lightbulb-group-off
+mode: single
+sequence:
+- alias: 關閉全家 8 個燈組
+  action: light.turn_off
+  target:
+    entity_id:
+    - light.bath_group
+    - light.room1_group
+    - light.room2_group
+    - light.room3_group
+    - light.work_group
+    - light.kitchen_group
+    - light.bath_door_group
+    - light.living_group

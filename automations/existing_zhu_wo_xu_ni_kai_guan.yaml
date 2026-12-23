@@ -1,0 +1,36 @@
+id: '1777807336600'
+alias: 主臥按鈕邏輯開關燈
+description: 左鍵切換工作照明與關燈，關燈暫停感應
+triggers:
+- trigger: state
+  entity_id: event.room1_bed_left
+conditions: []
+actions:
+- choose:
+  - conditions:
+    - condition: state
+      entity_id: input_select.room1_mode
+      state: 工作
+    - condition: state
+      entity_id: light.room1_group
+      state: 'on'
+    sequence:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.room1_mode
+      data:
+        option: 關燈
+    - action: script.turn_off
+      target:
+        entity_id:
+        - script.room1_work
+        - script.room1_movie
+        - script.room1_sleep
+    - action: script.turn_on
+      target:
+        entity_id: script.room1_off
+  default:
+  - action: script.turn_on
+    target:
+      entity_id: script.room1_work
+mode: restart

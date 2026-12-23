@@ -1,0 +1,43 @@
+id: migrated_back_balcony_light
+alias: 後陽台 | 燈光與10分鐘自動關燈
+description: 從米家「後陽台 | 燈光」與「後陽台 | 10分鐘自動關燈」合併搬移；開關 3 鍵切換晾衣機燈，開啟滿 10 分鐘自動關燈
+triggers:
+- id: switch_click
+  alias: 後陽台開關左／中／右鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886796808_akult3_click_e_5_1
+  - event.090615_cn_886796808_akult3_click_e_6_1
+  - event.090615_cn_886796808_akult3_click_e_7_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: auto_off_10m
+  alias: 晾衣機燈開啟維持 10 分鐘
+  trigger: state
+  entity_id:
+  - light.xiaomi_cn_966191427_pro3_s_3
+  to: 'on'
+  for: 00:10:00
+conditions: []
+actions:
+- choose:
+  - alias: 開關單擊 → 切換晾衣機燈
+    conditions:
+    - condition: trigger
+      id: switch_click
+    sequence:
+    - action: light.toggle
+      target:
+        entity_id: light.xiaomi_cn_966191427_pro3_s_3
+  - alias: 開啟滿 10 分鐘 → 自動關燈
+    conditions:
+    - condition: trigger
+      id: auto_off_10m
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.xiaomi_cn_966191427_pro3_s_3
+mode: single

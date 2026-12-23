@@ -1,0 +1,20 @@
+id: '1780836622237'
+alias: 工作區感應開燈
+description: ''
+triggers:
+- trigger: state
+  entity_id:
+  - sensor.work
+  from: 无人
+  to: 有人
+conditions: []
+actions:
+- action: light.turn_on
+  metadata: {}
+  data:
+    kelvin: 5358
+    brightness_pct: 100
+  target:
+    entity_id: light.work_group
+  alias: 開啟工作區的燈
+mode: single

@@ -1,0 +1,161 @@
+id: migrated_room3_light
+alias: 弟弟房間 | 燈光
+description: 從米家「弟弟房間 | 燈光」搬移並升級分時段護眼閱讀光：感應有人／無人、6 鍵開關與虛擬事件開關燈（06:00-18:59 白天閱讀光，19:00-05:59 晚上護眼暖白，19:00 開燈中自動切換）；00:00 關燈；開燈自動關睡眠模式
+triggers:
+- id: switch_click
+  alias: 床頭或門邊 6 個實體按鍵任一單擊
+  trigger: state
+  entity_id:
+  - event.xiaomi_cn_710431552_86v1_click_e_13_1
+  - event.xiaomi_cn_710431552_86v1_click_e_14_1
+  - event.xiaomi_cn_710431552_86v1_click_e_15_1
+  - event.090615_cn_886885311_akult3_click_e_5_1
+  - event.090615_cn_886885311_akult3_click_e_6_1
+  - event.090615_cn_886885311_akult3_click_e_7_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: virtual_click
+  alias: 中樞虛擬事件：弟弟房間開關單擊
+  trigger: state
+  entity_id:
+  - event.virtual_event_2
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: occupied
+  alias: 感應到有人
+  trigger: state
+  entity_id:
+  - sensor.room3
+  from: 无人
+  to: 有人
+- id: unoccupied
+  alias: 感應到無人
+  trigger: state
+  entity_id:
+  - sensor.room3
+  from: 有人
+  to: 无人
+- id: evening_shift
+  alias: 19:00 柔和切換為晚上護眼閱讀光
+  trigger: time
+  at: '19:00:00'
+- id: midnight_off
+  alias: 每天 00:00 關燈
+  trigger: time
+  at: 00:00:00
+- id: light_turned_on
+  alias: 燈組開啟時自動關閉睡眠模式
+  trigger: state
+  entity_id:
+  - light.room3_group
+  from: 'off'
+  to: 'on'
+conditions: []
+actions:
+- choose:
+  - alias: 實體開關單擊 → 切換開關燈
+    conditions:
+    - condition: trigger
+      id: switch_click
+    sequence:
+    - if:
+      - condition: state
+        entity_id: light.room3_group
+        state: 'off'
+      then:
+      - action: script.bedroom_reading_light_on
+        data:
+          target_light: light.room3_group
+      else:
+      - action: light.turn_off
+        target:
+          entity_id: light.room3_group
+  - alias: 虛擬事件（弟弟房間開關單擊）→ 切換開關燈
+    conditions:
+    - condition: trigger
+      id: virtual_click
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''弟弟房間開關單擊'' }}'
+    sequence:
+    - if:
+      - condition: state
+        entity_id: light.room3_group
+        state: 'off'
+      then:
+      - action: script.bedroom_reading_light_on
+        data:
+          target_light: light.room3_group
+      else:
+      - action: light.turn_off
+        target:
+          entity_id: light.room3_group
+  - alias: 有人且非睡眠模式 → 分時段護眼開燈
+    conditions:
+    - condition: trigger
+      id: occupied
+    - condition: state
+      entity_id: switch.room3_sleep
+      state: 'off'
+    sequence:
+    - action: script.bedroom_reading_light_on
+      data:
+        target_light: light.room3_group
+  - alias: 無人且非睡眠模式 → 關燈
+    conditions:
+    - condition: trigger
+      id: unoccupied
+    - condition: state
+      entity_id: switch.room3_sleep
+      state: 'off'
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.room3_group
+  - alias: 19:00 若燈開著且非睡眠模式 → 自動轉為晚上護眼亮度色溫
+    conditions:
+    - condition: trigger
+      id: evening_shift
+    - condition: state
+      entity_id: light.room3_group
+      state: 'on'
+    - condition: state
+      entity_id: switch.room3_sleep
+      state: 'off'
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.room3_group
+      data:
+        brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
+        kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
+  - alias: 每天 00:00 → 關燈
+    conditions:
+    - condition: trigger
+      id: midnight_off
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.room3_group
+  - alias: 開燈就關閉睡眠模式（避開剛執行睡眠腳本 10 秒內）
+    conditions:
+    - condition: trigger
+      id: light_turned_on
+    - condition: state
+      entity_id: switch.room3_sleep
+      state: 'on'
+    - condition: state
+      entity_id: script.room3_sleep
+      state: 'off'
+    - condition: template
+      value_template: '{{ (now() - states.switch.room3_sleep.last_changed).total_seconds() > 10 }}'
+    sequence:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.room3_sleep
+mode: restart

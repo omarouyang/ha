@@ -1,0 +1,36 @@
+id: migrated_room3_curtain
+alias: 弟弟房間 | 窗簾排程
+description: 從米家「弟弟房間 | 窗簾」搬移（同主臥窗簾排程樣板）；08:00 關日簾，17:00 開日簾後 2 分鐘關夜簾
+triggers:
+- id: morning
+  alias: 每天 08:00
+  trigger: time
+  at: 08:00:00
+- id: evening
+  alias: 每天 17:00
+  trigger: time
+  at: '17:00:00'
+conditions: []
+actions:
+- choose:
+  - alias: 08:00 關閉日簾
+    conditions:
+    - condition: trigger
+      id: morning
+    sequence:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.novo_cn_1161978346_e38_s_2
+  - alias: 17:00 打開日簾 → 2 分鐘後關閉夜簾
+    conditions:
+    - condition: trigger
+      id: evening
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.novo_cn_1161978346_e38_s_2
+    - delay: 00:02:00
+    - action: cover.close_cover
+      target:
+        entity_id: cover.novo_cn_1161978346_e38_s_3
+mode: single

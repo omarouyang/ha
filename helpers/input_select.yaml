@@ -1,0 +1,7 @@
+- id: room1_mode
+  name: room1_mode
+  options:
+  - 工作
+  - 電影
+  - 睡眠
+  - 關燈

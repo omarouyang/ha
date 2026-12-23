@@ -1,0 +1,131 @@
+id: migrated_bath_light
+alias: 浴室 | 燈光
+description: 從米家「浴室 | 燈光」搬移；感應與開關 3 鍵切換浴室燈光、設定三燈亮度色溫，照度 <30 lux 最多自動重試 3 次
+triggers:
+- id: occupied
+  alias: 浴室感應到有人
+  trigger: state
+  entity_id:
+  - sensor.bath
+  from: 无人
+  to: 有人
+- id: unoccupied
+  alias: 浴室感應到無人
+  trigger: state
+  entity_id:
+  - sensor.bath
+  from: 有人
+  to: 无人
+- id: switch_click
+  alias: 浴室開關左／中／右鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886782254_akult3_click_e_5_1
+  - event.090615_cn_886782254_akult3_click_e_6_1
+  - event.090615_cn_886782254_akult3_click_e_7_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+conditions: []
+actions:
+- choose:
+  - alias: 有人 → 開啟並套用參數
+    conditions:
+    - condition: trigger
+      id: occupied
+    sequence:
+    - alias: 開燈並套用三組燈光參數（若照度 < 30 lux 最多重試 3 次）
+      repeat:
+        count: 4
+        sequence:
+        - action: light.turn_on
+          target:
+            entity_id: light.bath_group
+        - delay: 00:00:02
+        - parallel:
+          - alias: 浴室射燈1：20%、3000K
+            action: light.turn_on
+            target:
+              entity_id: light.seomsh_cn_2000011347_wy0a01_s_2
+            data:
+              brightness_pct: 20
+              kelvin: 3000
+          - alias: 浴室射燈2：70%、4000K
+            action: light.turn_on
+            target:
+              entity_id: light.seomsh_cn_2000020988_wy0a01_s_2
+            data:
+              brightness_pct: 70
+              kelvin: 4000
+          - alias: 浴室間接照明：50%、3500K
+            action: light.turn_on
+            target:
+              entity_id: light.ftd_cn_1121301829_nomain_s_2
+            data:
+              brightness_pct: 50
+              kelvin: 3500
+        - delay: 00:00:03
+        - alias: 若照度仍 < 30 lux 繼續重試，否則結束迴圈
+          condition: numeric_state
+          entity_id: sensor.izq_cn_1115337856_24_illumination_p_2_5
+          below: 30
+  - alias: 無人 → 關燈
+    conditions:
+    - condition: trigger
+      id: unoccupied
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.bath_group
+  - alias: 開關單擊 → 切換開關燈
+    conditions:
+    - condition: trigger
+      id: switch_click
+    sequence:
+    - if:
+      - condition: state
+        entity_id: light.bath_group
+        state: 'off'
+      then:
+      - alias: 開燈並套用三組燈光參數（若照度 < 30 lux 最多重試 3 次）
+        repeat:
+          count: 4
+          sequence:
+          - action: light.turn_on
+            target:
+              entity_id: light.bath_group
+          - delay: 00:00:02
+          - parallel:
+            - alias: 浴室射燈1：20%、3000K
+              action: light.turn_on
+              target:
+                entity_id: light.seomsh_cn_2000011347_wy0a01_s_2
+              data:
+                brightness_pct: 20
+                kelvin: 3000
+            - alias: 浴室射燈2：70%、4000K
+              action: light.turn_on
+              target:
+                entity_id: light.seomsh_cn_2000020988_wy0a01_s_2
+              data:
+                brightness_pct: 70
+                kelvin: 4000
+            - alias: 浴室間接照明：50%、3500K
+              action: light.turn_on
+              target:
+                entity_id: light.ftd_cn_1121301829_nomain_s_2
+              data:
+                brightness_pct: 50
+                kelvin: 3500
+          - delay: 00:00:03
+          - alias: 若照度仍 < 30 lux 繼續重試，否則結束迴圈
+            condition: numeric_state
+            entity_id: sensor.izq_cn_1115337856_24_illumination_p_2_5
+            below: 30
+      else:
+      - action: light.turn_off
+        target:
+          entity_id: light.bath_group
+mode: restart

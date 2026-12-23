@@ -1,0 +1,16 @@
+id: '1780836180188'
+alias: 廚房感應開燈
+description: ''
+triggers:
+- trigger: state
+  entity_id:
+  - sensor.kitchen
+  from: 无人
+  to: 有人
+conditions: []
+actions:
+- type: turn_on
+  device_id: 34d10fd06f285e3e0e2651b38e6a3ec1
+  entity_id: a78018965e7c6c5da038229e94d96b52
+  domain: light
+mode: single

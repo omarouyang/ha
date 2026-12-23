@@ -1,0 +1,61 @@
+id: migrated_front_doorbell
+alias: 前陽台 | 有人按門鈴
+description: 從米家「前陽台 | 有人按門鈴」搬移；按門鈴時由工作區與主臥播報「有人按鈴」（最多 2 次，開鎖後歸零）
+triggers:
+- id: doorbell
+  alias: M30 Pro 有人按門鈴或門鈴響了
+  trigger: state
+  entity_id:
+  - event.xiaomi_cn_1150503623_s20pro_doorbell_ring_e_6_1
+  - event.xiaomi_cn_1150503623_s20pro_doorbell_ring_e_5_1006
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: unlock
+  alias: M30 Pro 門鎖事件（開鎖歸零）
+  trigger: state
+  entity_id:
+  - event.xiaomi_cn_1150503623_s20pro_lock_event_e_2_1020
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+conditions: []
+actions:
+- choose:
+  - alias: 按門鈴且次數 < 2 → 計數 +1 並播報有人按鈴
+    conditions:
+    - condition: trigger
+      id: doorbell
+    - condition: numeric_state
+      entity_id: counter.doorbell_ring_count
+      below: 2
+    sequence:
+    - action: counter.increment
+      target:
+        entity_id: counter.doorbell_ring_count
+    - parallel:
+      - action: notify.send_message
+        target:
+          entity_id: notify.xiaomi_cn_936561662_x4b_play_text_a_5_3
+        data:
+          message: 有人按鈴
+      - action: notify.send_message
+        target:
+          entity_id: notify.xiaomi_cn_710448307_86v1_play_text_a_5_3
+        data:
+          message: 有人按鈴
+  - alias: 門鎖開鎖(2) → 重設門鈴計數器
+    conditions:
+    - condition: trigger
+      id: unlock
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''锁动作'') | int(-1) == 2 }}'
+    sequence:
+    - action: counter.reset
+      target:
+        entity_id: counter.doorbell_ring_count
+mode: queued

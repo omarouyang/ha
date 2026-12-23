@@ -1,0 +1,13 @@
+alias: 出門了
+description: 從米家「虛擬事件 | 出門了」搬移；關閉全家的燈並標記出門狀態，供返家開燈使用
+icon: mdi:home-export-outline
+mode: single
+sequence:
+- alias: 關閉全家的燈
+  action: script.turn_on
+  target:
+    entity_id: script.turn_off_all_lights
+- alias: 開啟全家出門狀態標記
+  action: input_boolean.turn_on
+  target:
+    entity_id: input_boolean.home_away_mode

@@ -1,0 +1,16 @@
+# Secrets & local environment
+.env
+.env.local
+secrets.yaml
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

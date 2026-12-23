@@ -1,0 +1,17 @@
+id: '1777810942869'
+alias: 主臥感應邏輯關燈
+description: 僅工作模式依感應關燈
+triggers:
+- trigger: state
+  entity_id: sensor.room1
+  from: 有人
+  to: 无人
+conditions:
+- condition: state
+  entity_id: input_select.room1_mode
+  state: 工作
+actions:
+- action: script.turn_on
+  target:
+    entity_id: script.room1_off
+mode: single

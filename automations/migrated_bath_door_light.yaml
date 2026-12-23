@@ -1,0 +1,75 @@
+id: migrated_bath_door_light
+alias: 浴室門口 | 燈光
+description: 從米家「浴室門口 | 燈光」搬移；開關 3 鍵切換燈組，並依 06:00/08:00/16:00/21:00 時段與開燈時自動套用亮度色溫變數
+triggers:
+- id: switch_click
+  alias: 浴室門口開關左／中／右鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886789010_akult3_click_e_5_1
+  - event.090615_cn_886789010_akult3_click_e_6_1
+  - event.090615_cn_886789010_akult3_click_e_7_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: schedule
+  alias: 早上時段 06:00
+  trigger: time
+  at: 06:00:00
+- id: schedule
+  alias: 白天時段 08:00
+  trigger: time
+  at: 08:00:00
+- id: schedule
+  alias: 晚上時段 16:00
+  trigger: time
+  at: '16:00:00'
+- id: schedule
+  alias: 夜間時段 21:00
+  trigger: time
+  at: '21:00:00'
+- id: light_on
+  alias: 浴室門口燈組開啟時套用當下時段參數
+  trigger: state
+  entity_id:
+  - light.bath_door_group
+  from: 'off'
+  to: 'on'
+conditions: []
+actions:
+- choose:
+  - alias: 開關單擊 → 切換開關燈
+    conditions:
+    - condition: trigger
+      id: switch_click
+    sequence:
+    - action: light.toggle
+      target:
+        entity_id: light.bath_door_group
+  - alias: 時段切換或剛開燈（燈組開啟中）→ 套用對應時段亮度與色溫
+    conditions:
+    - condition: trigger
+      id:
+      - schedule
+      - light_on
+    - condition: state
+      entity_id: light.bath_door_group
+      state: 'on'
+    sequence:
+    - variables:
+        hr: '{{ now().hour }}'
+        target_brightness: '{% if 6 <= hr < 8 %}{{ states(''input_number.mi_brightness_morning'') | int(40) }}{% elif 8 <=
+          hr < 16 %}{{ states(''input_number.mi_brightness_day'') | int(50) }}{% elif 16 <= hr < 21 %}{{ states(''input_number.mi_brightness_evening'')
+          | int(40) }}{% else %}{{ states(''input_number.mi_brightness_night'') | int(1) }}{% endif %}'
+        target_kelvin: '{% if 6 <= hr < 8 %}{{ states(''input_number.mi_kelvin_morning'') | int(4000) }}{% elif 8 <= hr <
+          16 %}{{ states(''input_number.mi_kelvin_day'') | int(5000) }}{% elif 16 <= hr < 21 %}{{ states(''input_number.mi_kelvin_evening'')
+          | int(4500) }}{% else %}{{ states(''input_number.mi_kelvin_night'') | int(3000) }}{% endif %}'
+    - action: light.turn_on
+      target:
+        entity_id: light.bath_door_group
+      data:
+        brightness_pct: '{{ target_brightness }}'
+        kelvin: '{{ target_kelvin }}'
+mode: restart

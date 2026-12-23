@@ -1,0 +1,17 @@
+id: '1777813136642'
+alias: 主臥電影模式
+description: ''
+triggers:
+- alias: 實體按鍵按下
+  trigger: state
+  entity_id:
+  - event.room1_bed_middle
+conditions: []
+actions:
+- action: script.turn_on
+  metadata: {}
+  data: {}
+  target:
+    entity_id: script.room1_movie
+  alias: 電影模式腳本
+mode: single

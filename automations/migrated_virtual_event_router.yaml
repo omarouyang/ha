@@ -1,0 +1,82 @@
+id: migrated_virtual_event_router
+alias: 虛擬事件 | 小愛與中樞指令總管
+description: 統一整合原米家 8 條虛擬事件自動化；收到中樞網關虛擬事件後依名稱分派對應 HA 腳本，日後新增語音指令只需新增一個分支
+triggers:
+- alias: Xiaomi 中樞網關虛擬事件
+  trigger: state
+  entity_id:
+  - event.virtual_event_2
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+conditions: []
+actions:
+- choose:
+  - alias: 虛擬事件：出門了 → script.home_away
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''出門了'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.home_away
+  - alias: 虛擬事件：關閉全家的燈 → script.turn_off_all_lights
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''關閉全家的燈'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.turn_off_all_lights
+  - alias: 虛擬事件：客廳開燈 → script.living_light_on
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''客廳開燈'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.living_light_on
+  - alias: 虛擬事件：客廳電影模式 → script.living_movie_mode
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''客廳電影模式'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.living_movie_mode
+  - alias: 虛擬事件：哥哥房間睡眠模式 → script.room2_sleep
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''哥哥房間睡眠模式'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.room2_sleep
+  - alias: 虛擬事件：弟弟房間睡眠模式 → script.room3_sleep
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''弟弟房間睡眠模式'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.room3_sleep
+  - alias: 虛擬事件：請哥哥出來 → script.call_brother
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''請哥哥出來'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.call_brother
+  - alias: 虛擬事件：請弟弟出來 → script.call_younger_brother
+    conditions:
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''請弟弟出來'' }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.call_younger_brother
+mode: parallel
+max: 10

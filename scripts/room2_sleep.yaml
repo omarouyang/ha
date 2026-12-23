@@ -1,0 +1,26 @@
+alias: 哥哥房間睡眠模式
+description: 從米家「虛擬事件 | 哥哥房間睡眠模式」搬移；開啟睡眠模式並留哥哥射燈1為 1%/3000K 夜燈
+icon: mdi:weather-night
+mode: restart
+sequence:
+- alias: 開啟哥哥房間睡眠模式
+  action: switch.turn_on
+  target:
+    entity_id: switch.room2_sleep
+- alias: 關閉哥哥房間燈組
+  action: light.turn_off
+  target:
+    entity_id: light.room2_group
+- delay: 00:00:02
+- alias: 開啟哥哥射燈1
+  action: light.turn_on
+  target:
+    entity_id: light.seomsh_cn_2000033949_wy0a01_s_2
+- delay: 00:00:02
+- alias: 設定哥哥射燈1為 1% 亮度、3000K
+  action: light.turn_on
+  target:
+    entity_id: light.seomsh_cn_2000033949_wy0a01_s_2
+  data:
+    brightness_pct: 1
+    kelvin: 3000

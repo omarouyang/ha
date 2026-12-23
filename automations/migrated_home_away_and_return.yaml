@@ -1,0 +1,122 @@
+id: migrated_home_away_and_return
+alias: 全家 | 自動判斷出門與返家開燈
+description: 從米家「全家 | 自動判斷出門了」與「虛擬事件 | 出門了」返家開燈合併搬移並優化：全屋 8 區皆無人、三臥室非睡眠模式、過去 30 分鐘內大門有開關紀錄、且後陽台晾衣機未開燈／20 分鐘內無升降時，才自動執行出門了（避免去後陽台曬衣服誤判）；出門後
+  240 小時內門外開鎖自動開啟客廳與浴室門口燈
+triggers:
+- id: room_unoccupied
+  alias: 全屋任一感應器變為無人
+  trigger: state
+  entity_id:
+  - sensor.living
+  - sensor.bath
+  - sensor.bath_door
+  - sensor.work
+  - sensor.kitchen
+  - sensor.room1
+  - sensor.room2
+  - sensor.room3
+  from: 有人
+  to: 无人
+- id: door_locked_check
+  alias: 大門上鎖後 2 分鐘檢查全屋是否皆無人
+  trigger: state
+  entity_id:
+  - sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021
+  from: 已开锁
+  to: 已上锁
+  for: 00:02:00
+- id: return_unlock
+  alias: M30 Pro 門外開鎖返家
+  trigger: state
+  entity_id:
+  - event.xiaomi_cn_1150503623_s20pro_lock_event_e_2_1020
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+conditions: []
+actions:
+- choose:
+  - alias: 全屋無人＋非睡眠＋30分內開過大門＋後陽台未使用 → 執行出門了
+    conditions:
+    - condition: trigger
+      id:
+      - room_unoccupied
+      - door_locked_check
+    - condition: state
+      entity_id: input_boolean.home_away_mode
+      state: 'off'
+    - condition: state
+      entity_id: sensor.living
+      state: 无人
+    - condition: state
+      entity_id: sensor.bath
+      state: 无人
+    - condition: state
+      entity_id: sensor.bath_door
+      state: 无人
+    - condition: state
+      entity_id: sensor.work
+      state: 无人
+    - condition: state
+      entity_id: sensor.kitchen
+      state: 无人
+    - condition: state
+      entity_id: sensor.room1
+      state: 无人
+    - condition: state
+      entity_id: sensor.room2
+      state: 无人
+    - condition: state
+      entity_id: sensor.room3
+      state: 无人
+    - condition: state
+      entity_id: switch.room1_sleep
+      state: 'off'
+    - condition: state
+      entity_id: switch.room2_sleep
+      state: 'off'
+    - condition: state
+      entity_id: switch.room3_sleep
+      state: 'off'
+    - alias: 保護1：過去 30 分鐘內大門門鎖有實際操作紀錄（防曬衣服誤觸）
+      condition: template
+      value_template: '{% set lock_ts = as_datetime(states(''event.xiaomi_cn_1150503623_s20pro_lock_event_e_2_1020'')) %}{{
+        lock_ts is not none and (now() - lock_ts).total_seconds() <= 1800 }}'
+    - alias: 保護2：後陽台晾衣機燈為關閉狀態
+      condition: state
+      entity_id: light.xiaomi_cn_966191427_pro3_s_3
+      state: 'off'
+    - alias: 保護3：過去 20 分鐘內後陽台晾衣機無升降紀錄
+      condition: template
+      value_template: '{% set airer_ts = as_datetime(states(''event.xiaomi_cn_966191427_pro3_finalposition_report_e_6_2''))
+        %}{{ airer_ts is none or (now() - airer_ts).total_seconds() > 1200 }}'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.home_away
+  - alias: 出門狀態下門外開鎖 → 240 小時內開客廳與浴室門口燈並解除出門狀態
+    conditions:
+    - condition: trigger
+      id: return_unlock
+    - condition: state
+      entity_id: input_boolean.home_away_mode
+      state: 'on'
+    - condition: template
+      value_template: '{{ trigger.to_state.attributes.get(''操作位置'') | int(-1) == 2 and trigger.to_state.attributes.get(''锁动作'')
+        | int(-1) == 2 }}'
+    sequence:
+    - if:
+      - condition: template
+        value_template: '{{ (now() - states.input_boolean.home_away_mode.last_changed).total_seconds() <= 864000 }}'
+      then:
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.bath_door_group
+          - light.living_group
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.home_away_mode
+mode: queued

@@ -1,0 +1,32 @@
+id: '1794127804112'
+alias: 主臥窗簾排程
+description: 從米家主臥窗簾搬移；08時關日簾，17時開日簾後2分鐘關夜簾
+triggers:
+- trigger: time
+  at: 08:00:00
+  id: morning
+- trigger: time
+  at: '17:00:00'
+  id: evening
+conditions: []
+actions:
+- choose:
+  - conditions:
+    - condition: trigger
+      id: morning
+    sequence:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.novo_cn_1162116970_e38_s_2
+  - conditions:
+    - condition: trigger
+      id: evening
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.novo_cn_1162116970_e38_s_2
+    - delay: 00:02:00
+    - action: cover.close_cover
+      target:
+        entity_id: cover.novo_cn_1162116970_e38_s_3
+mode: single

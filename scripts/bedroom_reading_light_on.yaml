@@ -1,0 +1,29 @@
+alias: 臥室護眼閱讀開燈（分時段）
+description: 哥哥／弟弟房間共用開燈腳本：06:00-18:59 套用白天閱讀亮度色溫（預設95%/4800K），19:00-05:59 套用晚上護眼亮度色溫（預設75%/4000K）
+icon: mdi:book-open-page-variant
+mode: parallel
+max: 4
+fields:
+  target_light:
+    name: 目標燈組
+    required: true
+    selector:
+      entity:
+        domain: light
+sequence:
+- action: light.turn_on
+  target:
+    entity_id: '{{ target_light }}'
+- delay: 00:00:02
+- variables:
+    is_day: '{{ 6 <= now().hour < 19 }}'
+    target_brightness: '{{ states(''input_number.mi_brightness_reading'') | int(95) if is_day else states(''input_number.mi_brightness_reading_evening'')
+      | int(75) }}'
+    target_kelvin: '{{ states(''input_number.mi_kelvin_reading'') | int(4800) if is_day else states(''input_number.mi_kelvin_reading_evening'')
+      | int(4000) }}'
+- action: light.turn_on
+  target:
+    entity_id: '{{ target_light }}'
+  data:
+    brightness_pct: '{{ target_brightness }}'
+    kelvin: '{{ target_kelvin }}'
