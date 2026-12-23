@@ -1,7 +1,18 @@
 id: '1780836180188'
 alias: 廚房感應開燈
-description: 升級分時段護眼開燈：感應有人依時段套用白天／晚上亮度色溫，19:00 若開燈中自動切換
+description: 升級分時段護眼開燈：廚房開關左／中鍵單擊切換廚房燈；感應有人依時段套用白天／晚上亮度色溫，19:00 若開燈中自動切換
 triggers:
+- id: switch_click
+  alias: 廚房開關左／中鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886883498_akult3_click_e_5_1
+  - event.090615_cn_886883498_akult3_click_e_6_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
 - id: occupied
   alias: 廚房感應到有人
   trigger: state
@@ -16,6 +27,14 @@ triggers:
 conditions: []
 actions:
 - choose:
+  - alias: 廚房開關左／中鍵單擊 → 切換廚房分時段護眼燈
+    conditions:
+    - condition: trigger
+      id: switch_click
+    sequence:
+    - action: script.toggle_bedroom_light
+      data:
+        room: kitchen
   - alias: 感應有人 → 分時段護眼開燈
     conditions:
     - condition: trigger
