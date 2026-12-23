@@ -969,7 +969,7 @@ views:
           heading_style: subtitle
           icon: mdi:curtains
         - type: grid
-          columns: 4
+          columns: 3
           square: false
           cards:
           - type: custom:button-card
@@ -1025,7 +1025,7 @@ views:
               - font-weight: '600'
               - color: var(--primary-text-color)
           - type: custom:button-card
-            name: 打開 20%
+            name: 下留 20%
             icon: mdi:blinds-open
             show_state: false
             tap_action:
@@ -1045,6 +1045,36 @@ views:
               - width: 22px
               - height: 22px
               - color: '#38bdf8'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
+        - type: grid
+          columns: 2
+          square: false
+          cards:
+          - type: custom:button-card
+            name: 全開
+            icon: mdi:window-open-variant
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room1
+                action_mode: open_all
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#10b981'
               - margin-bottom: 4px
               name:
               - font-size: 13px
@@ -1151,7 +1181,7 @@ views:
           heading_style: subtitle
           icon: mdi:curtains
         - type: grid
-          columns: 4
+          columns: 3
           square: false
           cards:
           - type: custom:button-card
@@ -1207,7 +1237,7 @@ views:
               - font-weight: '600'
               - color: var(--primary-text-color)
           - type: custom:button-card
-            name: 打開 20%
+            name: 下留 20%
             icon: mdi:blinds-open
             show_state: false
             tap_action:
@@ -1227,6 +1257,36 @@ views:
               - width: 22px
               - height: 22px
               - color: '#38bdf8'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
+        - type: grid
+          columns: 2
+          square: false
+          cards:
+          - type: custom:button-card
+            name: 全開
+            icon: mdi:window-open-variant
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room2
+                action_mode: open_all
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#10b981'
               - margin-bottom: 4px
               name:
               - font-size: 13px
@@ -1333,7 +1393,7 @@ views:
           heading_style: subtitle
           icon: mdi:curtains
         - type: grid
-          columns: 4
+          columns: 3
           square: false
           cards:
           - type: custom:button-card
@@ -1389,7 +1449,7 @@ views:
               - font-weight: '600'
               - color: var(--primary-text-color)
           - type: custom:button-card
-            name: 打開 20%
+            name: 下留 20%
             icon: mdi:blinds-open
             show_state: false
             tap_action:
@@ -1409,6 +1469,36 @@ views:
               - width: 22px
               - height: 22px
               - color: '#38bdf8'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
+        - type: grid
+          columns: 2
+          square: false
+          cards:
+          - type: custom:button-card
+            name: 全開
+            icon: mdi:window-open-variant
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room3
+                action_mode: open_all
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#10b981'
               - margin-bottom: 4px
               name:
               - font-size: 13px

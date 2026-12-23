@@ -1,5 +1,5 @@
 alias: 臥室日夜窗簾情境控制
-description: 統一控制主臥／哥哥／弟弟房間日夜窗簾：日簾全降、夜簾全降、打開20%、停止
+description: 統一控制主臥／哥哥／弟弟房間日夜窗簾：日簾全降、夜簾全降、遮80%下留20%（08:00-16:59 自動用日簾、17:00-07:59 自動用夜簾）、全開、停止
 icon: mdi:curtains
 mode: restart
 fields:
@@ -21,6 +21,7 @@ fields:
         - day
         - night
         - open20
+        - open_all
         - stop
 sequence:
 - variables:
@@ -34,27 +35,17 @@ sequence:
       room3: cover.novo_cn_1161978346_e38_s_3
     day_cover: '{{ day_map[room] }}'
     night_cover: '{{ night_map[room] }}'
+    is_daytime: '{{ 8 <= now().hour < 17 }}'
 - choose:
-  - alias: 日簾全降（先收夜簾再降日簾）
+  - alias: 日簾全降（整面透光日簾）
     conditions:
     - condition: template
       value_template: '{{ action_mode == ''day'' }}'
     sequence:
-    - action: cover.open_cover
-      target:
-        entity_id: '{{ night_cover }}'
-    - delay: 00:00:02
-    - if:
-      - condition: template
-        value_template: '{{ is_state(night_cover, ''opening'') }}'
-      then:
-      - wait_template: '{{ not is_state(night_cover, ''opening'') }}'
-        timeout: 00:01:30
-        continue_on_timeout: true
     - action: cover.close_cover
       target:
         entity_id: '{{ day_cover }}'
-  - alias: 夜簾全降（先收日簾等收完再降夜簾）
+  - alias: 夜簾全降（先收日簾到頂，再降夜簾到底）
     conditions:
     - condition: template
       value_template: '{{ action_mode == ''night'' }}'
@@ -73,27 +64,51 @@ sequence:
     - action: cover.close_cover
       target:
         entity_id: '{{ night_cover }}'
-  - alias: 打開 20%（收夜簾＋日簾設 20%）
+  - alias: 遮80%下留20%（08:00-16:59 日簾遮80%、17:00-07:59 夜簾遮80%）
     conditions:
     - condition: template
       value_template: '{{ action_mode == ''open20'' }}'
     sequence:
-    - action: cover.open_cover
-      target:
-        entity_id: '{{ night_cover }}'
-    - delay: 00:00:02
     - if:
       - condition: template
-        value_template: '{{ is_state(night_cover, ''opening'') }}'
+        value_template: '{{ is_daytime }}'
       then:
-      - wait_template: '{{ not is_state(night_cover, ''opening'') }}'
-        timeout: 00:01:30
-        continue_on_timeout: true
-    - action: cover.set_cover_position
+      - alias: 白天（08:00-16:59）：雙桿停在 20%（上方 80% 為日簾，下方 20% 打開）
+        action: cover.set_cover_position
+        target:
+          entity_id:
+          - '{{ night_cover }}'
+          - '{{ day_cover }}'
+        data:
+          position: 20
+      else:
+      - alias: 晚上（17:00-07:59）：先收日簾到頂，再將夜簾停在 20%（上方 80% 為夜簾，下方 20% 打開）
+        action: cover.open_cover
+        target:
+          entity_id: '{{ day_cover }}'
+      - delay: 00:00:02
+      - if:
+        - condition: template
+          value_template: '{{ is_state(day_cover, ''opening'') }}'
+        then:
+        - wait_template: '{{ not is_state(day_cover, ''opening'') }}'
+          timeout: 00:01:30
+          continue_on_timeout: true
+      - action: cover.set_cover_position
+        target:
+          entity_id: '{{ night_cover }}'
+        data:
+          position: 20
+  - alias: 全開（日簾與夜簾皆收到最頂端）
+    conditions:
+    - condition: template
+      value_template: '{{ action_mode == ''open_all'' }}'
+    sequence:
+    - action: cover.open_cover
       target:
-        entity_id: '{{ day_cover }}'
-      data:
-        position: 80
+        entity_id:
+        - '{{ day_cover }}'
+        - '{{ night_cover }}'
   - alias: 停止窗簾
     conditions:
     - condition: template
