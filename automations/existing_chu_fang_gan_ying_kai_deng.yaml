@@ -1,16 +1,41 @@
 id: '1780836180188'
 alias: 廚房感應開燈
-description: ''
+description: 升級分時段護眼開燈：感應有人依時段套用白天／晚上亮度色溫，19:00 若開燈中自動切換
 triggers:
-- trigger: state
+- id: occupied
+  alias: 廚房感應到有人
+  trigger: state
   entity_id:
   - sensor.kitchen
   from: 无人
   to: 有人
+- id: evening_shift
+  alias: 19:00 柔和切換為晚上護眼亮度色溫
+  trigger: time
+  at: '19:00:00'
 conditions: []
 actions:
-- type: turn_on
-  device_id: 34d10fd06f285e3e0e2651b38e6a3ec1
-  entity_id: a78018965e7c6c5da038229e94d96b52
-  domain: light
-mode: single
+- choose:
+  - alias: 感應有人 → 分時段護眼開燈
+    conditions:
+    - condition: trigger
+      id: occupied
+    sequence:
+    - action: script.bedroom_reading_light_on
+      data:
+        target_light: light.kitchen_group
+  - alias: 19:00 若廚房燈開著 → 轉為晚上護眼亮度色溫
+    conditions:
+    - condition: trigger
+      id: evening_shift
+    - condition: state
+      entity_id: light.kitchen_group
+      state: 'on'
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.kitchen_group
+      data:
+        brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
+        kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
+mode: restart

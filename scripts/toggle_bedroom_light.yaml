@@ -1,28 +1,57 @@
-alias: 臥室閱讀燈開關切換
-description: 哥哥／弟弟房間一鍵開關燈：關閉時呼叫分時段護眼閱讀開燈，開啟時直接關燈
+alias: 各區護眼燈光開關切換
+description: 客廳／主臥／哥哥／弟弟／工作區／廚房一鍵開關燈：關閉時開燈並自動套用分時段護眼亮度色溫，開啟時直接關燈
 icon: mdi:ceiling-light
 mode: parallel
-max: 3
+max: 6
 fields:
   room:
-    name: 房間代碼
+    name: 區域代碼
     required: true
     selector:
       select:
         options:
+        - living
+        - room1
         - room2
         - room3
+        - work
+        - kitchen
 sequence:
-- variables:
-    target_light: '{{ ''light.room2_group'' if room == ''room2'' else ''light.room3_group'' }}'
-- if:
-  - condition: template
-    value_template: '{{ is_state(target_light, ''on'') }}'
-  then:
-  - action: light.turn_off
-    target:
-      entity_id: '{{ target_light }}'
-  else:
-  - action: script.bedroom_reading_light_on
-    data:
-      target_light: '{{ target_light }}'
+- choose:
+  - alias: 主臥（維持工作模式並關閉床頭主臥射燈1）
+    conditions:
+    - condition: template
+      value_template: '{{ room == ''room1'' }}'
+    sequence:
+    - if:
+      - condition: state
+        entity_id: light.room1_group
+        state: 'on'
+      then:
+      - action: script.turn_on
+        target:
+          entity_id: script.room1_off
+      else:
+      - action: script.turn_on
+        target:
+          entity_id: script.room1_work
+  default:
+  - variables:
+      room_map:
+        living: light.living_group
+        room2: light.room2_group
+        room3: light.room3_group
+        work: light.work_group
+        kitchen: light.kitchen_group
+      target_light: '{{ room_map[room] }}'
+  - if:
+    - condition: template
+      value_template: '{{ is_state(target_light, ''on'') }}'
+    then:
+    - action: light.turn_off
+      target:
+        entity_id: '{{ target_light }}'
+    else:
+    - action: script.bedroom_reading_light_on
+      data:
+        target_light: '{{ target_light }}'

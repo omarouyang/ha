@@ -1,6 +1,6 @@
 id: migrated_living_light
 alias: 客廳 | 感應開關燈
-description: 從米家「客廳 | 有人開燈」與「客廳 | 全部感應器沒人就關燈」合併搬移；客廳有人開燈，客廳＋工作區＋廚房皆無人時關燈
+description: 從米家搬移並升級分時段護眼光：非電影模式時客廳有人依時段開燈、19:00 自動轉晚上護眼色溫；客廳＋工作區＋廚房皆無人時關燈
 triggers:
 - id: living_occupied
   alias: 客廳感應到有人
@@ -9,6 +9,10 @@ triggers:
   - sensor.living
   from: 无人
   to: 有人
+- id: evening_shift
+  alias: 19:00 柔和切換為晚上護眼亮度色溫
+  trigger: time
+  at: '19:00:00'
 - id: zone_unoccupied
   alias: 客廳／工作區／廚房任一變無人
   trigger: state
@@ -21,14 +25,34 @@ triggers:
 conditions: []
 actions:
 - choose:
-  - alias: 客廳有人 → 開啟客廳全部燈組
+  - alias: 客廳有人且非電影模式 → 分時段護眼開燈
     conditions:
     - condition: trigger
       id: living_occupied
+    - condition: state
+      entity_id: input_boolean.living_movie_mode_active
+      state: 'off'
+    sequence:
+    - action: script.bedroom_reading_light_on
+      data:
+        target_light: light.living_group
+  - alias: 19:00 若客廳燈開著且非電影模式 → 轉為晚上護眼亮度色溫
+    conditions:
+    - condition: trigger
+      id: evening_shift
+    - condition: state
+      entity_id: light.living_group
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.living_movie_mode_active
+      state: 'off'
     sequence:
     - action: light.turn_on
       target:
         entity_id: light.living_group
+      data:
+        brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
+        kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
   - alias: 客廳＋工作區＋廚房皆無人 → 關閉客廳全部燈組
     conditions:
     - condition: trigger

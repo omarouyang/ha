@@ -1,5 +1,5 @@
 alias: 客廳開燈
-description: 從米家「虛擬事件 | 客廳開燈」搬移；重置客廳全部燈組，若 4 小時內開過電影模式則順便打開客廳窗簾
+description: 從米家「虛擬事件 | 客廳開燈」搬移並升級分時段護眼開燈；若 4 小時內開過電影模式則順便打開客廳窗簾
 icon: mdi:sofa
 mode: restart
 sequence:
@@ -26,7 +26,7 @@ sequence:
   target:
     entity_id: light.living_group
 - delay: 00:00:02
-- alias: 開啟客廳全部燈組
-  action: light.turn_on
-  target:
-    entity_id: light.living_group
+- alias: 以分時段護眼亮度色溫開啟客廳全部燈組
+  action: script.bedroom_reading_light_on
+  data:
+    target_light: light.living_group

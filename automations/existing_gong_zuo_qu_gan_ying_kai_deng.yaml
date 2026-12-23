@@ -1,20 +1,41 @@
 id: '1780836622237'
 alias: 工作區感應開燈
-description: ''
+description: 升級分時段護眼開燈：感應有人依時段套用白天／晚上閱讀亮度色溫，19:00 若開燈中自動切換
 triggers:
-- trigger: state
+- id: occupied
+  alias: 工作區感應到有人
+  trigger: state
   entity_id:
   - sensor.work
   from: 无人
   to: 有人
+- id: evening_shift
+  alias: 19:00 柔和切換為晚上護眼亮度色溫
+  trigger: time
+  at: '19:00:00'
 conditions: []
 actions:
-- action: light.turn_on
-  metadata: {}
-  data:
-    kelvin: 5358
-    brightness_pct: 100
-  target:
-    entity_id: light.work_group
-  alias: 開啟工作區的燈
-mode: single
+- choose:
+  - alias: 感應有人 → 分時段護眼開燈
+    conditions:
+    - condition: trigger
+      id: occupied
+    sequence:
+    - action: script.bedroom_reading_light_on
+      data:
+        target_light: light.work_group
+  - alias: 19:00 若工作區燈開著 → 轉為晚上護眼亮度色溫
+    conditions:
+    - condition: trigger
+      id: evening_shift
+    - condition: state
+      entity_id: light.work_group
+      state: 'on'
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.work_group
+      data:
+        brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
+        kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
+mode: restart

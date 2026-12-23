@@ -1,19 +1,44 @@
 id: '1777800597981'
 alias: 主臥感應邏輯開燈
-description: ''
+description: 工作模式下感應有人套用分時段護眼開燈；19:00 若開燈中自動切換為晚上護眼亮度色溫
 triggers:
-- trigger: state
+- id: occupied
+  alias: 感應到有人
+  trigger: state
   entity_id:
   - sensor.room1
   from: 无人
   to: 有人
-  alias: 感應到有人
+- id: evening_shift
+  alias: 19:00 柔和切換為晚上護眼亮度色溫
+  trigger: time
+  at: '19:00:00'
 conditions:
 - condition: state
   entity_id: input_select.room1_mode
   state: 工作
+- condition: state
+  entity_id: switch.room1_sleep
+  state: 'off'
 actions:
-- action: script.turn_on
-  target:
-    entity_id: script.room1_work
-mode: single
+- choose:
+  - alias: 感應有人 → 執行主臥工作模式
+    conditions:
+    - condition: trigger
+      id: occupied
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.room1_work
+  - alias: 19:00 若主臥燈開著 → 切換為晚上護眼亮度色溫
+    conditions:
+    - condition: trigger
+      id: evening_shift
+    - condition: state
+      entity_id: light.room1_group
+      state: 'on'
+    sequence:
+    - action: script.turn_on
+      target:
+        entity_id: script.room1_work
+mode: restart

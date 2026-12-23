@@ -820,21 +820,22 @@ views:
         square: false
         cards:
         - type: tile
-          entity: script.living_light_on
-          name: 客廳開燈
-          icon: mdi:lightbulb-on
+          entity: light.living_group
+          name: 客廳燈光
+          icon: mdi:ceiling-light
           color: amber
-          hide_state: true
           tap_action:
             action: perform-action
-            perform_action: script.turn_on
-            target:
-              entity_id: script.living_light_on
+            perform_action: script.toggle_bedroom_light
+            data:
+              room: living
           icon_tap_action:
             action: perform-action
-            perform_action: script.turn_on
-            target:
-              entity_id: script.living_light_on
+            perform_action: script.toggle_bedroom_light
+            data:
+              room: living
+          hold_action:
+            action: more-info
         - type: tile
           entity: script.living_movie_mode
           name: 客廳電影模式
@@ -851,12 +852,6 @@ views:
             perform_action: script.turn_on
             target:
               entity_id: script.living_movie_mode
-      - type: tile
-        entity: light.living_group
-        name: 客廳全部燈組
-        features:
-        - type: light-brightness
-        - type: light-color-temp
       - type: grid
         columns: 2
         square: false
@@ -916,6 +911,38 @@ views:
         square: false
         cards:
         - type: tile
+          entity: light.room1_group
+          name: 主臥燈光
+          icon: mdi:ceiling-light
+          color: amber
+          tap_action:
+            action: perform-action
+            perform_action: script.toggle_bedroom_light
+            data:
+              room: room1
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.toggle_bedroom_light
+            data:
+              room: room1
+          hold_action:
+            action: more-info
+        - type: tile
+          entity: switch.room1_sleep
+          name: 睡眠模式
+          icon: mdi:weather-night
+          color: indigo
+          tap_action:
+            action: perform-action
+            perform_action: script.toggle_bedroom_sleep
+            data:
+              room: room1
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.toggle_bedroom_sleep
+            data:
+              room: room1
+        - type: tile
           entity: script.room1_work
           name: 工作模式
           icon: mdi:desk-lamp
@@ -947,43 +974,6 @@ views:
             perform_action: script.turn_on
             target:
               entity_id: script.room1_movie
-        - type: tile
-          entity: switch.room1_sleep
-          name: 睡眠模式
-          icon: mdi:weather-night
-          color: indigo
-          tap_action:
-            action: perform-action
-            perform_action: script.toggle_bedroom_sleep
-            data:
-              room: room1
-          icon_tap_action:
-            action: perform-action
-            perform_action: script.toggle_bedroom_sleep
-            data:
-              room: room1
-        - type: tile
-          entity: script.room1_off
-          name: 主臥關燈
-          icon: mdi:lightbulb-off
-          color: grey
-          hide_state: true
-          tap_action:
-            action: perform-action
-            perform_action: script.turn_on
-            target:
-              entity_id: script.room1_off
-          icon_tap_action:
-            action: perform-action
-            perform_action: script.turn_on
-            target:
-              entity_id: script.room1_off
-      - type: tile
-        entity: light.room1_group
-        name: 主臥燈組
-        features:
-        - type: light-brightness
-        - type: light-color-temp
       - type: grid
         columns: 2
         square: false
@@ -1452,10 +1442,21 @@ views:
         close_on_click: false
       - type: tile
         entity: light.work_group
-        name: 工作區燈組
-        features:
-        - type: light-brightness
-        - type: light-color-temp
+        name: 工作區燈光
+        icon: mdi:ceiling-light
+        color: amber
+        tap_action:
+          action: perform-action
+          perform_action: script.toggle_bedroom_light
+          data:
+            room: work
+        icon_tap_action:
+          action: perform-action
+          perform_action: script.toggle_bedroom_light
+          data:
+            room: work
+        hold_action:
+          action: more-info
       - type: tile
         entity: sensor.work
         name: 工作區有人狀態
@@ -1474,10 +1475,21 @@ views:
         close_on_click: false
       - type: tile
         entity: light.kitchen_group
-        name: 廚房燈組
-        features:
-        - type: light-brightness
-        - type: light-color-temp
+        name: 廚房燈光
+        icon: mdi:ceiling-light
+        color: amber
+        tap_action:
+          action: perform-action
+          perform_action: script.toggle_bedroom_light
+          data:
+            room: kitchen
+        icon_tap_action:
+          action: perform-action
+          perform_action: script.toggle_bedroom_light
+          data:
+            room: kitchen
+        hold_action:
+          action: more-info
       - type: tile
         entity: cover.novo_cn_1155230910_k25_s_2
         name: 廚房卷簾
