@@ -1,5 +1,5 @@
 alias: 臥室日夜窗簾情境控制
-description: 統一控制哥哥／弟弟房間日夜窗簾：日簾全降、夜簾全降、打開20%、停止
+description: 統一控制主臥／哥哥／弟弟房間日夜窗簾：日簾全降、夜簾全降、打開20%、停止
 icon: mdi:curtains
 mode: restart
 fields:
@@ -9,6 +9,7 @@ fields:
     selector:
       select:
         options:
+        - room1
         - room2
         - room3
   action_mode:
@@ -23,8 +24,16 @@ fields:
         - stop
 sequence:
 - variables:
-    day_cover: '{{ ''cover.novo_cn_1162115077_e38_s_2'' if room == ''room2'' else ''cover.novo_cn_1161978346_e38_s_2'' }}'
-    night_cover: '{{ ''cover.novo_cn_1162115077_e38_s_3'' if room == ''room2'' else ''cover.novo_cn_1161978346_e38_s_3'' }}'
+    day_map:
+      room1: cover.novo_cn_1162116970_e38_s_2
+      room2: cover.novo_cn_1162115077_e38_s_2
+      room3: cover.novo_cn_1161978346_e38_s_2
+    night_map:
+      room1: cover.novo_cn_1162116970_e38_s_3
+      room2: cover.novo_cn_1162115077_e38_s_3
+      room3: cover.novo_cn_1161978346_e38_s_3
+    day_cover: '{{ day_map[room] }}'
+    night_cover: '{{ night_map[room] }}'
 - choose:
   - alias: 日簾全降（先收夜簾再降日簾）
     conditions:

@@ -962,20 +962,120 @@ views:
             perform_action: script.turn_on
             target:
               entity_id: script.room1_movie
-      - type: grid
-        columns: 2
-        square: false
+      - type: vertical-stack
         cards:
-        - type: tile
-          entity: cover.novo_cn_1162116970_e38_s_2
-          name: 主臥日簾
-          features:
-          - type: cover-open-close
-        - type: tile
-          entity: cover.novo_cn_1162116970_e38_s_3
-          name: 主臥夜簾
-          features:
-          - type: cover-open-close
+        - type: heading
+          heading: 主臥窗簾
+          heading_style: subtitle
+          icon: mdi:curtains
+        - type: grid
+          columns: 4
+          square: false
+          cards:
+          - type: custom:button-card
+            name: 日簾全降
+            icon: mdi:weather-sunny
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room1
+                action_mode: day
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#f59e0b'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
+          - type: custom:button-card
+            name: 夜簾全降
+            icon: mdi:weather-night
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room1
+                action_mode: night
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#818cf8'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
+          - type: custom:button-card
+            name: 打開 20%
+            icon: mdi:blinds-open
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room1
+                action_mode: open20
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#38bdf8'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
+          - type: custom:button-card
+            name: 停止
+            icon: mdi:stop-circle-outline
+            show_state: false
+            tap_action:
+              action: call-service
+              service: script.set_bedroom_curtain
+              service_data:
+                room: room1
+                action_mode: stop
+            styles:
+              card:
+              - padding: 12px 6px
+              - border-radius: 12px
+              - background: var(--secondary-background-color, rgba(255,255,255,0.06))
+              - border: 1px solid var(--divider-color, rgba(255,255,255,0.1))
+              - cursor: pointer
+              icon:
+              - width: 22px
+              - height: 22px
+              - color: '#94a3b8'
+              - margin-bottom: 4px
+              name:
+              - font-size: 13px
+              - font-weight: '600'
+              - color: var(--primary-text-color)
       - type: tile
         entity: humidifier.xiaomi_cn_742059730_13l
         name: 主臥除濕機
