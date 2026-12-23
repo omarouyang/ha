@@ -1,6 +1,6 @@
 id: migrated_living_light
 alias: 客廳 | 感應開關燈
-description: 從米家搬移並升級分時段護眼光：貓跳台旁開關 3 鍵單擊切換客廳燈；非電影模式時客廳有人依時段開燈、19:00 自動轉晚上護眼色溫；客廳＋工作區＋廚房皆無人時關燈，並於客廳關燈時自動解除電影模式標記
+description: 從米家搬移並升級分時段護眼光：貓跳台旁開關 3 鍵單擊切換客廳燈；非電影模式時客廳有人依時段開燈、19:00 自動轉晚上護眼色溫；客廳＋工作區＋廚房皆無人且客廳攝影機人數歸零持續 30 秒才關燈，並於客廳關燈時自動解除電影模式標記
 triggers:
 - id: switch_click
   alias: 貓跳台旁開關左／中／右鍵單擊
@@ -34,6 +34,13 @@ triggers:
   - sensor.kitchen
   from: 有人
   to: 无人
+- id: cam_zero
+  alias: 客廳攝影機人數歸零持續 30 秒
+  trigger: state
+  entity_id:
+  - sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
+  to: '0'
+  for: '00:00:30'
 - id: living_light_off
   alias: 客廳燈組關閉時自動解除電影模式標記
   trigger: state
@@ -80,10 +87,12 @@ actions:
       data:
         brightness_pct: '{{ states(''input_number.mi_brightness_reading_evening'') | int(75) }}'
         color_temp_kelvin: '{{ states(''input_number.mi_kelvin_reading_evening'') | int(4000) }}'
-  - alias: 客廳＋工作區＋廚房皆無人 → 關閉客廳全部燈組
+  - alias: 客廳＋工作區＋廚房皆無人且攝影機持續無人 30 秒 → 關閉客廳全部燈組
     conditions:
     - condition: trigger
-      id: zone_unoccupied
+      id:
+      - zone_unoccupied
+      - cam_zero
     - condition: state
       entity_id: sensor.living
       state: 无人
@@ -93,6 +102,14 @@ actions:
     - condition: state
       entity_id: sensor.kitchen
       state: 无人
+    - condition: template
+      value_template: >-
+        {% set cam = states.sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30 %}
+        {% if cam is none or cam.state in ['unavailable', 'unknown'] %}
+          true
+        {% else %}
+          {{ cam.state | int(0) == 0 and (now() - cam.last_changed).total_seconds() >= 29 }}
+        {% endif %}
     sequence:
     - action: light.turn_off
       target:
