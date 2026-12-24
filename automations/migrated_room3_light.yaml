@@ -158,4 +158,5 @@ actions:
     - action: switch.turn_off
       target:
         entity_id: switch.room3_sleep
-mode: restart
+mode: parallel
+max: 5
