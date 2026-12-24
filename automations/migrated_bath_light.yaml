@@ -1,6 +1,6 @@
 id: migrated_bath_light
 alias: 浴室 | 燈光
-description: 從米家「浴室 | 燈光」搬移並優化：感應與開關 3 鍵切換浴室燈光、設定三燈亮度色溫；僅在燈組實際仍為關閉時最多重試 3 次（修正原本感應器照度恆為 0 導致每次連打 4 次的問題）
+description: 從米家「浴室 | 燈光」搬移並優化：感應與開關 3 鍵切換浴室燈光、設定三燈亮度色溫；僅在燈組實際仍為關閉時最多重試 3 次；關燈時單獨補關浴室間接照明，並於無人且燈組已關時自動補關漏包彈回的子燈
 triggers:
 - id: occupied
   alias: 浴室感應到有人
@@ -28,6 +28,15 @@ triggers:
   not_to:
   - unavailable
   - unknown
+- id: sub_light_rebound
+  alias: 浴室子燈漏包彈回亮起持續 5 秒
+  trigger: state
+  entity_id:
+  - light.ftd_cn_1121301829_nomain_s_2
+  - light.seomsh_cn_2000011347_wy0a01_s_2
+  - light.seomsh_cn_2000020988_wy0a01_s_2
+  to: 'on'
+  for: '00:00:05'
 conditions: []
 actions:
 - choose:
@@ -71,7 +80,7 @@ actions:
           condition: state
           entity_id: light.bath_group
           state: 'off'
-  - alias: 無人 → 關燈
+  - alias: 無人 → 關燈並單獨補關浴室間接照明
     conditions:
     - condition: trigger
       id: unoccupied
@@ -79,6 +88,15 @@ actions:
     - action: light.turn_off
       target:
         entity_id: light.bath_group
+    - delay: '00:00:01'
+    - if:
+      - condition: state
+        entity_id: sensor.bath
+        state: 无人
+      then:
+      - action: light.turn_off
+        target:
+          entity_id: light.ftd_cn_1121301829_nomain_s_2
   - alias: 開關單擊 → 切換開關燈
     conditions:
     - condition: trigger
@@ -128,4 +146,23 @@ actions:
       - action: light.turn_off
         target:
           entity_id: light.bath_group
-mode: restart
+      - delay: '00:00:01'
+      - action: light.turn_off
+        target:
+          entity_id: light.ftd_cn_1121301829_nomain_s_2
+  - alias: 無人且燈組已關閉卻有子燈彈回 → 單獨點名補關
+    conditions:
+    - condition: trigger
+      id: sub_light_rebound
+    - condition: state
+      entity_id: sensor.bath
+      state: 无人
+    - condition: state
+      entity_id: light.bath_group
+      state: 'off'
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: '{{ trigger.entity_id }}'
+mode: parallel
+max: 5

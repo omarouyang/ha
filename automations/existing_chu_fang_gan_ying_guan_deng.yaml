@@ -1,16 +1,57 @@
 id: '1780836275103'
 alias: 廚房感應關燈
-description: ''
+description: 廚房感應無人時關閉廚房燈組並單獨補關廚房櫃下條燈；若燈組已關且無人時有任一子燈漏包彈回亮起，5 秒後自動點名補關
 triggers:
-- trigger: state
+- id: unoccupied
+  alias: 廚房感應變無人
+  trigger: state
   entity_id:
   - sensor.kitchen
   from: 有人
   to: 无人
+- id: sub_light_rebound
+  alias: 廚房子燈漏包彈回亮起持續 5 秒
+  trigger: state
+  entity_id:
+  - light.ftd_cn_1124109281_nomain_s_2
+  - light.seomsh_cn_2000159585_wy0a01_s_2
+  - light.seomsh_cn_2000255085_wy0a01_s_2
+  - light.seomsh_cn_2000022377_wy0a01_s_2
+  to: 'on'
+  for: '00:00:05'
 conditions: []
 actions:
-- type: turn_off
-  device_id: 34d10fd06f285e3e0e2651b38e6a3ec1
-  entity_id: a78018965e7c6c5da038229e94d96b52
-  domain: light
-mode: single
+- choose:
+  - alias: 廚房無人 → 關閉燈組並單獨補關廚下條燈
+    conditions:
+    - condition: trigger
+      id: unoccupied
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.kitchen_group
+    - delay: '00:00:01'
+    - if:
+      - condition: state
+        entity_id: sensor.kitchen
+        state: 无人
+      then:
+      - action: light.turn_off
+        target:
+          entity_id: light.ftd_cn_1124109281_nomain_s_2
+  - alias: 無人且燈組已關閉卻有子燈彈回 → 單獨點名補關
+    conditions:
+    - condition: trigger
+      id: sub_light_rebound
+    - condition: state
+      entity_id: sensor.kitchen
+      state: 无人
+    - condition: state
+      entity_id: light.kitchen_group
+      state: 'off'
+    sequence:
+    - action: light.turn_off
+      target:
+        entity_id: '{{ trigger.entity_id }}'
+mode: parallel
+max: 5
