@@ -141,6 +141,18 @@ views:
         columns: 6
         rows: 1
       icon: mdi:bullhorn
+    - type: tile
+      entity: automation.qian_yang_tai_you_ren_hui_lai_liao
+      name: 回家語音廣播
+      icon: mdi:account-voice
+      color: green
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
   - type: grid
     cards:
     - type: heading

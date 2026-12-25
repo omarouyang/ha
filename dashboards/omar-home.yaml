@@ -1210,6 +1210,49 @@ views:
           - background: 'linear-gradient(135deg, #ef4444, #dc2626)'
           - border: '1.5px solid #b91c1c'
           - box-shadow: 0 4px 16px rgba(239, 68, 68, 0.45)
+    - type: custom:button-card
+      entity: automation.qian_yang_tai_you_ren_hui_lai_liao
+      show_icon: false
+      show_name: false
+      show_state: false
+      grid_options:
+        columns: full
+      tap_action:
+        action: call-service
+        service: automation.toggle
+        target:
+          entity_id: automation.qian_yang_tai_you_ren_hui_lai_liao
+      custom_fields:
+        bar: "[[[\n  const on = entity && entity.state === 'on';\n  const leftHtml\
+          \ = on\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
+          ><ha-icon icon=\"mdi:volume-high\" style=\"--mdc-icon-size:20px;color:#10b981;\"\
+          ></ha-icon>回家語音廣播</span>`\n    : `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fef3c7;\"\
+          ><ha-icon icon=\"mdi:volume-off\" style=\"--mdc-icon-size:20px;color:#fbbf24;\"\
+          ></ha-icon>回家語音廣播（已靜音）</span>`;\n  const rightHtml = on\n    ? `<span style=\"\
+          font-size:12px;color:var(--secondary-text-color);\">開啟中 · 點擊暫停</span>`\n\
+          \    : `<span style=\"font-size:12px;color:rgba(254,243,199,0.92);\">上課勿擾中\
+          \ · 點擊恢復</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\"\
+          >${leftHtml}${rightHtml}</div>`;\n]]]"
+      styles:
+        card:
+        - padding: 11px 16px
+        - border-radius: 14px
+        - border: 1px solid rgba(148, 163, 184, 0.2)
+        - cursor: pointer
+        grid:
+        - grid-template-areas: '"bar"'
+        - grid-template-columns: 1fr
+        custom_fields:
+          bar:
+          - width: 100%
+      state:
+      - value: 'off'
+        styles:
+          card:
+          - background: linear-gradient(135deg, rgba(180, 83, 9, 0.92), rgba(146,
+              64, 14, 0.95))
+          - border: '1.5px solid #f59e0b'
+          - box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35)
   - type: grid
     column_span: 2
     cards:
@@ -2263,6 +2306,15 @@ views:
           perform_action: counter.reset
           target:
             entity_id: counter.doorbell_ring_count
+      - type: tile
+        entity: automation.qian_yang_tai_you_ren_hui_lai_liao
+        name: 回家語音廣播
+        icon: mdi:account-voice
+        color: green
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
 kiosk_mode:
   non_admin_settings:
     hide_sidebar: true
