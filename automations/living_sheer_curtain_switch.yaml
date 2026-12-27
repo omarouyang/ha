@@ -1,0 +1,62 @@
+id: living_sheer_curtain_switch
+alias: 客廳 | 紗簾牆上開關
+description: 客廳開關三鍵單擊控制客廳紗簾：左鍵開啟、中鍵暫停、右鍵關閉
+triggers:
+- id: left_open
+  alias: 客廳開關左鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886939254_akult3_click_e_5_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: mid_stop
+  alias: 客廳開關中鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886939254_akult3_click_e_6_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+- id: right_close
+  alias: 客廳開關右鍵單擊
+  trigger: state
+  entity_id:
+  - event.090615_cn_886939254_akult3_click_e_7_1
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
+conditions: []
+actions:
+- choose:
+  - alias: 左鍵 → 開啟客廳紗簾
+    conditions:
+    - condition: trigger
+      id: left_open
+    sequence:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.bjkcz_cn_929982050_kcz4_s_2
+  - alias: 中鍵 → 暫停客廳紗簾
+    conditions:
+    - condition: trigger
+      id: mid_stop
+    sequence:
+    - action: cover.stop_cover
+      target:
+        entity_id: cover.bjkcz_cn_929982050_kcz4_s_2
+  - alias: 右鍵 → 關閉客廳紗簾
+    conditions:
+    - condition: trigger
+      id: right_close
+    sequence:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.bjkcz_cn_929982050_kcz4_s_2
+mode: restart
