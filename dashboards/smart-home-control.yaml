@@ -387,6 +387,94 @@ views:
       grid_options:
         columns: 6
         rows: 1
+  - type: grid
+    cards:
+    - type: heading
+      heading: 平日鬧鐘（週一～五）
+      heading_style: title
+      icon: mdi:alarm
+    - type: entities
+      show_header_toggle: false
+      grid_options:
+        columns: 12
+      entities:
+      - entity: input_boolean.room1_alarm_enabled
+        name: 主臥平日鬧鐘
+      - entity: input_datetime.room1_alarm_time
+        name: 主臥鬧鐘時間
+      - type: divider
+      - entity: input_boolean.room2_alarm_enabled
+        name: 哥哥房間平日鬧鐘
+      - entity: input_datetime.room2_alarm_time
+        name: 哥哥鬧鐘時間
+      - type: divider
+      - entity: input_boolean.room3_alarm_enabled
+        name: 弟弟房間平日鬧鐘
+      - entity: input_datetime.room3_alarm_time
+        name: 弟弟鬧鐘時間
+    - type: tile
+      entity: script.bedroom_alarm_ring
+      name: 測試主臥
+      icon: mdi:bell-ring-outline
+      color: teal
+      hide_state: true
+      tap_action:
+        action: perform-action
+        perform_action: script.bedroom_alarm_ring
+        data:
+          room: room1
+          test_mode: true
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.bedroom_alarm_ring
+        data:
+          room: room1
+          test_mode: true
+      grid_options:
+        columns: 4
+        rows: 1
+    - type: tile
+      entity: script.bedroom_alarm_ring
+      name: 測試哥哥
+      icon: mdi:bell-ring-outline
+      color: teal
+      hide_state: true
+      tap_action:
+        action: perform-action
+        perform_action: script.bedroom_alarm_ring
+        data:
+          room: room2
+          test_mode: true
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.bedroom_alarm_ring
+        data:
+          room: room2
+          test_mode: true
+      grid_options:
+        columns: 4
+        rows: 1
+    - type: tile
+      entity: script.bedroom_alarm_ring
+      name: 測試弟弟
+      icon: mdi:bell-ring-outline
+      color: teal
+      hide_state: true
+      tap_action:
+        action: perform-action
+        perform_action: script.bedroom_alarm_ring
+        data:
+          room: room3
+          test_mode: true
+      icon_tap_action:
+        action: perform-action
+        perform_action: script.bedroom_alarm_ring
+        data:
+          room: room3
+          test_mode: true
+      grid_options:
+        columns: 4
+        rows: 1
 - title: 燈光與窗簾
   path: lights-curtains
   icon: mdi:lightbulb-group

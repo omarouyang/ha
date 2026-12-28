@@ -1,0 +1,15 @@
+- id: room1_alarm_time
+  name: 主臥鬧鐘時間
+  has_date: false
+  has_time: true
+  icon: mdi:clock-outline
+- id: room2_alarm_time
+  name: 哥哥房間鬧鐘時間
+  has_date: false
+  has_time: true
+  icon: mdi:clock-outline
+- id: room3_alarm_time
+  name: 弟弟房間鬧鐘時間
+  has_date: false
+  has_time: true
+  icon: mdi:clock-outline

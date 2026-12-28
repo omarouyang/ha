@@ -1,0 +1,97 @@
+alias: 臥室平日鬧鐘播報
+description: 依房間代號（room1/room2/room3）於小愛中控屏播報平日鬧鐘語音，並於支援音量實體時自動調高並還原音量
+icon: mdi:alarm
+mode: parallel
+max: 3
+fields:
+  room:
+    name: 房間代號
+    description: 要播報鬧鐘的房間（room1=主臥、room2=哥哥房間、room3=弟弟房間）
+    required: true
+    selector:
+      select:
+        options:
+        - room1
+        - room2
+        - room3
+  test_mode:
+    name: 測試模式
+    description: 開啟時以較低音量（45%）播報單次測試語音
+    default: false
+    selector:
+      boolean: {}
+variables:
+  notify_map:
+    room1: notify.xiaomi_cn_710448307_86v1_play_text_a_5_3
+    room2: notify.xiaomi_cn_710422804_86v1_play_text_a_5_3
+    room3: notify.xiaomi_cn_710431552_86v1_play_text_a_5_3
+  vol_map:
+    room1: number.xiaomi_cn_710448307_86v1_volume_p_2_1
+    room2: number.xiaomi_cn_710422804_86v1_volume_p_2_1
+    room3: number.xiaomi_cn_710431552_86v1_volume_p_2_1
+  label_map:
+    room1: 主臥
+    room2: 哥哥房間
+    room3: 弟弟房間
+  greet_map:
+    room1: 早安
+    room2: 哥哥早安
+    room3: 弟弟早安
+  notify_entity: '{{ notify_map.get(room, '''') }}'
+  vol_entity: '{{ vol_map.get(room, '''') }}'
+  room_label: '{{ label_map.get(room, room) }}'
+  greet: '{{ greet_map.get(room, ''早安'') }}'
+  is_test: '{{ test_mode | default(false) | bool(false) }}'
+  has_vol: '{{ vol_entity != '''' and (states(vol_entity) | is_number) }}'
+  prev_vol: '{{ (states(vol_entity) | float(30)) | round(0) | int if has_vol else 30 }}'
+  target_vol: '{{ 45 if is_test else 65 }}'
+sequence:
+- condition: template
+  value_template: '{{ notify_entity != '''' }}'
+- if:
+  - condition: template
+    value_template: '{{ has_vol }}'
+  then:
+  - alias: 調高鬧鐘音量
+    action: number.set_value
+    target:
+      entity_id: '{{ vol_entity }}'
+    data:
+      value: '{{ target_vol | int }}'
+  - delay: 00:00:01
+- if:
+  - condition: template
+    value_template: '{{ is_test }}'
+  then:
+  - alias: 播報測試語音
+    action: notify.send_message
+    target:
+      entity_id: '{{ notify_entity }}'
+    data:
+      message: 測試鬧鐘，{{ room_label }}平日鬧鐘播報正常
+  - delay: 00:00:06
+  else:
+  - alias: 第一次鬧鐘播報
+    action: notify.send_message
+    target:
+      entity_id: '{{ notify_entity }}'
+    data:
+      message: '{{ greet }}，現在時間 {{ now().hour }} 點 {{ ''%02d'' | format(now().minute) }} 分，該起床囉！'
+  - delay: 00:00:12
+  - alias: 第二次鬧鐘提醒
+    action: notify.send_message
+    target:
+      entity_id: '{{ notify_entity }}'
+    data:
+      message: 提醒一下，現在 {{ now().hour }} 點 {{ '%02d' | format(now().minute) }} 分，準備起床囉！
+  - delay: 00:00:08
+- if:
+  - condition: template
+    value_template: '{{ has_vol }}'
+  then:
+  - alias: 還原原本音量
+    action: number.set_value
+    target:
+      entity_id: '{{ vol_entity }}'
+    data:
+      value: '{{ prev_vol | int }}'

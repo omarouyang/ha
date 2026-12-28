@@ -33,17 +33,14 @@ views:
           action: navigate
           navigation_path: '#kitchen'
         custom_fields:
-          alert: "[[[\n  const sub = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
-            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+          alert: "[[[\n  const sub = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'] && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
             \ === '是';\n  const drip = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123']\
-            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
-            \ === '真';\n  const parts = [];\n  if (sub) parts.push('浸水');\n  if (drip)\
-            \ parts.push('上方滴水');\n  const txt = parts.length ? parts.join('＋') :\
-            \ '漏水';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
-            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\"\
-            >\n      <ha-icon icon=\"mdi:water-alert\" style=\"--mdc-icon-size:20px;color:#fef08a;\"\
-            ></ha-icon>\n      廚房偵測到${txt}！\n    </span>\n    <span style=\"font-size:12px;opacity:0.92;white-space:nowrap;\"\
-            >點擊查看 →</span>\n  </div>`;\n]]]"
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state === '真';\n  const\
+            \ parts = [];\n  if (sub) parts.push('浸水');\n  if (drip) parts.push('上方滴水');\n  const txt = parts.length ? parts.join('＋')\
+            \ : '漏水';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\">\n      <ha-icon icon=\"\
+            mdi:water-alert\" style=\"--mdc-icon-size:20px;color:#fef08a;\"></ha-icon>\n      廚房偵測到${txt}！\n    </span>\n\
+            \    <span style=\"font-size:12px;opacity:0.92;white-space:nowrap;\">點擊查看 →</span>\n  </div>`;\n]]]"
         styles:
           card:
           - padding: 11px 14px
@@ -81,31 +78,25 @@ views:
       grid_options:
         columns: full
       custom_fields:
-        summary: "[[[\n  const rooms = [['sensor.living', '客廳'], ['sensor.work', '工作區'],\
-          \ ['sensor.kitchen', '廚房'], ['sensor.room1', '主臥'], ['sensor.room2', '哥哥房'],\
-          \ ['sensor.room3', '弟弟房'], ['sensor.bath', '浴室'], ['sensor.bath_door', '浴室門口']];\n\
-          \  const sleeps = [['switch.room1_sleep', '主臥'], ['switch.room2_sleep',\
-          \ '哥哥房'], ['switch.room3_sleep', '弟弟房']];\n  const active = rooms.filter(([e])\
-          \ => states[e] && states[e].state === '有人').map(([, n]) => n);\n  const\
-          \ sleeping = sleeps.filter(([e, n]) => (states[e] && states[e].state ===\
-          \ 'on') || (n === '主臥' && states['input_select.room1_mode'] && states['input_select.room1_mode'].state\
-          \ === '睡眠')).map(([, n]) => n);\n  const rawCnt = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
-          \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state,\
-          \ 10) : 0;\n  const camCnt = isNaN(rawCnt) ? 0 : rawCnt;\n  const leftHtml\
-          \ = active.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:5px;color:#059669;font-weight:600;\"\
-          ><ha-icon icon=\"mdi:account-check\" style=\"--mdc-icon-size:18px;color:#10b981;\"\
-          ></ha-icon>有人 (${active.length}區)：<span style=\"color:var(--primary-text-color);font-weight:500;\"\
-          >${active.join('、')}</span></span>`\n    : `<span style=\"display:inline-flex;align-items:center;gap:5px;color:var(--secondary-text-color);\"\
-          ><ha-icon icon=\"mdi:home-outline\" style=\"--mdc-icon-size:18px;\"></ha-icon>目前全屋感應無人</span>`;\n\
-          \  const sleepBadge = sleeping.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(99,102,241,0.18);color:#818cf8;border-radius:999px;padding:2px\
-          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"\
-          mdi:weather-night\" style=\"--mdc-icon-size:14px;\"></ha-icon>睡眠：${sleeping.join('、')}</span>`\n\
-          \    : '';\n  const camBadge = `<span style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);color:#059669;border-radius:999px;padding:2px\
-          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"\
-          mdi:cctv\" style=\"--mdc-icon-size:14px;\"></ha-icon>客廳 ${camCnt} 人</span>`;\n\
-          \  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;font-size:13px;\"\
-          >${leftHtml}<span style=\"display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;\"\
-          >${sleepBadge}${camBadge}</span></div>`;\n]]]"
+        summary: "[[[\n  const rooms = [['sensor.living', '客廳'], ['sensor.work', '工作區'], ['sensor.kitchen', '廚房'], ['sensor.room1',\
+          \ '主臥'], ['sensor.room2', '哥哥房'], ['sensor.room3', '弟弟房'], ['sensor.bath', '浴室'], ['sensor.bath_door', '浴室門口']];\n\
+          \  const sleeps = [['switch.room1_sleep', '主臥'], ['switch.room2_sleep', '哥哥房'], ['switch.room3_sleep', '弟弟房']];\n\
+          \  const active = rooms.filter(([e]) => states[e] && states[e].state === '有人').map(([, n]) => n);\n  const sleeping\
+          \ = sleeps.filter(([e, n]) => (states[e] && states[e].state === 'on') || (n === '主臥' && states['input_select.room1_mode']\
+          \ && states['input_select.room1_mode'].state === '睡眠')).map(([, n]) => n);\n  const rawCnt = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
+          \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state, 10) : 0;\n  const camCnt\
+          \ = isNaN(rawCnt) ? 0 : rawCnt;\n  const leftHtml = active.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:5px;color:#059669;font-weight:600;\"\
+          ><ha-icon icon=\"mdi:account-check\" style=\"--mdc-icon-size:18px;color:#10b981;\"></ha-icon>有人 (${active.length}區)：<span\
+          \ style=\"color:var(--primary-text-color);font-weight:500;\">${active.join('、')}</span></span>`\n    : `<span style=\"\
+          display:inline-flex;align-items:center;gap:5px;color:var(--secondary-text-color);\"><ha-icon icon=\"mdi:home-outline\"\
+          \ style=\"--mdc-icon-size:18px;\"></ha-icon>目前全屋感應無人</span>`;\n  const sleepBadge = sleeping.length > 0\n    ? `<span\
+          \ style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(99,102,241,0.18);color:#818cf8;border-radius:999px;padding:2px\
+          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:14px;\"\
+          ></ha-icon>睡眠：${sleeping.join('、')}</span>`\n    : '';\n  const camBadge = `<span style=\"display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);color:#059669;border-radius:999px;padding:2px\
+          \ 8px;font-size:12px;font-weight:600;white-space:nowrap;\"><ha-icon icon=\"mdi:cctv\" style=\"--mdc-icon-size:14px;\"\
+          ></ha-icon>客廳 ${camCnt} 人</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;font-size:13px;\"\
+          >${leftHtml}<span style=\"display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;\">${sleepBadge}${camBadge}</span></div>`;\n\
+          ]]]"
       styles:
         card:
         - padding: 10px 14px
@@ -143,14 +134,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
-              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
+              255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
-              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
-              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
+              42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
+              10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -165,8 +156,7 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
-              ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -192,29 +182,20 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
-              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
-              === ''真''))) return ''rgba(220, 38, 38, 0.96)''; return (entity && entity.state
-              === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255, 255,
-              0.90)''; ]]]'
+          - background: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''rgba(220, 38, 38, 0.96)''; return (entity && entity.state === ''on'') ? ''rgba(255, 243,
+              205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
-              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
-              === ''真''))) return ''1.5px solid #fca5a5''; return (entity && entity.state
-              === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23, 42,
-              0.14)''; ]]]'
-          - box-shadow: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
-              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
-              === ''真''))) return ''0 0 18px rgba(239, 68, 68, 0.85)''; return (entity
-              && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)''
-              : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''1.5px solid #fca5a5''; return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b''
+              : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''0 0 18px rgba(239, 68, 68, 0.85)''; return (entity && entity.state === ''on'') ? ''0 0
+              14px rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -230,12 +211,9 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
-              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
-              === ''真''))) return ''#ffffff''; return (entity && entity.state ===
-              ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
+          - color: '[[[ if (((states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
+              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''] && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
+              === ''真''))) return ''#ffffff''; return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -250,18 +228,14 @@ views:
         - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006
         - sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123
         custom_fields:
-          occ: "[[[\n  const leak = ((states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
-            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
-            \ === '是') || (states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123']\
-            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
-            \ === '真'));\n  const occ = states['sensor.kitchen'] && states['sensor.kitchen'].state\
-            \ === '有人';\n  const leakHtml = leak ? `<span style=\"display:inline-flex;align-items:center;color:#fef08a;\"\
-            ><ha-icon icon=\"mdi:water-alert\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
-            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
-            \    : (leak ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
+          occ: "[[[\n  const leak = ((states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'] && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+            \ === '是') || (states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'] && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
+            \ === '真'));\n  const occ = states['sensor.kitchen'] && states['sensor.kitchen'].state === '有人';\n  const leakHtml\
+            \ = leak ? `<span style=\"display:inline-flex;align-items:center;color:#fef08a;\"><ha-icon icon=\"mdi:water-alert\"\
+            \ style=\"--mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (leak ? '' : `<span style=\"\
+            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
             >${leakHtml}${occHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: light.room3_group
@@ -283,20 +257,17 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
-              === ''on'')) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state
-              === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255,
-              255, 255, 0.90)''; ]]]'
+          - background: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return
+              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
+              ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
-              === ''on'')) return ''1.5px solid #818cf8''; if (entity && entity.state
-              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15,
-              23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
-              === ''on'')) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity
-              && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)'';
-              return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return ''1.5px
+              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
+              rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return
+              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
+              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -312,9 +283,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state
-              === ''on'')) return ''#ffffff''; if (entity && entity.state === ''on'')
-              return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return ''#ffffff'';
+              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -330,23 +300,19 @@ views:
         - fan.dmaker_cn_921994209_p28_s_2
         - humidifier.xiaomi_cn_742320603_13l
         custom_fields:
-          occ: "[[[\n  const sleeping = (states['switch.room3_sleep'] && states['switch.room3_sleep'].state\
-            \ === 'on');\n  const occ = states['sensor.room3'] && states['sensor.room3'].state\
-            \ === '有人';\n  const fanOn = states['fan.dmaker_cn_921994209_p28_s_2']\
-            \ && states['fan.dmaker_cn_921994209_p28_s_2'].state === 'on';\n  const\
-            \ humOn = states['humidifier.xiaomi_cn_742320603_13l'] && states['humidifier.xiaomi_cn_742320603_13l'].state\
-            \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
-            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
-            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
-            \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
-            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"\
-            ></ha-icon></span>` : '';\n  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
-            \ ? '#93c5fd' : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"\
-            --mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
-            display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
+          occ: "[[[\n  const sleeping = (states['switch.room3_sleep'] && states['switch.room3_sleep'].state === 'on');\n \
+            \ const occ = states['sensor.room3'] && states['sensor.room3'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921994209_p28_s_2']\
+            \ && states['fan.dmaker_cn_921994209_p28_s_2'].state === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742320603_13l']\
+            \ && states['humidifier.xiaomi_cn_742320603_13l'].state === 'on';\n  const sleepHtml = sleeping ? `<span style=\"\
+            display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
+            \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
+            \  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping ? '#93c5fd'\
+            \ : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
+            \  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
             ]]]"
       - type: custom:button-card
         entity: script.call_younger_brother
@@ -405,20 +371,17 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
-              === ''on'')) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state
-              === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255,
-              255, 255, 0.90)''; ]]]'
+          - background: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return
+              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
+              ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
-              === ''on'')) return ''1.5px solid #818cf8''; if (entity && entity.state
-              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15,
-              23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
-              === ''on'')) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity
-              && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)'';
-              return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return ''1.5px
+              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
+              rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return
+              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
+              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -434,9 +397,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state
-              === ''on'')) return ''#ffffff''; if (entity && entity.state === ''on'')
-              return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return ''#ffffff'';
+              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -452,23 +414,19 @@ views:
         - fan.dmaker_cn_921873818_p28_s_2
         - humidifier.xiaomi_cn_742298833_13l
         custom_fields:
-          occ: "[[[\n  const sleeping = (states['switch.room2_sleep'] && states['switch.room2_sleep'].state\
-            \ === 'on');\n  const occ = states['sensor.room2'] && states['sensor.room2'].state\
-            \ === '有人';\n  const fanOn = states['fan.dmaker_cn_921873818_p28_s_2']\
-            \ && states['fan.dmaker_cn_921873818_p28_s_2'].state === 'on';\n  const\
-            \ humOn = states['humidifier.xiaomi_cn_742298833_13l'] && states['humidifier.xiaomi_cn_742298833_13l'].state\
-            \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
-            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
-            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
-            \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
-            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"\
-            ></ha-icon></span>` : '';\n  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
-            \ ? '#93c5fd' : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"\
-            --mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
-            display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
+          occ: "[[[\n  const sleeping = (states['switch.room2_sleep'] && states['switch.room2_sleep'].state === 'on');\n \
+            \ const occ = states['sensor.room2'] && states['sensor.room2'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921873818_p28_s_2']\
+            \ && states['fan.dmaker_cn_921873818_p28_s_2'].state === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742298833_13l']\
+            \ && states['humidifier.xiaomi_cn_742298833_13l'].state === 'on';\n  const sleepHtml = sleeping ? `<span style=\"\
+            display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
+            \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
+            \  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping ? '#93c5fd'\
+            \ : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
+            \  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
             ]]]"
       - type: custom:button-card
         entity: script.call_brother
@@ -527,14 +485,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
-              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
+              255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
-              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
-              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
+              42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
+              10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -550,8 +508,7 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
-              ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -564,12 +521,11 @@ views:
         triggers_update:
         - sensor.bath_door
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.bath_door'] && states['sensor.bath_door'].state\
-            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
-            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.bath_door'] && states['sensor.bath_door'].state === '有人';\n  if (occ) {\n\
+            \    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
+            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.bath_group
         name: 浴室
@@ -590,14 +546,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
-              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
+              255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
-              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
-              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
+              42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
+              10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -613,8 +569,7 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
-              ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -627,12 +582,11 @@ views:
         triggers_update:
         - sensor.bath
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.bath'] && states['sensor.bath'].state\
-            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
-            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.bath'] && states['sensor.bath'].state === '有人';\n  if (occ) {\n    return\
+            \ `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
+            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.work_group
         name: 工作區
@@ -653,14 +607,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
-              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
+              255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
-              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
-              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
+              42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
+              10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -676,8 +630,7 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
-              ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -690,12 +643,11 @@ views:
         triggers_update:
         - sensor.work
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.work'] && states['sensor.work'].state\
-            \ === '有人';\n  if (occ) {\n    return `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n\
-            \  }\n  return `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.work'] && states['sensor.work'].state === '有人';\n  if (occ) {\n    return\
+            \ `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`;\n  }\n  return `<span style=\"\
+            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n]]]"
       - type: custom:button-card
         entity: light.living_group
         name: 客廳
@@ -716,14 +668,14 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255,
-              243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255,
+              255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid
-              #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px
-              rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23,
+              42, 0.14)''; ]]]'
+          - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px
+              10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -739,8 +691,7 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' :
-              ''#1e293b''; ]]]'
+          - color: '[[[ return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -755,21 +706,16 @@ views:
         - sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
         - fan.dmaker_cn_921873682_p28_s_2
         custom_fields:
-          occ: "[[[\n  const occ = states['sensor.living'] && states['sensor.living'].state\
-            \ === '有人';\n  const raw = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
-            \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state,\
-            \ 10) : 0;\n  const cnt = isNaN(raw) ? 0 : raw;\n  const fanOn = states['fan.dmaker_cn_921873682_p28_s_2']\
-            \ && states['fan.dmaker_cn_921873682_p28_s_2'].state === 'on';\n  const\
-            \ occHtml = (occ || cnt > 0)\n    ? `<span style=\"display:inline-flex;align-items:center;background:#10b981;color:#fff;border-radius:999px;padding:1px\
-            \ 5px;font-size:11px;line-height:14px;\"><ha-icon icon=\"mdi:account\"\
-            \ style=\"--mdc-icon-size:12px;\"></ha-icon>${cnt > 0 ? `<span style=\"\
-            margin-left:1px;font-weight:700;\">${cnt}</span>` : ''}</span>`\n    :\
-            \ `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`;\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:#0891b2;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>`\
-            \ : '';\n  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\"\
-            >${occHtml}${fanHtml}</span>`;\n]]]"
+          occ: "[[[\n  const occ = states['sensor.living'] && states['sensor.living'].state === '有人';\n  const raw = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
+            \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state, 10) : 0;\n  const cnt\
+            \ = isNaN(raw) ? 0 : raw;\n  const fanOn = states['fan.dmaker_cn_921873682_p28_s_2'] && states['fan.dmaker_cn_921873682_p28_s_2'].state\
+            \ === 'on';\n  const occHtml = (occ || cnt > 0)\n    ? `<span style=\"display:inline-flex;align-items:center;background:#10b981;color:#fff;border-radius:999px;padding:1px\
+            \ 5px;font-size:11px;line-height:14px;\"><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon>${cnt\
+            \ > 0 ? `<span style=\"margin-left:1px;font-weight:700;\">${cnt}</span>` : ''}</span>`\n    : `<span style=\"\
+            display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`;\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:#0891b2;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
+            display:inline-flex;align-items:center;gap:3px;\">${occHtml}${fanHtml}</span>`;\n]]]"
       - type: custom:button-card
         entity: light.room1_group
         name: 主臥
@@ -790,23 +736,18 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
-              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
-              === ''睡眠''))) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state
-              === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255,
-              255, 255, 0.90)''; ]]]'
+          - background: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
+              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''rgba(67, 56, 202, 0.93)''; if (entity &&
+              entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
-              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
-              === ''睡眠''))) return ''1.5px solid #818cf8''; if (entity && entity.state
-              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15,
-              23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
-              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
-              === ''睡眠''))) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity
-              && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)'';
-              return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
+              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''1.5px solid #818cf8''; if (entity && entity.state
+              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
+              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if
+              (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)''; return ''0 3px 10px rgba(0,
+              0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -822,10 +763,9 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state
-              === ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state
-              === ''睡眠''))) return ''#ffffff''; if (entity && entity.state === ''on'')
-              return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
+              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''#ffffff''; if (entity && entity.state ===
+              ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -842,24 +782,20 @@ views:
         - fan.dmaker_cn_921873813_p28_s_2
         - humidifier.xiaomi_cn_742059730_13l
         custom_fields:
-          occ: "[[[\n  const sleeping = ((states['switch.room1_sleep'] && states['switch.room1_sleep'].state\
-            \ === 'on') || (states['input_select.room1_mode'] && states['input_select.room1_mode'].state\
-            \ === '睡眠'));\n  const occ = states['sensor.room1'] && states['sensor.room1'].state\
-            \ === '有人';\n  const fanOn = states['fan.dmaker_cn_921873813_p28_s_2']\
-            \ && states['fan.dmaker_cn_921873813_p28_s_2'].state === 'on';\n  const\
-            \ humOn = states['humidifier.xiaomi_cn_742059730_13l'] && states['humidifier.xiaomi_cn_742059730_13l'].state\
+          occ: "[[[\n  const sleeping = ((states['switch.room1_sleep'] && states['switch.room1_sleep'].state === 'on') ||\
+            \ (states['input_select.room1_mode'] && states['input_select.room1_mode'].state === '睡眠'));\n  const occ = states['sensor.room1']\
+            \ && states['sensor.room1'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921873813_p28_s_2'] && states['fan.dmaker_cn_921873813_p28_s_2'].state\
+            \ === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742059730_13l'] && states['humidifier.xiaomi_cn_742059730_13l'].state\
             \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
-            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\
-            \ : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
-            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n\
-            \    : (sleeping ? '' : `<span style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"\
-            ><ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
-            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"\
-            ></ha-icon></span>` : '';\n  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
-            \ ? '#93c5fd' : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"\
-            --mdc-icon-size:14px;\"></ha-icon></span>` : '';\n  return `<span style=\"\
-            display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
+            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml\
+            \ = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+            ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
+            \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
+            \ ? '#67e8f9' : '#0891b2'};\"><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
+            \  const humHtml = humOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping ? '#93c5fd'\
+            \ : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
+            \  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
             ]]]"
       - type: custom:button-card
         entity: switch.xiaomi_cn_710439292_86v1_on_p_12_1
@@ -881,29 +817,20 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'']
-              && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
-              return ''rgba(220, 38, 38, 0.95)''; return (entity && entity.state ===
-              ''on'') ? ''rgba(255, 243, 205, 0.95)'' : ''rgba(255, 255, 255, 0.92)'';
-              ]]]'
+          - background: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''] && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
+              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'') || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
+              return ''rgba(220, 38, 38, 0.95)''; return (entity && entity.state === ''on'') ? ''rgba(255, 243, 205, 0.95)''
+              : ''rgba(255, 255, 255, 0.92)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'']
-              && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
-              return ''1.5px solid #fca5a5''; return (entity && entity.state === ''on'')
-              ? ''1.5px solid #f59e0b'' : ''1.5px solid rgba(15, 23, 42, 0.14)'';
-              ]]]'
-          - box-shadow: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'']
-              && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
-              return ''0 0 16px rgba(239, 68, 68, 0.75)''; return (entity && entity.state
-              === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.55)'' : ''0 3px 10px rgba(0,
-              0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''] && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
+              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'') || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
+              return ''1.5px solid #fca5a5''; return (entity && entity.state === ''on'') ? ''1.5px solid #f59e0b'' : ''1.5px
+              solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''] && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
+              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'') || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
+              return ''0 0 16px rgba(239, 68, 68, 0.75)''; return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245,
+              158, 11, 0.55)'' : ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -919,12 +846,9 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'']
-              && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'')
-              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
-              return ''#ffffff''; return (entity && entity.state === ''on'') ? ''#78350f''
-              : ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''] && (states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''未关'')
+              || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.includes(''虚掩'') || states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state.startsWith(''已开锁''))))
+              return ''#ffffff''; return (entity && entity.state === ''on'') ? ''#78350f'' : ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -939,27 +863,18 @@ views:
         - sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003
         - sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1
         custom_fields:
-          lockinfo: "[[[\n  const raw = states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021']\
-            \ ? states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'].state\
-            \ : '';\n  const locked = raw.startsWith('已上锁');\n  const warn = raw.includes('未关')\
-            \ || raw.includes('虚掩') || raw.startsWith('已开锁');\n  const dryN = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003']\
-            \ ? parseInt(states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003'].state,\
-            \ 10) : NaN;\n  const liN = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1']\
-            \ ? parseInt(states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1'].state,\
-            \ 10) : NaN;\n  const nums = [dryN, liN].filter((n) => !isNaN(n));\n \
-            \ const minBat = nums.length ? Math.min(...nums) : null;\n  const lockIcon\
-            \ = locked ? 'mdi:lock' : (warn ? 'mdi:lock-open-alert' : 'mdi:lock-outline');\n\
-            \  const lockColor = warn ? '#fef08a' : (locked ? '#059669' : '#64748b');\n\
-            \  const batColor = warn ? 'rgba(255,255,255,0.92)' : (minBat !== null\
-            \ && minBat <= 15 ? '#dc2626' : (minBat !== null && minBat <= 30 ? '#d97706'\
-            \ : '#475569'));\n  const batHtml = minBat !== null\n    ? `<span style=\"\
-            display:inline-flex;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:${batColor};line-height:1;\"\
-            ><ha-icon icon=\"${minBat <= 30 ? 'mdi:battery-low' : 'mdi:battery'}\"\
-            \ style=\"--mdc-icon-size:12px;\"></ha-icon>${minBat}%</span>`\n    :\
-            \ '';\n  return `<span style=\"display:inline-flex;align-items:center;gap:4px;\"\
-            ><span style=\"display:inline-flex;align-items:center;color:${lockColor};\"\
-            ><ha-icon icon=\"${lockIcon}\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>${batHtml}</span>`;\n\
-            ]]]"
+          lockinfo: "[[[\n  const raw = states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'] ? states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'].state\
+            \ : '';\n  const locked = raw.startsWith('已上锁');\n  const warn = raw.includes('未关') || raw.includes('虚掩') || raw.startsWith('已开锁');\n\
+            \  const dryN = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003'] ? parseInt(states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003'].state,\
+            \ 10) : NaN;\n  const liN = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1'] ? parseInt(states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1'].state,\
+            \ 10) : NaN;\n  const nums = [dryN, liN].filter((n) => !isNaN(n));\n  const minBat = nums.length ? Math.min(...nums)\
+            \ : null;\n  const lockIcon = locked ? 'mdi:lock' : (warn ? 'mdi:lock-open-alert' : 'mdi:lock-outline');\n  const\
+            \ lockColor = warn ? '#fef08a' : (locked ? '#059669' : '#64748b');\n  const batColor = warn ? 'rgba(255,255,255,0.92)'\
+            \ : (minBat !== null && minBat <= 15 ? '#dc2626' : (minBat !== null && minBat <= 30 ? '#d97706' : '#475569'));\n\
+            \  const batHtml = minBat !== null\n    ? `<span style=\"display:inline-flex;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:${batColor};line-height:1;\"\
+            ><ha-icon icon=\"${minBat <= 30 ? 'mdi:battery-low' : 'mdi:battery'}\" style=\"--mdc-icon-size:12px;\"></ha-icon>${minBat}%</span>`\n\
+            \    : '';\n  return `<span style=\"display:inline-flex;align-items:center;gap:4px;\"><span style=\"display:inline-flex;align-items:center;color:${lockColor};\"\
+            ><ha-icon icon=\"${lockIcon}\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>${batHtml}</span>`;\n]]]"
     - type: horizontal-stack
       grid_options:
         columns: full
@@ -975,27 +890,22 @@ views:
           action: navigate
           navigation_path: '#room1'
         custom_fields:
-          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873813_p28_s_2'];\n \
-            \ const hum = states['humidifier.xiaomi_cn_742059730_13l'];\n  const fanOn\
-            \ = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n\
-            \  const curHum = hum && hum.attributes && hum.attributes.current_humidity\
-            \ != null ? hum.attributes.current_humidity : null;\n  const humTxt =\
-            \ curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !==\
-            \ null && curHum >= 65 ? '#f59e0b' : 'var(--secondary-text-color)';\n\
-            \  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n\
-            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
-            \  const humBadge = humOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
-            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
-            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
-            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
-            >主臥</span>\n      <span style=\"font-size:11px;font-weight:600;color:${humColor};\"\
-            >${humTxt}</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
-            >\n      ${fanBadge}${humBadge}\n    </div>\n  </div>`;\n]]]"
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873813_p28_s_2'];\n  const hum = states['humidifier.xiaomi_cn_742059730_13l'];\n\
+            \  const fanOn = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n  const curHum = hum\
+            \ && hum.attributes && hum.attributes.current_humidity != null ? hum.attributes.current_humidity : null;\n  const\
+            \ humTxt = curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !== null && curHum >= 65 ? '#f59e0b'\
+            \ : 'var(--secondary-text-color)';\n  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  const humBadge = humOn\n   \
+            \ ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n    : `<span style=\"\
+            display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  return `<div style=\"\
+            display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\">\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\">主臥</span>\n      <span\
+            \ style=\"font-size:11px;font-weight:600;color:${humColor};\">${humTxt}</span>\n    </div>\n    <div style=\"\
+            display:flex;align-items:center;justify-content:center;gap:6px;\">\n      ${fanBadge}${humBadge}\n    </div>\n\
+            \  </div>`;\n]]]"
         styles:
           card:
           - padding: 7px 4px
@@ -1003,13 +913,10 @@ views:
           - cursor: pointer
           - border: '[[[ return ((states[''fan.dmaker_cn_921873813_p28_s_2''] && states[''fan.dmaker_cn_921873813_p28_s_2''].state
               === ''on'') || (states[''humidifier.xiaomi_cn_742059730_13l''] && states[''humidifier.xiaomi_cn_742059730_13l''].state
-              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
-              rgba(148, 163, 184, 0.16)''; ]]]'
-          - background: '[[[ return ((states[''fan.dmaker_cn_921873813_p28_s_2'']
-              && states[''fan.dmaker_cn_921873813_p28_s_2''].state === ''on'') ||
-              (states[''humidifier.xiaomi_cn_742059730_13l''] && states[''humidifier.xiaomi_cn_742059730_13l''].state
-              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background,
-              var(--card-background-color))''; ]]]'
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921873813_p28_s_2''] && states[''fan.dmaker_cn_921873813_p28_s_2''].state
+              === ''on'') || (states[''humidifier.xiaomi_cn_742059730_13l''] && states[''humidifier.xiaomi_cn_742059730_13l''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background, var(--card-background-color))''; ]]]'
           grid:
           - grid-template-areas: '"tile"'
           - grid-template-columns: 1fr
@@ -1027,27 +934,22 @@ views:
           action: navigate
           navigation_path: '#room2'
         custom_fields:
-          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873818_p28_s_2'];\n \
-            \ const hum = states['humidifier.xiaomi_cn_742298833_13l'];\n  const fanOn\
-            \ = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n\
-            \  const curHum = hum && hum.attributes && hum.attributes.current_humidity\
-            \ != null ? hum.attributes.current_humidity : null;\n  const humTxt =\
-            \ curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !==\
-            \ null && curHum >= 65 ? '#f59e0b' : 'var(--secondary-text-color)';\n\
-            \  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n\
-            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
-            \  const humBadge = humOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
-            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
-            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
-            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
-            >哥哥</span>\n      <span style=\"font-size:11px;font-weight:600;color:${humColor};\"\
-            >${humTxt}</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
-            >\n      ${fanBadge}${humBadge}\n    </div>\n  </div>`;\n]]]"
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873818_p28_s_2'];\n  const hum = states['humidifier.xiaomi_cn_742298833_13l'];\n\
+            \  const fanOn = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n  const curHum = hum\
+            \ && hum.attributes && hum.attributes.current_humidity != null ? hum.attributes.current_humidity : null;\n  const\
+            \ humTxt = curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !== null && curHum >= 65 ? '#f59e0b'\
+            \ : 'var(--secondary-text-color)';\n  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  const humBadge = humOn\n   \
+            \ ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n    : `<span style=\"\
+            display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  return `<div style=\"\
+            display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\">\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\">哥哥</span>\n      <span\
+            \ style=\"font-size:11px;font-weight:600;color:${humColor};\">${humTxt}</span>\n    </div>\n    <div style=\"\
+            display:flex;align-items:center;justify-content:center;gap:6px;\">\n      ${fanBadge}${humBadge}\n    </div>\n\
+            \  </div>`;\n]]]"
         styles:
           card:
           - padding: 7px 4px
@@ -1055,13 +957,10 @@ views:
           - cursor: pointer
           - border: '[[[ return ((states[''fan.dmaker_cn_921873818_p28_s_2''] && states[''fan.dmaker_cn_921873818_p28_s_2''].state
               === ''on'') || (states[''humidifier.xiaomi_cn_742298833_13l''] && states[''humidifier.xiaomi_cn_742298833_13l''].state
-              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
-              rgba(148, 163, 184, 0.16)''; ]]]'
-          - background: '[[[ return ((states[''fan.dmaker_cn_921873818_p28_s_2'']
-              && states[''fan.dmaker_cn_921873818_p28_s_2''].state === ''on'') ||
-              (states[''humidifier.xiaomi_cn_742298833_13l''] && states[''humidifier.xiaomi_cn_742298833_13l''].state
-              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background,
-              var(--card-background-color))''; ]]]'
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921873818_p28_s_2''] && states[''fan.dmaker_cn_921873818_p28_s_2''].state
+              === ''on'') || (states[''humidifier.xiaomi_cn_742298833_13l''] && states[''humidifier.xiaomi_cn_742298833_13l''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background, var(--card-background-color))''; ]]]'
           grid:
           - grid-template-areas: '"tile"'
           - grid-template-columns: 1fr
@@ -1079,27 +978,22 @@ views:
           action: navigate
           navigation_path: '#room3'
         custom_fields:
-          tile: "[[[\n  const fan = states['fan.dmaker_cn_921994209_p28_s_2'];\n \
-            \ const hum = states['humidifier.xiaomi_cn_742320603_13l'];\n  const fanOn\
-            \ = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n\
-            \  const curHum = hum && hum.attributes && hum.attributes.current_humidity\
-            \ != null ? hum.attributes.current_humidity : null;\n  const humTxt =\
-            \ curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !==\
-            \ null && curHum >= 65 ? '#f59e0b' : 'var(--secondary-text-color)';\n\
-            \  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n\
-            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
-            \  const humBadge = humOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
-            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
-            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
-            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
-            >弟弟</span>\n      <span style=\"font-size:11px;font-weight:600;color:${humColor};\"\
-            >${humTxt}</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
-            >\n      ${fanBadge}${humBadge}\n    </div>\n  </div>`;\n]]]"
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921994209_p28_s_2'];\n  const hum = states['humidifier.xiaomi_cn_742320603_13l'];\n\
+            \  const fanOn = fan && fan.state === 'on';\n  const humOn = hum && hum.state === 'on';\n  const curHum = hum\
+            \ && hum.attributes && hum.attributes.current_humidity != null ? hum.attributes.current_humidity : null;\n  const\
+            \ humTxt = curHum !== null ? `${curHum}%` : '--';\n  const humColor = curHum !== null && curHum >= 65 ? '#f59e0b'\
+            \ : 'var(--secondary-text-color)';\n  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  const humBadge = humOn\n   \
+            \ ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(59,130,246,0.24);color:#60a5fa;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`\n    : `<span style=\"\
+            display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  return `<div style=\"\
+            display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\">\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
+            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\">弟弟</span>\n      <span\
+            \ style=\"font-size:11px;font-weight:600;color:${humColor};\">${humTxt}</span>\n    </div>\n    <div style=\"\
+            display:flex;align-items:center;justify-content:center;gap:6px;\">\n      ${fanBadge}${humBadge}\n    </div>\n\
+            \  </div>`;\n]]]"
         styles:
           card:
           - padding: 7px 4px
@@ -1107,13 +1001,10 @@ views:
           - cursor: pointer
           - border: '[[[ return ((states[''fan.dmaker_cn_921994209_p28_s_2''] && states[''fan.dmaker_cn_921994209_p28_s_2''].state
               === ''on'') || (states[''humidifier.xiaomi_cn_742320603_13l''] && states[''humidifier.xiaomi_cn_742320603_13l''].state
-              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
-              rgba(148, 163, 184, 0.16)''; ]]]'
-          - background: '[[[ return ((states[''fan.dmaker_cn_921994209_p28_s_2'']
-              && states[''fan.dmaker_cn_921994209_p28_s_2''].state === ''on'') ||
-              (states[''humidifier.xiaomi_cn_742320603_13l''] && states[''humidifier.xiaomi_cn_742320603_13l''].state
-              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background,
-              var(--card-background-color))''; ]]]'
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921994209_p28_s_2''] && states[''fan.dmaker_cn_921994209_p28_s_2''].state
+              === ''on'') || (states[''humidifier.xiaomi_cn_742320603_13l''] && states[''humidifier.xiaomi_cn_742320603_13l''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background, var(--card-background-color))''; ]]]'
           grid:
           - grid-template-areas: '"tile"'
           - grid-template-columns: 1fr
@@ -1130,31 +1021,25 @@ views:
           action: navigate
           navigation_path: '#living'
         custom_fields:
-          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873682_p28_s_2'];\n \
-            \ const fanOn = fan && fan.state === 'on';\n  const pct = fanOn && fan.attributes\
-            \ && fan.attributes.percentage != null ? `${fan.attributes.percentage}%`\
+          tile: "[[[\n  const fan = states['fan.dmaker_cn_921873682_p28_s_2'];\n  const fanOn = fan && fan.state === 'on';\n\
+            \  const pct = fanOn && fan.attributes && fan.attributes.percentage != null ? `${fan.attributes.percentage}%`\
             \ : '';\n  const fanBadge = fanOn\n    ? `<span style=\"display:inline-flex;align-items:center;gap:3px;height:22px;padding:0\
-            \ 7px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;font-size:11px;font-weight:600;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon>${pct}</span>`\n\
-            \    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
-            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n\
-            \  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
-            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\"\
-            >\n      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\"\
-            >客廳</span>\n    </div>\n    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\"\
-            >\n      ${fanBadge}\n    </div>\n  </div>`;\n]]]"
+            \ 7px;border-radius:7px;background:rgba(6,182,212,0.22);color:#22d3ee;font-size:11px;font-weight:600;\"><ha-icon\
+            \ icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon>${pct}</span>`\n    : `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:7px;background:rgba(148,163,184,0.08);color:var(--secondary-text-color);opacity:0.38;\"\
+            ><ha-icon icon=\"mdi:fan\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap;\">\n\
+            \      <span style=\"font-size:12px;font-weight:600;color:var(--primary-text-color);\">客廳</span>\n    </div>\n\
+            \    <div style=\"display:flex;align-items:center;justify-content:center;gap:6px;\">\n      ${fanBadge}\n    </div>\n\
+            \  </div>`;\n]]]"
         styles:
           card:
           - padding: 7px 4px
           - border-radius: 12px
           - cursor: pointer
           - border: '[[[ return ((states[''fan.dmaker_cn_921873682_p28_s_2''] && states[''fan.dmaker_cn_921873682_p28_s_2''].state
-              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid
-              rgba(148, 163, 184, 0.16)''; ]]]'
-          - background: '[[[ return ((states[''fan.dmaker_cn_921873682_p28_s_2'']
-              && states[''fan.dmaker_cn_921873682_p28_s_2''].state === ''on'')) ?
-              ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background, var(--card-background-color))'';
-              ]]]'
+              === ''on'')) ? ''1.5px solid rgba(56, 189, 248, 0.55)'' : ''1px solid rgba(148, 163, 184, 0.16)''; ]]]'
+          - background: '[[[ return ((states[''fan.dmaker_cn_921873682_p28_s_2''] && states[''fan.dmaker_cn_921873682_p28_s_2''].state
+              === ''on'')) ? ''rgba(56, 189, 248, 0.09)'' : ''var(--ha-card-background, var(--card-background-color))''; ]]]'
           grid:
           - grid-template-areas: '"tile"'
           - grid-template-columns: 1fr
@@ -1181,16 +1066,14 @@ views:
         target:
           entity_id: input_boolean.home_away_mode
       custom_fields:
-        bar: "[[[\n  const away = entity && entity.state === 'on';\n  const leftHtml\
-          \ = away\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;\"\
-          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#fff;\"\
-          ></ha-icon>全家已出門（啟動中）</span>`\n    : `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
-          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#ef4444;\"\
-          ></ha-icon>全家已出門</span>`;\n  const rightHtml = away\n    ? `<span style=\"\
-          font-size:12px;color:rgba(255,255,255,0.9);\">返家自動開燈 · 長按解除</span>`\n  \
-          \  : `<span style=\"font-size:12px;color:var(--secondary-text-color);\"\
-          >點擊執行關燈並標記出門</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\"\
-          >${leftHtml}${rightHtml}</div>`;\n]]]"
+        bar: "[[[\n  const away = entity && entity.state === 'on';\n  const leftHtml = away\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;\"\
+          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#fff;\"></ha-icon>全家已出門（啟動中）</span>`\n\
+          \    : `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
+          ><ha-icon icon=\"mdi:home-export-outline\" style=\"--mdc-icon-size:20px;color:#ef4444;\"></ha-icon>全家已出門</span>`;\n\
+          \  const rightHtml = away\n    ? `<span style=\"font-size:12px;color:rgba(255,255,255,0.9);\">返家自動開燈 · 長按解除</span>`\n\
+          \    : `<span style=\"font-size:12px;color:var(--secondary-text-color);\">點擊執行關燈並標記出門</span>`;\n  return `<div style=\"\
+          display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\">${leftHtml}${rightHtml}</div>`;\n\
+          ]]]"
       styles:
         card:
         - padding: 12px 16px
@@ -1223,15 +1106,12 @@ views:
         target:
           entity_id: automation.qian_yang_tai_you_ren_hui_lai_liao
       custom_fields:
-        bar: "[[[\n  const on = entity && entity.state === 'on';\n  const leftHtml\
-          \ = on\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
-          ><ha-icon icon=\"mdi:volume-high\" style=\"--mdc-icon-size:20px;color:#10b981;\"\
-          ></ha-icon>回家語音廣播</span>`\n    : `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fef3c7;\"\
-          ><ha-icon icon=\"mdi:volume-off\" style=\"--mdc-icon-size:20px;color:#fbbf24;\"\
-          ></ha-icon>回家語音廣播（已靜音）</span>`;\n  const rightHtml = on\n    ? `<span style=\"\
-          font-size:12px;color:var(--secondary-text-color);\">開啟中 · 點擊暫停</span>`\n\
-          \    : `<span style=\"font-size:12px;color:rgba(254,243,199,0.92);\">上課勿擾中\
-          \ · 點擊恢復</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\"\
+        bar: "[[[\n  const on = entity && entity.state === 'on';\n  const leftHtml = on\n    ? `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary-text-color);\"\
+          ><ha-icon icon=\"mdi:volume-high\" style=\"--mdc-icon-size:20px;color:#10b981;\"></ha-icon>回家語音廣播</span>`\n    :\
+          \ `<span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fef3c7;\"><ha-icon icon=\"\
+          mdi:volume-off\" style=\"--mdc-icon-size:20px;color:#fbbf24;\"></ha-icon>回家語音廣播（已靜音）</span>`;\n  const rightHtml\
+          \ = on\n    ? `<span style=\"font-size:12px;color:var(--secondary-text-color);\">開啟中 · 點擊暫停</span>`\n    : `<span\
+          \ style=\"font-size:12px;color:rgba(254,243,199,0.92);\">上課勿擾中 · 點擊恢復</span>`;\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;\"\
           >${leftHtml}${rightHtml}</div>`;\n]]]"
       styles:
         card:
@@ -1249,10 +1129,92 @@ views:
       - value: 'off'
         styles:
           card:
-          - background: linear-gradient(135deg, rgba(180, 83, 9, 0.92), rgba(146,
-              64, 14, 0.95))
+          - background: linear-gradient(135deg, rgba(180, 83, 9, 0.92), rgba(146, 64, 14, 0.95))
           - border: '1.5px solid #f59e0b'
           - box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35)
+    - type: vertical-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: heading
+        heading: 平日鬧鐘（週一～五）
+        heading_style: subtitle
+        icon: mdi:alarm
+      - type: entities
+        show_header_toggle: false
+        entities:
+        - entity: input_boolean.room1_alarm_enabled
+          name: 主臥平日鬧鐘
+        - entity: input_datetime.room1_alarm_time
+          name: 主臥鬧鐘時間
+        - type: divider
+        - entity: input_boolean.room2_alarm_enabled
+          name: 哥哥房間平日鬧鐘
+        - entity: input_datetime.room2_alarm_time
+          name: 哥哥鬧鐘時間
+        - type: divider
+        - entity: input_boolean.room3_alarm_enabled
+          name: 弟弟房間平日鬧鐘
+        - entity: input_datetime.room3_alarm_time
+          name: 弟弟鬧鐘時間
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試主臥
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room1
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room1
+              test_mode: true
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試哥哥
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room2
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room2
+              test_mode: true
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試弟弟
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room3
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room3
+              test_mode: true
   - type: grid
     column_span: 2
     cards:
@@ -1579,6 +1541,37 @@ views:
         features:
         - type: fan-speed
         - type: fan-preset-modes
+      - type: vertical-stack
+        cards:
+        - type: heading
+          heading: 平日鬧鐘（週一～五）
+          heading_style: subtitle
+          icon: mdi:alarm
+        - type: entities
+          show_header_toggle: false
+          entities:
+          - entity: input_boolean.room1_alarm_enabled
+            name: 鬧鐘開關
+          - entity: input_datetime.room1_alarm_time
+            name: 鬧鐘時間
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試鬧鐘播報
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room1
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room1
+              test_mode: true
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -1791,6 +1784,37 @@ views:
         features:
         - type: fan-speed
         - type: fan-preset-modes
+      - type: vertical-stack
+        cards:
+        - type: heading
+          heading: 平日鬧鐘（週一～五）
+          heading_style: subtitle
+          icon: mdi:alarm
+        - type: entities
+          show_header_toggle: false
+          entities:
+          - entity: input_boolean.room2_alarm_enabled
+            name: 鬧鐘開關
+          - entity: input_datetime.room2_alarm_time
+            name: 鬧鐘時間
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試鬧鐘播報
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room2
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room2
+              test_mode: true
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -2003,6 +2027,37 @@ views:
         features:
         - type: fan-speed
         - type: fan-preset-modes
+      - type: vertical-stack
+        cards:
+        - type: heading
+          heading: 平日鬧鐘（週一～五）
+          heading_style: subtitle
+          icon: mdi:alarm
+        - type: entities
+          show_header_toggle: false
+          entities:
+          - entity: input_boolean.room3_alarm_enabled
+            name: 鬧鐘開關
+          - entity: input_datetime.room3_alarm_time
+            name: 鬧鐘時間
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試鬧鐘播報
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room3
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room3
+              test_mode: true
     - type: vertical-stack
       cards:
       - type: custom:bubble-card
@@ -2136,54 +2191,40 @@ views:
         tap_action:
           action: more-info
         custom_fields:
-          info: "[[[\n  const sub = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
-            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
+          info: "[[[\n  const sub = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'] && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
             \ === '是';\n  const drip = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123']\
-            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state\
-            \ === '真';\n  const leak = sub || drip;\n  const bat = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003']\
-            \ ? states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003'].state\
-            \ : '--';\n  const batNum = parseInt(bat, 10);\n  const batLow = !isNaN(batNum)\
-            \ && batNum < 20;\n  const comm = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004']\
-            \ ? states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004'].state\
-            \ : '';\n  const offline = !states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
-            \ || states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state\
-            \ === 'unavailable';\n  const icon = leak ? 'mdi:water-alert' : 'mdi:water-check';\n\
-            \  const iconBg = leak ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.16)';\n\
-            \  const iconColor = leak ? '#f87171' : '#10b981';\n  const statusTxt\
-            \ = leak\n    ? ('警告：偵測到' + [sub ? '浸水' : '', drip ? '上方滴水' : ''].filter(Boolean).join('＋'))\n\
-            \    : (offline ? '裝置離線' : '正常（無浸水・無滴水）');\n  const statusColor = leak\
-            \ ? '#fca5a5' : (offline ? '#f59e0b' : 'var(--secondary-text-color)');\n\
-            \  const batColor = batLow ? '#f87171' : '#10b981';\n  return `<div style=\"\
-            display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;\"\
-            >\n    <div style=\"display:flex;align-items:center;gap:10px;min-width:0;\"\
-            >\n      <span style=\"display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${iconBg};color:${iconColor};flex-shrink:0;\"\
-            >\n        <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;\"></ha-icon>\n\
-            \      </span>\n      <div style=\"display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;\"\
-            >\n        <span style=\"font-size:14px;font-weight:600;color:var(--primary-text-color);\"\
-            >廚房水浸衛士</span>\n        <span style=\"font-size:12px;color:${statusColor};font-weight:${leak\
-            \ ? '700' : '400'};\">${statusTxt}</span>\n      </div>\n    </div>\n\
-            \    <span style=\"display:inline-flex;align-items:center;gap:3px;padding:3px\
+            \ && states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'].state === '真';\n  const\
+            \ leak = sub || drip;\n  const bat = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003']\
+            \ ? states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003'].state : '--';\n  const batNum\
+            \ = parseInt(bat, 10);\n  const batLow = !isNaN(batNum) && batNum < 20;\n  const comm = states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004']\
+            \ ? states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_status_p_2_1004'].state : '';\n  const offline = !states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006']\
+            \ || states['sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'].state === 'unavailable';\n\
+            \  const icon = leak ? 'mdi:water-alert' : 'mdi:water-check';\n  const iconBg = leak ? 'rgba(239,68,68,0.22)'\
+            \ : 'rgba(16,185,129,0.16)';\n  const iconColor = leak ? '#f87171' : '#10b981';\n  const statusTxt = leak\n  \
+            \  ? ('警告：偵測到' + [sub ? '浸水' : '', drip ? '上方滴水' : ''].filter(Boolean).join('＋'))\n    : (offline ? '裝置離線' : '正常（無浸水・無滴水）');\n\
+            \  const statusColor = leak ? '#fca5a5' : (offline ? '#f59e0b' : 'var(--secondary-text-color)');\n  const batColor\
+            \ = batLow ? '#f87171' : '#10b981';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:center;gap:10px;min-width:0;\">\n      <span style=\"display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${iconBg};color:${iconColor};flex-shrink:0;\"\
+            >\n        <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;\"></ha-icon>\n      </span>\n      <div style=\"\
+            display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;\">\n        <span style=\"font-size:14px;font-weight:600;color:var(--primary-text-color);\"\
+            >廚房水浸衛士</span>\n        <span style=\"font-size:12px;color:${statusColor};font-weight:${leak ? '700' : '400'};\"\
+            >${statusTxt}</span>\n      </div>\n    </div>\n    <span style=\"display:inline-flex;align-items:center;gap:3px;padding:3px\
             \ 8px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:12px;font-weight:600;color:${batColor};white-space:nowrap;\"\
-            >\n      <ha-icon icon=\"${batLow ? 'mdi:battery-alert' : 'mdi:battery'}\"\
-            \ style=\"--mdc-icon-size:14px;\"></ha-icon>${bat}%\n    </span>\n  </div>`;\n\
-            ]]]"
+            >\n      <ha-icon icon=\"${batLow ? 'mdi:battery-alert' : 'mdi:battery'}\" style=\"--mdc-icon-size:14px;\"></ha-icon>${bat}%\n\
+            \    </span>\n  </div>`;\n]]]"
         styles:
           card:
           - padding: 10px 12px
           - border-radius: 12px
           - cursor: pointer
-          - border: '[[[ const leak = (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
-              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
-              === ''真''); return leak ? ''1.5px solid #ef4444'' : ''1px solid var(--divider-color,
-              rgba(255,255,255,0.08))''; ]]]'
+          - border: '[[[ const leak = (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''] &&
+              states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state === ''真''); return
+              leak ? ''1.5px solid #ef4444'' : ''1px solid var(--divider-color, rgba(255,255,255,0.08))''; ]]]'
           - background: '[[[ const leak = (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state
-              === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
-              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state
-              === ''真''); return leak ? ''rgba(239, 68, 68, 0.14)'' : ''var(--ha-card-background,
-              var(--card-background-color))''; ]]]'
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006''].state === ''是'') || (states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123'']
+              && states[''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123''].state === ''真''); return
+              leak ? ''rgba(239, 68, 68, 0.14)'' : ''var(--ha-card-background, var(--card-background-color))''; ]]]'
           grid:
           - grid-template-areas: '"info"'
           - grid-template-columns: 1fr
@@ -2241,57 +2282,40 @@ views:
         tap_action:
           action: more-info
         custom_fields:
-          info: "[[[\n  const raw = states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021']\
-            \ ? states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'].state\
-            \ : 'unknown';\n  const locked = raw.startsWith('已上锁');\n  const warn\
-            \ = raw.includes('未关') || raw.includes('虚掩') || raw.startsWith('已开锁');\n\
-            \  const labelMap = {\n    '已上锁': '已上鎖',\n    '已开锁': '已開鎖',\n    '门虚掩':\
-            \ '門虛掩（未關好）',\n    '门未关': '門未關',\n    '门未关好': '門未關好',\n    '解除门虚掩': '已關好'\n\
-            \  };\n  const statusTxt = labelMap[raw] || raw.replaceAll('锁', '鎖').replaceAll('开',\
-            \ '開').replaceAll('关', '關').replaceAll('门', '門').replaceAll('虚', '虛');\n\
-            \  const dryRaw = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003']\
-            \ ? states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003'].state\
-            \ : '--';\n  const liRaw = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1']\
-            \ ? states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1'].state\
-            \ : '--';\n  const dryNum = parseInt(dryRaw, 10);\n  const liNum = parseInt(liRaw,\
-            \ 10);\n  const batColor = (n) => isNaN(n) ? 'var(--secondary-text-color)'\
-            \ : (n <= 15 ? '#f87171' : (n <= 30 ? '#f59e0b' : '#10b981'));\n  const\
-            \ icon = locked ? 'mdi:lock-check' : (warn ? 'mdi:lock-open-alert' : 'mdi:lock');\n\
-            \  const iconBg = locked ? 'rgba(16,185,129,0.16)' : (warn ? 'rgba(239,68,68,0.22)'\
-            \ : 'rgba(148,163,184,0.16)');\n  const iconColor = locked ? '#10b981'\
-            \ : (warn ? '#f87171' : '#94a3b8');\n  const statusColor = warn ? '#fca5a5'\
-            \ : (locked ? '#10b981' : 'var(--secondary-text-color)');\n  return `<div\
-            \ style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;\"\
-            >\n    <div style=\"display:flex;align-items:center;gap:10px;min-width:0;\"\
-            >\n      <span style=\"display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${iconBg};color:${iconColor};flex-shrink:0;\"\
-            >\n        <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;\"></ha-icon>\n\
-            \      </span>\n      <div style=\"display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;\"\
-            >\n        <span style=\"font-size:14px;font-weight:600;color:var(--primary-text-color);\"\
-            >大門門鎖</span>\n        <span style=\"font-size:12px;color:${statusColor};font-weight:600;\"\
-            >${statusTxt}</span>\n      </div>\n    </div>\n    <div style=\"display:flex;align-items:center;gap:5px;flex-shrink:0;\"\
-            >\n      <span style=\"display:inline-flex;align-items:center;gap:2px;padding:3px\
-            \ 7px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:11px;font-weight:600;color:${batColor(dryNum)};white-space:nowrap;\"\
-            >\n        <ha-icon icon=\"mdi:battery\" style=\"--mdc-icon-size:13px;\"\
-            ></ha-icon>乾 ${dryRaw}%\n      </span>\n      <span style=\"display:inline-flex;align-items:center;gap:2px;padding:3px\
-            \ 7px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:11px;font-weight:600;color:${batColor(liNum)};white-space:nowrap;\"\
-            >\n        <ha-icon icon=\"${!isNaN(liNum) && liNum <= 30 ? 'mdi:battery-low'\
-            \ : 'mdi:battery-charging-100'}\" style=\"--mdc-icon-size:13px;\"></ha-icon>鋰\
-            \ ${liRaw}%\n      </span>\n    </div>\n  </div>`;\n]]]"
+          info: "[[[\n  const raw = states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'] ? states['sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'].state\
+            \ : 'unknown';\n  const locked = raw.startsWith('已上锁');\n  const warn = raw.includes('未关') || raw.includes('虚掩')\
+            \ || raw.startsWith('已开锁');\n  const labelMap = {\n    '已上锁': '已上鎖',\n    '已开锁': '已開鎖',\n    '门虚掩': '門虛掩（未關好）',\n\
+            \    '门未关': '門未關',\n    '门未关好': '門未關好',\n    '解除门虚掩': '已關好'\n  };\n  const statusTxt = labelMap[raw] || raw.replaceAll('锁',\
+            \ '鎖').replaceAll('开', '開').replaceAll('关', '關').replaceAll('门', '門').replaceAll('虚', '虛');\n  const dryRaw =\
+            \ states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003'] ? states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_4_1003'].state\
+            \ : '--';\n  const liRaw = states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1'] ? states['sensor.xiaomi_cn_1150503623_s20pro_battery_level_p_9_1'].state\
+            \ : '--';\n  const dryNum = parseInt(dryRaw, 10);\n  const liNum = parseInt(liRaw, 10);\n  const batColor = (n)\
+            \ => isNaN(n) ? 'var(--secondary-text-color)' : (n <= 15 ? '#f87171' : (n <= 30 ? '#f59e0b' : '#10b981'));\n \
+            \ const icon = locked ? 'mdi:lock-check' : (warn ? 'mdi:lock-open-alert' : 'mdi:lock');\n  const iconBg = locked\
+            \ ? 'rgba(16,185,129,0.16)' : (warn ? 'rgba(239,68,68,0.22)' : 'rgba(148,163,184,0.16)');\n  const iconColor =\
+            \ locked ? '#10b981' : (warn ? '#f87171' : '#94a3b8');\n  const statusColor = warn ? '#fca5a5' : (locked ? '#10b981'\
+            \ : 'var(--secondary-text-color)');\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;\"\
+            >\n    <div style=\"display:flex;align-items:center;gap:10px;min-width:0;\">\n      <span style=\"display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${iconBg};color:${iconColor};flex-shrink:0;\"\
+            >\n        <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;\"></ha-icon>\n      </span>\n      <div style=\"\
+            display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;\">\n        <span style=\"font-size:14px;font-weight:600;color:var(--primary-text-color);\"\
+            >大門門鎖</span>\n        <span style=\"font-size:12px;color:${statusColor};font-weight:600;\">${statusTxt}</span>\n\
+            \      </div>\n    </div>\n    <div style=\"display:flex;align-items:center;gap:5px;flex-shrink:0;\">\n      <span\
+            \ style=\"display:inline-flex;align-items:center;gap:2px;padding:3px 7px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:11px;font-weight:600;color:${batColor(dryNum)};white-space:nowrap;\"\
+            >\n        <ha-icon icon=\"mdi:battery\" style=\"--mdc-icon-size:13px;\"></ha-icon>乾 ${dryRaw}%\n      </span>\n\
+            \      <span style=\"display:inline-flex;align-items:center;gap:2px;padding:3px 7px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:11px;font-weight:600;color:${batColor(liNum)};white-space:nowrap;\"\
+            >\n        <ha-icon icon=\"${!isNaN(liNum) && liNum <= 30 ? 'mdi:battery-low' : 'mdi:battery-charging-100'}\"\
+            \ style=\"--mdc-icon-size:13px;\"></ha-icon>鋰 ${liRaw}%\n      </span>\n    </div>\n  </div>`;\n]]]"
         styles:
           card:
           - padding: 10px 12px
           - border-radius: 12px
           - cursor: pointer
-          - border: '[[[ const raw = states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'']
-              ? states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state
-              : ''''; const warn = raw.includes(''未关'') || raw.includes(''虚掩'') ||
-              raw.startsWith(''已开锁''); return warn ? ''1.5px solid #ef4444'' : ''1px
-              solid var(--divider-color, rgba(255,255,255,0.08))''; ]]]'
-          - background: '[[[ const raw = states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021'']
-              ? states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state
-              : ''''; const warn = raw.includes(''未关'') || raw.includes(''虚掩'') ||
-              raw.startsWith(''已开锁''); return warn ? ''rgba(239, 68, 68, 0.14)'' :
-              ''var(--ha-card-background, var(--card-background-color))''; ]]]'
+          - border: '[[[ const raw = states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''] ? states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state
+              : ''''; const warn = raw.includes(''未关'') || raw.includes(''虚掩'') || raw.startsWith(''已开锁''); return warn ?
+              ''1.5px solid #ef4444'' : ''1px solid var(--divider-color, rgba(255,255,255,0.08))''; ]]]'
+          - background: '[[[ const raw = states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''] ? states[''sensor.xiaomi_cn_1150503623_s20pro_door_state_p_3_1021''].state
+              : ''''; const warn = raw.includes(''未关'') || raw.includes(''虚掩'') || raw.startsWith(''已开锁''); return warn ?
+              ''rgba(239, 68, 68, 0.14)'' : ''var(--ha-card-background, var(--card-background-color))''; ]]]'
           grid:
           - grid-template-areas: '"info"'
           - grid-template-columns: 1fr

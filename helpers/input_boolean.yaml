@@ -10,3 +10,12 @@
 - id: living_movie_mode_active
   name: 客廳電影模式啟用中
   icon: mdi:movie-open
+- id: room1_alarm_enabled
+  name: 主臥平日鬧鐘
+  icon: mdi:alarm
+- id: room2_alarm_enabled
+  name: 哥哥房間平日鬧鐘
+  icon: mdi:alarm
+- id: room3_alarm_enabled
+  name: 弟弟房間平日鬧鐘
+  icon: mdi:alarm

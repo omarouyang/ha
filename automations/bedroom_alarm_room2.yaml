@@ -1,0 +1,23 @@
+id: bedroom_alarm_room2
+alias: 哥哥房間平日鬧鐘
+description: 週一至週五依 input_datetime.room2_alarm_time 觸發哥哥房間鬧鐘播報（受開關控制）
+triggers:
+- trigger: time
+  at: input_datetime.room2_alarm_time
+conditions:
+- condition: state
+  entity_id: input_boolean.room2_alarm_enabled
+  state: 'on'
+- condition: time
+  weekday:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+actions:
+- action: script.bedroom_alarm_ring
+  data:
+    room: room2
+    test_mode: false
+mode: single

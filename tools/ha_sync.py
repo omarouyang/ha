@@ -157,7 +157,7 @@ def export_all(client: HaClient):
             continue
         try:
             _, cfg = client.api("GET", f"/api/config/automation/config/{aid}")
-            fname = f"{aid}.yaml" if aid.startswith("migrated_") else f"existing_{s['entity_id'].split('.', 1)[1]}.yaml"
+            fname = f"{aid}.yaml" if (aid.startswith(("migrated_", "bedroom_alarm_")) or (auto_dir / f"{aid}.yaml").exists()) else f"existing_{s['entity_id'].split('.', 1)[1]}.yaml"
             (auto_dir / fname).write_text(dump_yaml(cfg), encoding="utf-8")
             exported_autos += 1
         except Exception as e:
@@ -188,7 +188,7 @@ def export_all(client: HaClient):
     dash_dir.mkdir(parents=True, exist_ok=True)
 
     with client.ws_session() as ws:
-        for htype in ("input_number", "input_boolean", "input_select", "counter"):
+        for htype in ("input_number", "input_boolean", "input_select", "input_datetime", "counter"):
             items = ws.call(f"{htype}/list")
             (helpers_dir / f"{htype}.yaml").write_text(dump_yaml(items), encoding="utf-8")
             print(f"Exported {len(items)} {htype} -> helpers/{htype}.yaml")
@@ -196,6 +196,10 @@ def export_all(client: HaClient):
         cats = ws.call("config/category_registry/list", scope="automation")
         (helpers_dir / "categories.yaml").write_text(dump_yaml(cats), encoding="utf-8")
         print(f"Exported {len(cats)} automation categories -> helpers/categories.yaml")
+
+        default_cfg = ws.call("lovelace/config")
+        (dash_dir / "lovelace.yaml").write_text(dump_yaml(default_cfg), encoding="utf-8")
+        print("Exported default dashboard -> dashboards/lovelace.yaml")
 
         dbs = ws.call("lovelace/dashboards/list")
         (dash_dir / "_dashboards_meta.yaml").write_text(dump_yaml(dbs), encoding="utf-8")
@@ -233,7 +237,10 @@ def apply_all(client: HaClient):
                 if p.name.startswith("_"):
                     continue
                 cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
-                ws.call("lovelace/config/save", url_path=p.stem, config=cfg)
+                if p.stem == "lovelace":
+                    ws.call("lovelace/config/save", config=cfg)
+                else:
+                    ws.call("lovelace/config/save", url_path=p.stem, config=cfg)
                 print(f"Applied dashboard /{p.stem}")
 
 
