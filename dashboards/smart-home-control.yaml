@@ -344,21 +344,21 @@ views:
         columns: 12
         rows: 2
     - type: tile
-      entity: switch.room1_sleep
+      entity: input_boolean.room1_sleep
       name: 主臥睡眠
       icon: mdi:sleep
       grid_options:
         columns: 6
         rows: 1
     - type: tile
-      entity: switch.room2_sleep
+      entity: input_boolean.room2_sleep
       name: 哥哥睡眠
       icon: mdi:sleep
       grid_options:
         columns: 6
         rows: 1
     - type: tile
-      entity: switch.room3_sleep
+      entity: input_boolean.room3_sleep
       name: 弟弟睡眠
       icon: mdi:sleep
       grid_options:

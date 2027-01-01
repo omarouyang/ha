@@ -72,13 +72,13 @@ actions:
       entity_id: sensor.room3
       state: 无人
     - condition: state
-      entity_id: switch.room1_sleep
+      entity_id: input_boolean.room1_sleep
       state: 'off'
     - condition: state
-      entity_id: switch.room2_sleep
+      entity_id: input_boolean.room2_sleep
       state: 'off'
     - condition: state
-      entity_id: switch.room3_sleep
+      entity_id: input_boolean.room3_sleep
       state: 'off'
     - alias: 保護1：過去 30 分鐘內大門門鎖有實際操作紀錄（防曬衣服誤觸）
       condition: template

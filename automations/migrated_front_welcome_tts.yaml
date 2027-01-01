@@ -58,7 +58,7 @@ actions:
   - alias: 主臥床頭開關（非睡眠模式才播報）
     if:
     - condition: state
-      entity_id: switch.room1_sleep
+      entity_id: input_boolean.room1_sleep
       state: 'off'
     then:
     - action: notify.send_message

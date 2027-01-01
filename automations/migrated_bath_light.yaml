@@ -36,7 +36,7 @@ triggers:
   - light.seomsh_cn_2000011347_wy0a01_s_2
   - light.seomsh_cn_2000020988_wy0a01_s_2
   to: 'on'
-  for: '00:00:05'
+  for: 00:00:05
 conditions: []
 actions:
 - choose:
@@ -88,7 +88,7 @@ actions:
     - action: light.turn_off
       target:
         entity_id: light.bath_group
-    - delay: '00:00:01'
+    - delay: 00:00:01
     - if:
       - condition: state
         entity_id: sensor.bath
@@ -146,7 +146,7 @@ actions:
       - action: light.turn_off
         target:
           entity_id: light.bath_group
-      - delay: '00:00:01'
+      - delay: 00:00:01
       - action: light.turn_off
         target:
           entity_id: light.ftd_cn_1121301829_nomain_s_2

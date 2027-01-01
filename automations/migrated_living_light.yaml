@@ -38,7 +38,7 @@ triggers:
   entity_id:
   - sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
   to: '0'
-  for: '00:00:30'
+  for: 00:00:30
 - id: living_light_off
   alias: 客廳燈組關閉時自動解除電影模式標記
   trigger: state
@@ -95,13 +95,9 @@ actions:
       entity_id: sensor.living
       state: 无人
     - condition: template
-      value_template: >-
-        {% set cam = states.sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30 %}
-        {% if cam is none or cam.state in ['unavailable', 'unknown'] %}
-          true
-        {% else %}
-          {{ cam.state | int(0) == 0 and (now() - cam.last_changed).total_seconds() >= 29 }}
-        {% endif %}
+      value_template: "{% set cam = states.sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30 %} {% if cam is none\
+        \ or cam.state in ['unavailable', 'unknown'] %}\n  true\n{% else %}\n  {{ cam.state | int(0) == 0 and (now() - cam.last_changed).total_seconds()\
+        \ >= 29 }}\n{% endif %}"
     sequence:
     - action: light.turn_off
       target:

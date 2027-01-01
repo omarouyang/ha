@@ -18,7 +18,7 @@ triggers:
   - light.seomsh_cn_2000255085_wy0a01_s_2
   - light.seomsh_cn_2000022377_wy0a01_s_2
   to: 'on'
-  for: '00:00:05'
+  for: 00:00:05
 conditions: []
 actions:
 - choose:
@@ -30,7 +30,7 @@ actions:
     - action: light.turn_off
       target:
         entity_id: light.kitchen_group
-    - delay: '00:00:01'
+    - delay: 00:00:01
     - if:
       - condition: state
         entity_id: sensor.kitchen

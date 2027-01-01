@@ -34,7 +34,7 @@ actions:
     - condition: trigger
       id: unoccupied_10m
     - condition: state
-      entity_id: switch.room3_sleep
+      entity_id: input_boolean.room3_sleep
       state: 'off'
     - condition: numeric_state
       entity_id: humidifier.xiaomi_cn_742320603_13l
@@ -59,7 +59,7 @@ actions:
       state: 无人
       for: 00:10:00
     - condition: state
-      entity_id: switch.room3_sleep
+      entity_id: input_boolean.room3_sleep
       state: 'off'
     - condition: numeric_state
       entity_id: humidifier.xiaomi_cn_742320603_13l

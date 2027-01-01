@@ -25,12 +25,15 @@ sequence:
       - condition: or
         conditions:
         - condition: state
-          entity_id: switch.room1_sleep
+          entity_id: input_boolean.room1_sleep
           state: 'on'
         - condition: state
           entity_id: input_select.room1_mode
           state: 睡眠
       then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.room1_sleep
       - action: switch.turn_off
         target:
           entity_id: switch.room1_sleep
@@ -50,9 +53,12 @@ sequence:
     sequence:
     - if:
       - condition: state
-        entity_id: switch.room2_sleep
+        entity_id: input_boolean.room2_sleep
         state: 'on'
       then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.room2_sleep
       - action: switch.turn_off
         target:
           entity_id: switch.room2_sleep
@@ -67,9 +73,12 @@ sequence:
     sequence:
     - if:
       - condition: state
-        entity_id: switch.room3_sleep
+        entity_id: input_boolean.room3_sleep
         state: 'on'
       then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.room3_sleep
       - action: switch.turn_off
         target:
           entity_id: switch.room3_sleep

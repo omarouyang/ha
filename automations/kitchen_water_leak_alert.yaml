@@ -46,16 +46,16 @@ actions:
     sequence:
     - variables:
         alert_type: '{{ ''浸水積水'' if trigger.id == ''submersion_leak'' else ''上方滴水'' }}'
-        alert_msg: '緊急警告！廚房偵測到{{ alert_type }}，請立即檢查！'
+        alert_msg: 緊急警告！廚房偵測到{{ alert_type }}，請立即檢查！
     - action: persistent_notification.create
       data:
         notification_id: kitchen_water_leak
-        title: '⚠️ 廚房漏水警報（{{ alert_type }}）'
+        title: ⚠️ 廚房漏水警報（{{ alert_type }}）
         message: '{{ alert_msg }}'
     - action: notify.notify
       continue_on_error: true
       data:
-        title: '⚠️ 廚房漏水警報'
+        title: ⚠️ 廚房漏水警報
         message: '{{ alert_msg }}'
         data:
           tag: kitchen_water_leak
@@ -67,11 +67,8 @@ actions:
     - repeat:
         while:
         - condition: template
-          value_template: >-
-            {{ repeat.index <= 3 and (
-              is_state('sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006', '是')
-              or is_state('sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123', '真')
-            ) }}
+          value_template: "{{ repeat.index <= 3 and (\n  is_state('sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_p_2_1006',\
+            \ '是')\n  or is_state('sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_submersion_state_top_p_2_1123', '真')\n) }}"
         sequence:
         - parallel:
           - action: notify.send_message
@@ -108,7 +105,7 @@ actions:
           - condition: template
             value_template: '{{ repeat.index < 3 }}'
           then:
-          - delay: '00:00:25'
+          - delay: 00:00:25
   - alias: 浸水與滴水皆恢復正常 → 清除 HA 通知並通知已解除
     conditions:
     - condition: trigger
@@ -128,7 +125,7 @@ actions:
     - action: notify.notify
       continue_on_error: true
       data:
-        title: '✅ 廚房漏水警報已解除'
+        title: ✅ 廚房漏水警報已解除
         message: 廚房水浸衛士已恢復乾燥正常狀態。
         data:
           tag: kitchen_water_leak
@@ -140,7 +137,7 @@ actions:
     - action: notify.notify
       continue_on_error: true
       data:
-        title: '🔋 廚房水浸衛士電量偏低'
-        message: '目前電量剩餘 {{ states(''sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003'') }}%，請記得更換電池。'
+        title: 🔋 廚房水浸衛士電量偏低
+        message: 目前電量剩餘 {{ states('sensor.xiaomi_cn_blt_3_1onalp13c4c00_oh83w_battery_level_p_3_1003') }}%，請記得更換電池。
 mode: single
 max_exceeded: silent

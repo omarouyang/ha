@@ -100,7 +100,7 @@ actions:
     - condition: trigger
       id: occupied
     - condition: state
-      entity_id: switch.room2_sleep
+      entity_id: input_boolean.room2_sleep
       state: 'off'
     sequence:
     - action: script.bedroom_reading_light_on
@@ -111,7 +111,7 @@ actions:
     - condition: trigger
       id: unoccupied
     - condition: state
-      entity_id: switch.room2_sleep
+      entity_id: input_boolean.room2_sleep
       state: 'off'
     sequence:
     - action: light.turn_off
@@ -125,7 +125,7 @@ actions:
       entity_id: light.room2_group
       state: 'on'
     - condition: state
-      entity_id: switch.room2_sleep
+      entity_id: input_boolean.room2_sleep
       state: 'off'
     sequence:
     - action: light.turn_on
@@ -147,14 +147,17 @@ actions:
     - condition: trigger
       id: light_turned_on
     - condition: state
-      entity_id: switch.room2_sleep
+      entity_id: input_boolean.room2_sleep
       state: 'on'
     - condition: state
       entity_id: script.room2_sleep
       state: 'off'
     - condition: template
-      value_template: '{{ (now() - states.switch.room2_sleep.last_changed).total_seconds() > 10 }}'
+      value_template: '{{ (now() - states.input_boolean.room2_sleep.last_changed).total_seconds() > 10 }}'
     sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.room2_sleep
     - action: switch.turn_off
       target:
         entity_id: switch.room2_sleep

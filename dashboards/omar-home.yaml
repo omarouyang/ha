@@ -70,9 +70,9 @@ views:
       - sensor.room3
       - sensor.bath
       - sensor.bath_door
-      - switch.room1_sleep
-      - switch.room2_sleep
-      - switch.room3_sleep
+      - input_boolean.room1_sleep
+      - input_boolean.room2_sleep
+      - input_boolean.room3_sleep
       - input_select.room1_mode
       - sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30
       grid_options:
@@ -80,9 +80,9 @@ views:
       custom_fields:
         summary: "[[[\n  const rooms = [['sensor.living', '客廳'], ['sensor.work', '工作區'], ['sensor.kitchen', '廚房'], ['sensor.room1',\
           \ '主臥'], ['sensor.room2', '哥哥房'], ['sensor.room3', '弟弟房'], ['sensor.bath', '浴室'], ['sensor.bath_door', '浴室門口']];\n\
-          \  const sleeps = [['switch.room1_sleep', '主臥'], ['switch.room2_sleep', '哥哥房'], ['switch.room3_sleep', '弟弟房']];\n\
-          \  const active = rooms.filter(([e]) => states[e] && states[e].state === '有人').map(([, n]) => n);\n  const sleeping\
-          \ = sleeps.filter(([e, n]) => (states[e] && states[e].state === 'on') || (n === '主臥' && states['input_select.room1_mode']\
+          \  const sleeps = [['input_boolean.room1_sleep', '主臥'], ['input_boolean.room2_sleep', '哥哥房'], ['input_boolean.room3_sleep',\
+          \ '弟弟房']];\n  const active = rooms.filter(([e]) => states[e] && states[e].state === '有人').map(([, n]) => n);\n \
+          \ const sleeping = sleeps.filter(([e, n]) => (states[e] && states[e].state === 'on') || (n === '主臥' && states['input_select.room1_mode']\
           \ && states['input_select.room1_mode'].state === '睡眠')).map(([, n]) => n);\n  const rawCnt = states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30']\
           \ ? parseInt(states['sensor.chuangmi_cn_1177545597_079ac1_people_number_p_8_30'].state, 10) : 0;\n  const camCnt\
           \ = isNaN(rawCnt) ? 0 : rawCnt;\n  const leftHtml = active.length > 0\n    ? `<span style=\"display:inline-flex;align-items:center;gap:5px;color:#059669;font-weight:600;\"\
@@ -257,17 +257,17 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return
-              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
-              ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if ((states[''input_boolean.room3_sleep''] && states[''input_boolean.room3_sleep''].state ===
+              ''on'')) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243,
+              205, 0.95)''; return ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return ''1.5px
-              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
-              rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return
-              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
-              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''input_boolean.room3_sleep''] && states[''input_boolean.room3_sleep''].state === ''on''))
+              return ''1.5px solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return
+              ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''input_boolean.room3_sleep''] && states[''input_boolean.room3_sleep''].state ===
+              ''on'')) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px
+              rgba(245, 158, 11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -283,8 +283,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''switch.room3_sleep''] && states[''switch.room3_sleep''].state === ''on'')) return ''#ffffff'';
-              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''input_boolean.room3_sleep''] && states[''input_boolean.room3_sleep''].state === ''on''))
+              return ''#ffffff''; if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -296,16 +296,17 @@ views:
             - align-items: center
         triggers_update:
         - sensor.room3
-        - switch.room3_sleep
+        - input_boolean.room3_sleep
         - fan.dmaker_cn_921994209_p28_s_2
         - humidifier.xiaomi_cn_742320603_13l
         custom_fields:
-          occ: "[[[\n  const sleeping = (states['switch.room3_sleep'] && states['switch.room3_sleep'].state === 'on');\n \
-            \ const occ = states['sensor.room3'] && states['sensor.room3'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921994209_p28_s_2']\
-            \ && states['fan.dmaker_cn_921994209_p28_s_2'].state === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742320603_13l']\
-            \ && states['humidifier.xiaomi_cn_742320603_13l'].state === 'on';\n  const sleepHtml = sleeping ? `<span style=\"\
-            display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+          occ: "[[[\n  const sleeping = (states['input_boolean.room3_sleep'] && states['input_boolean.room3_sleep'].state\
+            \ === 'on');\n  const occ = states['sensor.room3'] && states['sensor.room3'].state === '有人';\n  const fanOn =\
+            \ states['fan.dmaker_cn_921994209_p28_s_2'] && states['fan.dmaker_cn_921994209_p28_s_2'].state === 'on';\n  const\
+            \ humOn = states['humidifier.xiaomi_cn_742320603_13l'] && states['humidifier.xiaomi_cn_742320603_13l'].state ===\
+            \ 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml\
+            \ = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
             ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
             \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
             \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
@@ -371,17 +372,17 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return
-              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
-              ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if ((states[''input_boolean.room2_sleep''] && states[''input_boolean.room2_sleep''].state ===
+              ''on'')) return ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243,
+              205, 0.95)''; return ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return ''1.5px
-              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
-              rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return
-              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
-              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
+          - border: '[[[ if ((states[''input_boolean.room2_sleep''] && states[''input_boolean.room2_sleep''].state === ''on''))
+              return ''1.5px solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return
+              ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if ((states[''input_boolean.room2_sleep''] && states[''input_boolean.room2_sleep''].state ===
+              ''on'')) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px
+              rgba(245, 158, 11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -397,8 +398,8 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if ((states[''switch.room2_sleep''] && states[''switch.room2_sleep''].state === ''on'')) return ''#ffffff'';
-              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if ((states[''input_boolean.room2_sleep''] && states[''input_boolean.room2_sleep''].state === ''on''))
+              return ''#ffffff''; if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -410,16 +411,17 @@ views:
             - align-items: center
         triggers_update:
         - sensor.room2
-        - switch.room2_sleep
+        - input_boolean.room2_sleep
         - fan.dmaker_cn_921873818_p28_s_2
         - humidifier.xiaomi_cn_742298833_13l
         custom_fields:
-          occ: "[[[\n  const sleeping = (states['switch.room2_sleep'] && states['switch.room2_sleep'].state === 'on');\n \
-            \ const occ = states['sensor.room2'] && states['sensor.room2'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921873818_p28_s_2']\
-            \ && states['fan.dmaker_cn_921873818_p28_s_2'].state === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742298833_13l']\
-            \ && states['humidifier.xiaomi_cn_742298833_13l'].state === 'on';\n  const sleepHtml = sleeping ? `<span style=\"\
-            display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"\
-            ></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+          occ: "[[[\n  const sleeping = (states['input_boolean.room2_sleep'] && states['input_boolean.room2_sleep'].state\
+            \ === 'on');\n  const occ = states['sensor.room2'] && states['sensor.room2'].state === '有人';\n  const fanOn =\
+            \ states['fan.dmaker_cn_921873818_p28_s_2'] && states['fan.dmaker_cn_921873818_p28_s_2'].state === 'on';\n  const\
+            \ humOn = states['humidifier.xiaomi_cn_742298833_13l'] && states['humidifier.xiaomi_cn_742298833_13l'].state ===\
+            \ 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
+            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml\
+            \ = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
             ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
             \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
             \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
@@ -736,18 +738,20 @@ views:
           card:
           - padding: 5px 10px
           - border-radius: 999px
-          - background: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''rgba(67, 56, 202, 0.93)''; if (entity &&
-              entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return ''rgba(255, 255, 255, 0.90)''; ]]]'
+          - background: '[[[ if (((states[''input_boolean.room1_sleep''] && states[''input_boolean.room1_sleep''].state ===
+              ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state === ''睡眠''))) return
+              ''rgba(67, 56, 202, 0.93)''; if (entity && entity.state === ''on'') return ''rgba(255, 243, 205, 0.95)''; return
+              ''rgba(255, 255, 255, 0.90)''; ]]]'
           - backdrop-filter: blur(8px)
           - -webkit-backdrop-filter: blur(8px)
-          - border: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''1.5px solid #818cf8''; if (entity && entity.state
-              === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid rgba(15, 23, 42, 0.14)''; ]]]'
-          - box-shadow: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''0 0 14px rgba(99, 102, 241, 0.65)''; if
-              (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158, 11, 0.55)''; return ''0 3px 10px rgba(0,
-              0, 0, 0.18)''; ]]]'
+          - border: '[[[ if (((states[''input_boolean.room1_sleep''] && states[''input_boolean.room1_sleep''].state === ''on'')
+              || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state === ''睡眠''))) return ''1.5px
+              solid #818cf8''; if (entity && entity.state === ''on'') return ''1.5px solid #f59e0b''; return ''1.5px solid
+              rgba(15, 23, 42, 0.14)''; ]]]'
+          - box-shadow: '[[[ if (((states[''input_boolean.room1_sleep''] && states[''input_boolean.room1_sleep''].state ===
+              ''on'') || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state === ''睡眠''))) return
+              ''0 0 14px rgba(99, 102, 241, 0.65)''; if (entity && entity.state === ''on'') return ''0 0 14px rgba(245, 158,
+              11, 0.55)''; return ''0 3px 10px rgba(0, 0, 0, 0.18)''; ]]]'
           - width: max-content
           - max-width: none
           - height: auto
@@ -763,9 +767,9 @@ views:
           name:
           - font-size: 12px
           - font-weight: '600'
-          - color: '[[[ if (((states[''switch.room1_sleep''] && states[''switch.room1_sleep''].state === ''on'') || (states[''input_select.room1_mode'']
-              && states[''input_select.room1_mode''].state === ''睡眠''))) return ''#ffffff''; if (entity && entity.state ===
-              ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
+          - color: '[[[ if (((states[''input_boolean.room1_sleep''] && states[''input_boolean.room1_sleep''].state === ''on'')
+              || (states[''input_select.room1_mode''] && states[''input_select.room1_mode''].state === ''睡眠''))) return ''#ffffff'';
+              if (entity && entity.state === ''on'') return ''#78350f''; return ''#1e293b''; ]]]'
           - white-space: nowrap
           - overflow: visible
           - text-overflow: clip
@@ -777,18 +781,18 @@ views:
             - align-items: center
         triggers_update:
         - sensor.room1
-        - switch.room1_sleep
+        - input_boolean.room1_sleep
         - input_select.room1_mode
         - fan.dmaker_cn_921873813_p28_s_2
         - humidifier.xiaomi_cn_742059730_13l
         custom_fields:
-          occ: "[[[\n  const sleeping = ((states['switch.room1_sleep'] && states['switch.room1_sleep'].state === 'on') ||\
-            \ (states['input_select.room1_mode'] && states['input_select.room1_mode'].state === '睡眠'));\n  const occ = states['sensor.room1']\
-            \ && states['sensor.room1'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921873813_p28_s_2'] && states['fan.dmaker_cn_921873813_p28_s_2'].state\
-            \ === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742059730_13l'] && states['humidifier.xiaomi_cn_742059730_13l'].state\
-            \ === 'on';\n  const sleepHtml = sleeping ? `<span style=\"display:inline-flex;align-items:center;color:#fde68a;\"\
-            ><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"></ha-icon></span>` : '';\n  const occHtml\
-            \ = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
+          occ: "[[[\n  const sleeping = ((states['input_boolean.room1_sleep'] && states['input_boolean.room1_sleep'].state\
+            \ === 'on') || (states['input_select.room1_mode'] && states['input_select.room1_mode'].state === '睡眠'));\n  const\
+            \ occ = states['sensor.room1'] && states['sensor.room1'].state === '有人';\n  const fanOn = states['fan.dmaker_cn_921873813_p28_s_2']\
+            \ && states['fan.dmaker_cn_921873813_p28_s_2'].state === 'on';\n  const humOn = states['humidifier.xiaomi_cn_742059730_13l']\
+            \ && states['humidifier.xiaomi_cn_742059730_13l'].state === 'on';\n  const sleepHtml = sleeping ? `<span style=\"\
+            display:inline-flex;align-items:center;color:#fde68a;\"><ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:15px;\"\
+            ></ha-icon></span>` : '';\n  const occHtml = occ\n    ? `<span style=\"display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#fff;border-radius:999px;width:16px;height:16px;\"\
             ><ha-icon icon=\"mdi:account\" style=\"--mdc-icon-size:12px;\"></ha-icon></span>`\n    : (sleeping ? '' : `<span\
             \ style=\"display:inline-flex;align-items:center;color:#94a3b8;opacity:0.6;\"><ha-icon icon=\"mdi:account-off-outline\"\
             \ style=\"--mdc-icon-size:13px;\"></ha-icon></span>`);\n  const fanHtml = fanOn ? `<span style=\"display:inline-flex;align-items:center;color:${sleeping\
@@ -1331,7 +1335,7 @@ views:
           hold_action:
             action: more-info
         - type: tile
-          entity: switch.room1_sleep
+          entity: input_boolean.room1_sleep
           name: 睡眠模式
           icon: mdi:weather-night
           color: indigo
@@ -1606,7 +1610,7 @@ views:
           hold_action:
             action: more-info
         - type: tile
-          entity: switch.room2_sleep
+          entity: input_boolean.room2_sleep
           name: 睡眠模式
           icon: mdi:weather-night
           color: indigo
@@ -1849,7 +1853,7 @@ views:
           hold_action:
             action: more-info
         - type: tile
-          entity: switch.room3_sleep
+          entity: input_boolean.room3_sleep
           name: 睡眠模式
           icon: mdi:weather-night
           color: indigo

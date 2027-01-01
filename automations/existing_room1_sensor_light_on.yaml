@@ -18,7 +18,7 @@ conditions:
   entity_id: input_select.room1_mode
   state: 工作
 - condition: state
-  entity_id: switch.room1_sleep
+  entity_id: input_boolean.room1_sleep
   state: 'off'
 actions:
 - choose:

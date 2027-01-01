@@ -19,3 +19,12 @@
 - id: room3_alarm_enabled
   name: 弟弟房間平日鬧鐘
   icon: mdi:alarm
+- id: room1_sleep
+  name: 主臥睡眠模式
+  icon: mdi:weather-night
+- id: room2_sleep
+  name: 哥哥房間睡眠模式
+  icon: mdi:weather-night
+- id: room3_sleep
+  name: 弟弟房間睡眠模式
+  icon: mdi:weather-night
