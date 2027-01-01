@@ -72,9 +72,24 @@ actions:
     conditions:
     - condition: trigger
       id: evening_shift
-    - condition: state
-      entity_id: light.living_group
-      state: 'on'
+    - condition: template
+      value_template: >-
+        {{ expand([
+          'light.seomsh_cn_2000009080_wy0a01_s_2',
+          'light.seomsh_cn_2000017128_wy0a01_s_2',
+          'light.seomsh_cn_2000108438_wy0a01_s_2',
+          'light.seomsh_cn_2000033738_wy0a01_s_2',
+          'light.seomsh_cn_2000014397_wy0a01_s_2',
+          'light.seomsh_cn_2000248607_wy0a01_s_2',
+          'light.seomsh_cn_2000259695_wy0a01_s_2',
+          'light.seomsh_cn_2000033712_wy0a01_s_2',
+          'light.seomsh_cn_2000040299_wy0a01_s_2',
+          'light.seomsh_cn_2000117351_wy0a01_s_2',
+          'light.seomsh_cn_2000015884_wy0a01_s_2',
+          'light.seomsh_cn_2000014968_wy0a01_s_2',
+          'light.lemesh_cn_2002234933_wy0d02_s_2',
+          'light.lemesh_cn_2002243945_wy0d02_s_2'
+        ]) | selectattr('state', 'eq', 'on') | list | length > 0 }}
     - condition: state
       entity_id: input_boolean.living_movie_mode_active
       state: 'off'

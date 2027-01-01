@@ -1,0 +1,105 @@
+alias: 同步客廳書桌條燈（工作區連動）
+description: 依工作區感應與燈組狀態同步客廳書桌條燈：工作區有人且開燈時保持開啟（100%/5000K）；否則跟隨客廳全部燈組（客廳主燈開著則同步客廳亮度色溫、電影模式回 10%/3000K、客廳全關則一起關閉）
+icon: mdi:led-strip-variant
+mode: restart
+fields:
+  mode_override:
+    name: 同步模式
+    description: auto=自動判斷、work_on=強制維持工作區明亮模式、follow_living=忽略工作區直接跟隨客廳燈組
+    required: false
+    default: auto
+    selector:
+      select:
+        options:
+        - auto
+        - work_on
+        - follow_living
+sequence:
+- variables:
+    req_mode: '{{ mode_override | default(''auto'') }}'
+    should_work_on: >-
+      {% if req_mode == 'work_on' %}
+        true
+      {% elif req_mode == 'follow_living' %}
+        false
+      {% else %}
+        {{ is_state('sensor.work', '有人') and is_state('light.work_group', 'on') and is_state('input_boolean.home_away_mode', 'off') }}
+      {% endif %}
+    living_main_lights:
+    - light.seomsh_cn_2000009080_wy0a01_s_2
+    - light.seomsh_cn_2000017128_wy0a01_s_2
+    - light.seomsh_cn_2000108438_wy0a01_s_2
+    - light.seomsh_cn_2000033738_wy0a01_s_2
+    - light.seomsh_cn_2000014397_wy0a01_s_2
+    - light.seomsh_cn_2000248607_wy0a01_s_2
+    - light.seomsh_cn_2000259695_wy0a01_s_2
+    - light.seomsh_cn_2000033712_wy0a01_s_2
+    - light.seomsh_cn_2000040299_wy0a01_s_2
+    - light.seomsh_cn_2000117351_wy0a01_s_2
+    - light.seomsh_cn_2000015884_wy0a01_s_2
+    - light.seomsh_cn_2000014968_wy0a01_s_2
+    - light.lemesh_cn_2002234933_wy0d02_s_2
+    - light.lemesh_cn_2002243945_wy0d02_s_2
+    living_main_on: '{{ expand(living_main_lights) | selectattr(''state'', ''eq'', ''on'') | list | length > 0 }}'
+    living_movie_on: '{{ is_state(''input_boolean.living_movie_mode_active'', ''on'') and (is_state(''light.zhunen_cn_2042347611_wy0a01_s_2'', ''on'') or is_state(''light.ftd_cn_1129959085_nomain_s_2'', ''on'')) }}'
+    living_brightness_pct: >-
+      {% set is_day = 6 <= now().hour < 19 %}
+      {% set fallback = states('input_number.mi_brightness_reading') | int(95) if is_day else states('input_number.mi_brightness_reading_evening') | int(75) %}
+      {% set on_br = expand(living_main_lights) | selectattr('state', 'eq', 'on') | map(attribute='attributes.brightness') | select('number') | list %}
+      {% if on_br | length > 0 %}
+        {% set pct = (on_br[0] / 255 * 100) | round | int %}
+        {{ [1, [100, pct] | min] | max }}
+      {% else %}
+        {{ fallback }}
+      {% endif %}
+    living_kelvin: >-
+      {% set is_day = 6 <= now().hour < 19 %}
+      {% set fallback = states('input_number.mi_kelvin_reading') | int(4800) if is_day else states('input_number.mi_kelvin_reading_evening') | int(4000) %}
+      {% set on_k = expand(living_main_lights) | selectattr('state', 'eq', 'on') | map(attribute='attributes.color_temp_kelvin') | select('number') | list %}
+      {% if on_k | length > 0 %}
+        {{ on_k[0] | int }}
+      {% else %}
+        {{ fallback }}
+      {% endif %}
+- choose:
+  - alias: 工作區有人且開燈 → 保持客廳書桌條燈 100% / 5000K
+    conditions:
+    - condition: template
+      value_template: '{{ should_work_on }}'
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.ftd_cn_1129943717_nomain_s_2
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 5000
+  - alias: 客廳主燈開啟中 → 同步客廳亮度與色溫
+    conditions:
+    - condition: template
+      value_template: '{{ living_main_on }}'
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.ftd_cn_1129943717_nomain_s_2
+      data:
+        brightness_pct: '{{ living_brightness_pct }}'
+        color_temp_kelvin: '{{ living_kelvin }}'
+  - alias: 客廳電影模式啟用中 → 回到 10% / 3000K 氛圍
+    conditions:
+    - condition: template
+      value_template: '{{ living_movie_on }}'
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.ftd_cn_1129943717_nomain_s_2
+      data:
+        brightness_pct: 10
+        color_temp_kelvin: 3000
+  default:
+  - if:
+    - condition: template
+      value_template: '{{ not is_state(''light.ftd_cn_1129943717_nomain_s_2'', ''off'') }}'
+    then:
+    - action: light.turn_off
+      target:
+        entity_id: light.ftd_cn_1129943717_nomain_s_2

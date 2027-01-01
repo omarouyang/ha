@@ -1,6 +1,6 @@
 id: '1780836670268'
 alias: 工作區感應關燈
-description: ''
+description: 工作區感應無人時關閉工作區燈組，並讓客廳書桌條燈跟隨客廳全部燈組狀態
 triggers:
 - trigger: state
   entity_id:
@@ -9,8 +9,10 @@ triggers:
   to: 无人
 conditions: []
 actions:
-- type: turn_off
-  device_id: b31a1f7ab22e044b5cf012fa6692c6d4
-  entity_id: 7b13d48b0141788989732c5636f6b308
-  domain: light
+- action: light.turn_off
+  target:
+    entity_id: light.work_group
+- action: script.sync_living_desk_strip
+  data:
+    mode_override: follow_living
 mode: single

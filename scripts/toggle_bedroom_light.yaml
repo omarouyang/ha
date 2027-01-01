@@ -31,14 +31,21 @@ sequence:
       - action: light.turn_off
         target:
           entity_id: light.work_group
+      - action: script.sync_living_desk_strip
+        data:
+          mode_override: follow_living
       else:
       - action: light.turn_on
         target:
-          entity_id: light.work_group
+          entity_id:
+          - light.work_group
+          - light.ftd_cn_1129943717_nomain_s_2
       - delay: 00:00:02
       - action: light.turn_on
         target:
-          entity_id: light.work_group
+          entity_id:
+          - light.work_group
+          - light.ftd_cn_1129943717_nomain_s_2
         data:
           brightness_pct: 100
           color_temp_kelvin: 5000
@@ -65,9 +72,26 @@ sequence:
       value_template: '{{ room == ''living'' }}'
     sequence:
     - if:
-      - condition: state
-        entity_id: light.living_group
-        state: 'on'
+      - condition: template
+        value_template: >-
+          {{ expand([
+            'light.seomsh_cn_2000009080_wy0a01_s_2',
+            'light.seomsh_cn_2000017128_wy0a01_s_2',
+            'light.seomsh_cn_2000108438_wy0a01_s_2',
+            'light.seomsh_cn_2000033738_wy0a01_s_2',
+            'light.seomsh_cn_2000014397_wy0a01_s_2',
+            'light.seomsh_cn_2000248607_wy0a01_s_2',
+            'light.seomsh_cn_2000259695_wy0a01_s_2',
+            'light.seomsh_cn_2000033712_wy0a01_s_2',
+            'light.seomsh_cn_2000040299_wy0a01_s_2',
+            'light.seomsh_cn_2000117351_wy0a01_s_2',
+            'light.seomsh_cn_2000015884_wy0a01_s_2',
+            'light.seomsh_cn_2000014968_wy0a01_s_2',
+            'light.lemesh_cn_2002234933_wy0d02_s_2',
+            'light.lemesh_cn_2002243945_wy0d02_s_2',
+            'light.zhunen_cn_2042347611_wy0a01_s_2',
+            'light.ftd_cn_1129959085_nomain_s_2'
+          ]) | selectattr('state', 'eq', 'on') | list | length > 0 }}
       then:
       - action: light.turn_off
         target:

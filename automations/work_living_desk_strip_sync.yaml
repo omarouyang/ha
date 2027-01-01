@@ -1,0 +1,71 @@
+id: work_living_desk_strip_sync
+alias: 工作區 | 客廳書桌條燈連動
+description: 工作區手動／儀表板開關燈，或工作區有人開燈期間客廳全部燈組熄燈時，自動維持或還原客廳書桌條燈狀態
+triggers:
+- id: work_light_on
+  alias: 工作區燈組開啟
+  trigger: state
+  entity_id:
+  - light.work_group
+  from: 'off'
+  to: 'on'
+- id: work_light_off
+  alias: 工作區燈組關閉
+  trigger: state
+  entity_id:
+  - light.work_group
+  from: 'on'
+  to: 'off'
+- id: living_group_off
+  alias: 客廳全部燈組關閉持續 3 秒
+  trigger: state
+  entity_id:
+  - light.living_group
+  from: 'on'
+  to: 'off'
+  for: 00:00:03
+conditions: []
+actions:
+- choose:
+  - alias: 工作區開燈且有人 → 同步開啟客廳書桌條燈（100% / 5000K）
+    conditions:
+    - condition: trigger
+      id: work_light_on
+    - condition: state
+      entity_id: sensor.work
+      state: 有人
+    - condition: template
+      value_template: '{{ not (is_state(''light.ftd_cn_1129943717_nomain_s_2'', ''on'') and (state_attr(''light.ftd_cn_1129943717_nomain_s_2'', ''brightness'') | int(0) >= 245)) }}'
+    sequence:
+    - action: script.sync_living_desk_strip
+      data:
+        mode_override: work_on
+  - alias: 工作區關燈 → 客廳書桌條燈跟隨客廳全部燈組
+    conditions:
+    - condition: trigger
+      id: work_light_off
+    sequence:
+    - action: script.sync_living_desk_strip
+      data:
+        mode_override: follow_living
+  - alias: 客廳全部燈組關閉且工作區有人開燈中 → 還原開啟客廳書桌條燈（100% / 5000K）
+    conditions:
+    - condition: trigger
+      id: living_group_off
+    - condition: state
+      entity_id: sensor.work
+      state: 有人
+    - condition: state
+      entity_id: light.work_group
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.living_movie_mode_active
+      state: 'off'
+    - condition: state
+      entity_id: input_boolean.home_away_mode
+      state: 'off'
+    sequence:
+    - action: script.sync_living_desk_strip
+      data:
+        mode_override: work_on
+mode: restart
