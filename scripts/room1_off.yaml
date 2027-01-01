@@ -1,0 +1,7 @@
+sequence:
+- action: light.turn_off
+  target:
+    entity_id: light.room1_group
+alias: 主臥關燈
+mode: restart
+description: 明確關閉主臥燈組，保留目前模式

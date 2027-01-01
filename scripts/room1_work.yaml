@@ -1,0 +1,45 @@
+alias: 主臥工作模式
+description: 工作模式啟用感應照明，並套用全屋分時段護眼亮度色溫（06:00-18:59 白天、19:00-05:59 晚上），同時關閉主臥射燈1
+mode: restart
+sequence:
+- action: input_select.select_option
+  target:
+    entity_id: input_select.room1_mode
+  data:
+    option: 工作
+- action: script.turn_off
+  target:
+    entity_id:
+    - script.room1_sleep
+    - script.room1_movie
+- action: input_boolean.turn_off
+  target:
+    entity_id: input_boolean.room1_sleep
+- action: switch.turn_off
+  target:
+    entity_id: switch.room1_sleep
+- variables:
+    is_day: '{{ 6 <= now().hour < 19 }}'
+    target_brightness: '{{ states(''input_number.mi_brightness_reading'') | int(95) if is_day else states(''input_number.mi_brightness_reading_evening'')
+      | int(75) }}'
+    target_kelvin: '{{ states(''input_number.mi_kelvin_reading'') | int(4800) if is_day else states(''input_number.mi_kelvin_reading_evening'')
+      | int(4000) }}'
+- action: light.turn_on
+  target:
+    entity_id: light.room1_group
+  data:
+    brightness_pct: '{{ target_brightness }}'
+    color_temp_kelvin: '{{ target_kelvin }}'
+- delay: 00:00:02
+- condition: state
+  entity_id: input_select.room1_mode
+  state: 工作
+- action: light.turn_on
+  target:
+    entity_id: light.room1_group
+  data:
+    brightness_pct: '{{ target_brightness }}'
+    color_temp_kelvin: '{{ target_kelvin }}'
+- action: light.turn_off
+  target:
+    entity_id: light.seomsh_cn_2000020968_wy0a01_s_2

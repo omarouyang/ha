@@ -164,22 +164,51 @@ def export_all(client: HaClient):
             print(f"  [skip automation] {s['entity_id']} ({aid}): {e}")
     print(f"Exported {exported_autos} automations -> automations/")
 
-    # 2. Scripts
+    # 2. Scripts (resolve real unique_id via entity registry for renamed scripts)
     script_dir = REPO_ROOT / "scripts"
     script_dir.mkdir(parents=True, exist_ok=True)
+    with client.ws_session() as ws:
+        reg = ws.call("config/entity_registry/list")
+        script_uid_map = {
+            r["entity_id"]: str(r["unique_id"]).strip()
+            for r in reg
+            if r.get("entity_id", "").startswith("script.") and r.get("unique_id")
+        }
+
     exported_scripts = 0
+    scripts_meta = {}
     for s in sorted(states, key=lambda x: x["entity_id"]):
         if not s["entity_id"].startswith("script."):
             continue
-        sid = s["entity_id"].split(".", 1)[1]
-        try:
-            _, cfg = client.api("GET", f"/api/config/script/config/{sid}")
-            (script_dir / f"{sid}.yaml").write_text(dump_yaml(cfg), encoding="utf-8")
-            exported_scripts += 1
-        except Exception:
-            # Scripts defined manually outside UI storage return 404 on /api/config/script/config
-            pass
-    print(f"Exported {exported_scripts} scripts -> scripts/")
+        eid = s["entity_id"]
+        sid = eid.split(".", 1)[1]
+        reg_uid = script_uid_map.get(eid, "")
+        candidates = []
+        if reg_uid:
+            candidates.append(reg_uid)
+        if sid not in candidates:
+            candidates.append(sid)
+
+        fetched = False
+        used_id = None
+        for cid in candidates:
+            try:
+                _, cfg = client.api("GET", f"/api/config/script/config/{cid}")
+                (script_dir / f"{sid}.yaml").write_text(dump_yaml(cfg), encoding="utf-8")
+                exported_scripts += 1
+                used_id = cid
+                fetched = True
+                break
+            except Exception:
+                continue
+        if fetched and used_id and used_id != sid:
+            scripts_meta[sid] = used_id
+        elif not fetched:
+            print(f"  [skip script] {eid} (tried={candidates})")
+
+    if scripts_meta:
+        (script_dir / "_scripts_meta.yaml").write_text(dump_yaml(dict(sorted(scripts_meta.items()))), encoding="utf-8")
+    print(f"Exported {exported_scripts} scripts -> scripts/" + (f" ({len(scripts_meta)} renamed mapped in _scripts_meta.yaml)" if scripts_meta else ""))
 
     # 3. Helpers, Categories & Dashboards via WebSocket
     helpers_dir = REPO_ROOT / "helpers"
@@ -211,14 +240,39 @@ def export_all(client: HaClient):
                 print(f"Exported dashboard '{db.get('title')}' -> dashboards/{up}.yaml")
 
 
+def apply_scripts(client: HaClient):
+    script_dir = REPO_ROOT / "scripts"
+    if not script_dir.exists():
+        return
+
+    meta_map = {}
+    meta_file = script_dir / "_scripts_meta.yaml"
+    if meta_file.exists():
+        loaded = yaml.safe_load(meta_file.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            meta_map = {str(k): str(v).strip() for k, v in loaded.items() if v}
+
+    with client.ws_session() as ws:
+        reg = ws.call("config/entity_registry/list")
+        live_uid_map = {
+            r["entity_id"].split(".", 1)[1]: str(r["unique_id"]).strip()
+            for r in reg
+            if r.get("entity_id", "").startswith("script.") and r.get("unique_id")
+        }
+
+    for p in sorted(script_dir.glob("*.yaml")):
+        if p.name.startswith("_"):
+            continue
+        cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
+        target_id = live_uid_map.get(p.stem) or meta_map.get(p.stem) or p.stem
+        client.api("POST", f"/api/config/script/config/{target_id}", cfg)
+        suffix = f" (id={target_id})" if target_id != p.stem else ""
+        print(f"Applied script.{p.stem}{suffix}")
+
+
 def apply_all(client: HaClient):
     # Push local scripts
-    script_dir = REPO_ROOT / "scripts"
-    if script_dir.exists():
-        for p in sorted(script_dir.glob("*.yaml")):
-            cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
-            client.api("POST", f"/api/config/script/config/{p.stem}", cfg)
-            print(f"Applied script.{p.stem}")
+    apply_scripts(client)
 
     # Push local automations
     auto_dir = REPO_ROOT / "automations"

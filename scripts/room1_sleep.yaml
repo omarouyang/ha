@@ -1,0 +1,33 @@
+sequence:
+- action: input_select.select_option
+  target:
+    entity_id: input_select.room1_mode
+  data:
+    option: 睡眠
+- action: script.turn_off
+  target:
+    entity_id:
+    - script.room1_work
+    - script.room1_movie
+- action: input_boolean.turn_on
+  target:
+    entity_id: input_boolean.room1_sleep
+- action: switch.turn_on
+  target:
+    entity_id: switch.room1_sleep
+- action: light.turn_off
+  target:
+    entity_id: light.room1_group
+- delay: 00:00:02
+- condition: state
+  entity_id: input_select.room1_mode
+  state: 睡眠
+- action: light.turn_on
+  target:
+    entity_id: light.seomsh_cn_2000029231_wy0a01_s_2
+  data:
+    brightness_pct: 1
+    color_temp_kelvin: 2700
+alias: 主臥睡眠模式
+mode: restart
+description: 睡眠模式停止感應照明
