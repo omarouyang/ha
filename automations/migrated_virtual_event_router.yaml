@@ -5,6 +5,7 @@ triggers:
 - alias: Xiaomi 中樞網關虛擬事件
   trigger: state
   entity_id:
+  - event.virtual_event
   - event.virtual_event_2
   not_from:
   - unavailable

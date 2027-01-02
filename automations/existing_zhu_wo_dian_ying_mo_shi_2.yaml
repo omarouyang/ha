@@ -4,12 +4,16 @@ description: ''
 triggers:
 - trigger: state
   entity_id:
+  - event.virtual_event
   - event.virtual_event_2
+  not_from:
+  - unavailable
+  not_to:
+  - unavailable
+  - unknown
 conditions:
-- condition: state
-  entity_id: event.virtual_event_2
-  attribute: 事件名称
-  state: 主臥電影模式
+- condition: template
+  value_template: '{{ trigger.to_state.attributes.get(''事件名称'') == ''主臥電影模式'' }}'
 actions:
 - action: script.turn_on
   target:

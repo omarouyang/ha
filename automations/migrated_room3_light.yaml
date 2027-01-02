@@ -21,6 +21,7 @@ triggers:
   alias: 中樞虛擬事件：弟弟房間開關單擊
   trigger: state
   entity_id:
+  - event.virtual_event
   - event.virtual_event_2
   not_from:
   - unavailable
