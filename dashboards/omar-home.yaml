@@ -55,6 +55,63 @@ views:
           custom_fields:
             alert:
             - width: 100%
+    - type: conditional
+      grid_options:
+        columns: full
+      conditions:
+      - condition: or
+        conditions:
+        - condition: state
+          entity: input_boolean.room2_laundry_reminder
+          state: 'on'
+        - condition: state
+          entity: input_boolean.room3_laundry_reminder
+          state: 'on'
+        - condition: state
+          entity: input_boolean.room2_bedtime_reminder
+          state: 'on'
+        - condition: state
+          entity: input_boolean.room3_bedtime_reminder
+          state: 'on'
+      card:
+        type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - input_boolean.room2_laundry_reminder
+        - input_boolean.room3_laundry_reminder
+        - input_boolean.room2_bedtime_reminder
+        - input_boolean.room3_bedtime_reminder
+        tap_action:
+          action: navigate
+          navigation_path: /omar-home/broadcast
+        hold_action:
+          action: call-service
+          service: script.kids_room_stop_all_reminders
+        custom_fields:
+          alert: "[[[\n  const items = [\n    ['input_boolean.room2_laundry_reminder', '哥哥洗曬衣'],\n    ['input_boolean.room3_laundry_reminder',\
+            \ '弟弟洗曬衣'],\n    ['input_boolean.room2_bedtime_reminder', '哥哥睡覺'],\n    ['input_boolean.room3_bedtime_reminder',\
+            \ '弟弟睡覺'],\n  ].filter(([e]) => states[e] && states[e].state === 'on').map(([, label]) => label);\n  const txt\
+            \ = items.length ? items.join('、') : '日常提醒';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;min-width:0;\">\n      <ha-icon\
+            \ icon=\"mdi:bell-ring\" style=\"--mdc-icon-size:20px;color:#fef08a;flex-shrink:0;\"></ha-icon>\n      <span style=\"\
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">循環提醒中：${txt}</span>\n    </span>\n    <span style=\"\
+            font-size:12px;opacity:0.92;white-space:nowrap;flex-shrink:0;\">管理 · 長按全停</span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 11px 14px
+          - border-radius: 14px
+          - background: 'linear-gradient(135deg, #d97706, #b45309)'
+          - border: '1.5px solid #fcd34d'
+          - box-shadow: 0 0 16px rgba(245, 158, 11, 0.5)
+          - cursor: pointer
+          grid:
+          - grid-template-areas: '"alert"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            alert:
+            - width: 100%
     - type: custom:button-card
       show_icon: false
       show_name: false
@@ -316,43 +373,6 @@ views:
             \  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
             ]]]"
       - type: custom:button-card
-        entity: script.call_younger_brother
-        icon: mdi:bullhorn
-        show_name: false
-        show_state: false
-        tap_action:
-          action: call-service
-          service: script.turn_on
-          target:
-            entity_id: script.call_younger_brother
-          confirmation:
-            text: 確定要廣播「請弟弟出來」？
-        style:
-          left: 44.8%
-          top: 33.2%
-          transform: translate(-50%, -50%)
-        styles:
-          card:
-          - width: 30px
-          - height: 30px
-          - min-width: '0'
-          - padding: '0'
-          - border-radius: 50%
-          - background: '#0891b2'
-          - border: 2px solid rgba(255, 255, 255, 0.92)
-          - box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25)
-          - cursor: pointer
-          icon:
-          - width: 16px
-          - height: 16px
-          - color: '#ffffff'
-        state:
-        - value: 'on'
-          styles:
-            card:
-            - background: '#f59e0b'
-            - box-shadow: 0 0 14px rgba(245, 158, 11, 0.8)
-      - type: custom:button-card
         entity: light.room2_group
         name: 哥哥房
         show_icon: false
@@ -430,43 +450,6 @@ views:
             \ : '#2563eb'};\"><ha-icon icon=\"mdi:air-humidifier\" style=\"--mdc-icon-size:14px;\"></ha-icon></span>` : '';\n\
             \  return `<span style=\"display:inline-flex;align-items:center;gap:3px;\">${sleepHtml}${occHtml}${fanHtml}${humHtml}</span>`;\n\
             ]]]"
-      - type: custom:button-card
-        entity: script.call_brother
-        icon: mdi:bullhorn
-        show_name: false
-        show_state: false
-        tap_action:
-          action: call-service
-          service: script.turn_on
-          target:
-            entity_id: script.call_brother
-          confirmation:
-            text: 確定要廣播「請哥哥出來」？
-        style:
-          left: 79.5%
-          top: 33.2%
-          transform: translate(-50%, -50%)
-        styles:
-          card:
-          - width: 30px
-          - height: 30px
-          - min-width: '0'
-          - padding: '0'
-          - border-radius: 50%
-          - background: '#2563eb'
-          - border: 2px solid rgba(255, 255, 255, 0.92)
-          - box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25)
-          - cursor: pointer
-          icon:
-          - width: 16px
-          - height: 16px
-          - color: '#ffffff'
-        state:
-        - value: 'on'
-          styles:
-            card:
-            - background: '#f59e0b'
-            - box-shadow: 0 0 14px rgba(245, 158, 11, 0.8)
       - type: custom:button-card
         entity: light.bath_door_group
         name: 浴室門口
@@ -1136,89 +1119,6 @@ views:
           - background: linear-gradient(135deg, rgba(180, 83, 9, 0.92), rgba(146, 64, 14, 0.95))
           - border: '1.5px solid #f59e0b'
           - box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35)
-    - type: vertical-stack
-      grid_options:
-        columns: full
-      cards:
-      - type: heading
-        heading: 平日鬧鐘（週一～五）
-        heading_style: subtitle
-        icon: mdi:alarm
-      - type: entities
-        show_header_toggle: false
-        entities:
-        - entity: input_boolean.room1_alarm_enabled
-          name: 主臥平日鬧鐘
-        - entity: input_datetime.room1_alarm_time
-          name: 主臥鬧鐘時間
-        - type: divider
-        - entity: input_boolean.room2_alarm_enabled
-          name: 哥哥房間平日鬧鐘
-        - entity: input_datetime.room2_alarm_time
-          name: 哥哥鬧鐘時間
-        - type: divider
-        - entity: input_boolean.room3_alarm_enabled
-          name: 弟弟房間平日鬧鐘
-        - entity: input_datetime.room3_alarm_time
-          name: 弟弟鬧鐘時間
-      - type: grid
-        columns: 3
-        square: false
-        cards:
-        - type: tile
-          entity: script.bedroom_alarm_ring
-          name: 測試主臥
-          icon: mdi:bell-ring-outline
-          color: teal
-          hide_state: true
-          tap_action:
-            action: perform-action
-            perform_action: script.bedroom_alarm_ring
-            data:
-              room: room1
-              test_mode: true
-          icon_tap_action:
-            action: perform-action
-            perform_action: script.bedroom_alarm_ring
-            data:
-              room: room1
-              test_mode: true
-        - type: tile
-          entity: script.bedroom_alarm_ring
-          name: 測試哥哥
-          icon: mdi:bell-ring-outline
-          color: teal
-          hide_state: true
-          tap_action:
-            action: perform-action
-            perform_action: script.bedroom_alarm_ring
-            data:
-              room: room2
-              test_mode: true
-          icon_tap_action:
-            action: perform-action
-            perform_action: script.bedroom_alarm_ring
-            data:
-              room: room2
-              test_mode: true
-        - type: tile
-          entity: script.bedroom_alarm_ring
-          name: 測試弟弟
-          icon: mdi:bell-ring-outline
-          color: teal
-          hide_state: true
-          tap_action:
-            action: perform-action
-            perform_action: script.bedroom_alarm_ring
-            data:
-              room: room3
-              test_mode: true
-          icon_tap_action:
-            action: perform-action
-            perform_action: script.bedroom_alarm_ring
-            data:
-              room: room3
-              test_mode: true
   - type: grid
     column_span: 2
     cards:
@@ -2343,6 +2243,933 @@ views:
           action: toggle
         icon_tap_action:
           action: toggle
+- title: 語音廣播
+  path: broadcast
+  icon: mdi:bullhorn
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      grid_options:
+        columns: full
+      conditions:
+      - condition: state
+        entity: input_boolean.room2_laundry_reminder
+        state: 'on'
+      card:
+        type: custom:button-card
+        entity: input_boolean.room2_laundry_reminder
+        show_icon: false
+        show_name: false
+        show_state: false
+        tap_action:
+          action: call-service
+          service: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.room2_laundry_reminder
+        custom_fields:
+          bar: "[[[\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\">\n      <ha-icon icon=\"\
+            mdi:washing-machine\" style=\"--mdc-icon-size:20px;color:#fef08a;\"></ha-icon>\n      哥哥房：洗曬衣提醒循環中（每 5 分鐘）\n \
+            \   </span>\n    <span style=\"background:rgba(0,0,0,0.28);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;\"\
+            >點擊停止</span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 12px 14px
+          - border-radius: 14px
+          - background: 'linear-gradient(135deg, #f59e0b, #b45309)'
+          - border: '1.5px solid #fde68a'
+          - box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45)
+          - cursor: pointer
+          grid:
+          - grid-template-areas: '"bar"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            bar:
+            - width: 100%
+    - type: conditional
+      grid_options:
+        columns: full
+      conditions:
+      - condition: state
+        entity: input_boolean.room3_laundry_reminder
+        state: 'on'
+      card:
+        type: custom:button-card
+        entity: input_boolean.room3_laundry_reminder
+        show_icon: false
+        show_name: false
+        show_state: false
+        tap_action:
+          action: call-service
+          service: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.room3_laundry_reminder
+        custom_fields:
+          bar: "[[[\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\">\n      <ha-icon icon=\"\
+            mdi:washing-machine\" style=\"--mdc-icon-size:20px;color:#fef08a;\"></ha-icon>\n      弟弟房：洗曬衣提醒循環中（每 5 分鐘）\n \
+            \   </span>\n    <span style=\"background:rgba(0,0,0,0.28);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;\"\
+            >點擊停止</span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 12px 14px
+          - border-radius: 14px
+          - background: 'linear-gradient(135deg, #f59e0b, #b45309)'
+          - border: '1.5px solid #fde68a'
+          - box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45)
+          - cursor: pointer
+          grid:
+          - grid-template-areas: '"bar"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            bar:
+            - width: 100%
+    - type: conditional
+      grid_options:
+        columns: full
+      conditions:
+      - condition: state
+        entity: input_boolean.room2_bedtime_reminder
+        state: 'on'
+      card:
+        type: custom:button-card
+        entity: input_boolean.room2_bedtime_reminder
+        show_icon: false
+        show_name: false
+        show_state: false
+        tap_action:
+          action: call-service
+          service: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.room2_bedtime_reminder
+        custom_fields:
+          bar: "[[[\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\">\n      <ha-icon icon=\"\
+            mdi:weather-night\" style=\"--mdc-icon-size:20px;color:#e0e7ff;\"></ha-icon>\n      哥哥房：上床睡覺提醒循環中（每 5 分鐘）\n  \
+            \  </span>\n    <span style=\"background:rgba(0,0,0,0.28);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;\"\
+            >點擊停止</span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 12px 14px
+          - border-radius: 14px
+          - background: 'linear-gradient(135deg, #6366f1, #4338ca)'
+          - border: '1.5px solid #c7d2fe'
+          - box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45)
+          - cursor: pointer
+          grid:
+          - grid-template-areas: '"bar"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            bar:
+            - width: 100%
+    - type: conditional
+      grid_options:
+        columns: full
+      conditions:
+      - condition: state
+        entity: input_boolean.room3_bedtime_reminder
+        state: 'on'
+      card:
+        type: custom:button-card
+        entity: input_boolean.room3_bedtime_reminder
+        show_icon: false
+        show_name: false
+        show_state: false
+        tap_action:
+          action: call-service
+          service: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.room3_bedtime_reminder
+        custom_fields:
+          bar: "[[[\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#fff;font-size:13px;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:700;\">\n      <ha-icon icon=\"\
+            mdi:weather-night\" style=\"--mdc-icon-size:20px;color:#e0e7ff;\"></ha-icon>\n      弟弟房：上床睡覺提醒循環中（每 5 分鐘）\n  \
+            \  </span>\n    <span style=\"background:rgba(0,0,0,0.28);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;\"\
+            >點擊停止</span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 12px 14px
+          - border-radius: 14px
+          - background: 'linear-gradient(135deg, #6366f1, #4338ca)'
+          - border: '1.5px solid #c7d2fe'
+          - box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45)
+          - cursor: pointer
+          grid:
+          - grid-template-areas: '"bar"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            bar:
+            - width: 100%
+    - type: custom:button-card
+      grid_options:
+        columns: full
+      show_icon: false
+      show_name: false
+      show_state: false
+      tap_action:
+        action: none
+      triggers_update:
+      - sensor.room2
+      - sensor.room3
+      - input_boolean.room2_sleep
+      - input_boolean.room3_sleep
+      custom_fields:
+        status: "[[[\n  const renderRoom = (name, sensorId, sleepId) => {\n    const present = states[sensorId] && states[sensorId].state\
+          \ === '有人';\n    const sleep = states[sleepId] && states[sleepId].state === 'on';\n    if (sleep) {\n      return\
+          \ `<span style=\"display:inline-flex;align-items:center;gap:4px;background:rgba(99,102,241,0.2);color:#a5b4fc;border:1px\
+          \ solid rgba(129,140,248,0.45);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;\"\
+          >\n        <ha-icon icon=\"mdi:weather-night\" style=\"--mdc-icon-size:14px;\"></ha-icon>${name} · 睡眠中（勿擾）\n   \
+          \   </span>`;\n    }\n    if (present) {\n      return `<span style=\"display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,0.16);color:#34d399;border:1px\
+          \ solid rgba(16,185,129,0.4);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;\"\
+          >\n        <ha-icon icon=\"mdi:account-check\" style=\"--mdc-icon-size:14px;\"></ha-icon>${name} · 有人\n      </span>`;\n\
+          \    }\n    return `<span style=\"display:inline-flex;align-items:center;gap:4px;background:rgba(148,163,184,0.14);color:var(--secondary-text-color);border:1px\
+          \ solid rgba(148,163,184,0.25);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;\"\
+          >\n      <ha-icon icon=\"mdi:account-off-outline\" style=\"--mdc-icon-size:14px;\"></ha-icon>${name} · 無人\n    </span>`;\n\
+          \  };\n  return `<div style=\"display:flex;flex-direction:column;gap:8px;width:100%;\">\n    <div style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;\"\
+          >\n      ${renderRoom('哥哥房', 'sensor.room2', 'input_boolean.room2_sleep')}\n      ${renderRoom('弟弟房', 'sensor.room3',\
+          \ 'input_boolean.room3_sleep')}\n    </div>\n    <div style=\"font-size:11px;color:var(--secondary-text-color);text-align:right;\"\
+          >睡眠模式自動略過廣播</div>\n  </div>`;\n]]]\n"
+      styles:
+        card:
+        - padding: 11px 14px
+        - border-radius: 14px
+        - cursor: default
+        grid:
+        - grid-template-areas: '"status"'
+        - grid-template-columns: 1fr
+        custom_fields:
+          status:
+          - width: 100%
+          - text-align: left
+    - type: vertical-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: heading
+        heading: 即時文字廣播
+        heading_style: subtitle
+        icon: mdi:message-text-fast-outline
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: custom:button-card
+          entity: input_select.kids_tts_target
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_select.kids_tts_target
+          - input_boolean.room2_sleep
+          tap_action:
+            action: call-service
+            service: input_select.select_option
+            service_data:
+              entity_id: input_select.kids_tts_target
+              option: 哥哥
+          custom_fields:
+            lbl: "[[[\n  const sel = entity && entity.state === '哥哥';\n  const sleep = states['input_boolean.room2_sleep']\
+              \ && states['input_boolean.room2_sleep'].state === 'on';\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:2px;\"\
+              >\n    <span style=\"font-size:14px;font-weight:700;color:${sel ? '#38bdf8' : 'var(--primary-text-color)'};\"\
+              >哥哥房</span>\n    ${sleep ? '<span style=\"font-size:11px;color:#a5b4fc;\">睡眠勿擾</span>' : ''}\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 10px 6px
+            - border-radius: 999px
+            - cursor: pointer
+            - background: '[[[ return (entity && entity.state === ''哥哥'') ? ''rgba(14, 165, 233, 0.22)'' : ''var(--ha-card-background,
+                var(--card-background-color))''; ]]]'
+            - border: '[[[ return (entity && entity.state === ''哥哥'') ? ''1.5px solid #38bdf8'' : ''1px solid rgba(148, 163,
+                184, 0.22)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''哥哥'') ? ''0 0 12px rgba(56, 189, 248, 0.35)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"lbl"'
+            - grid-template-columns: 1fr
+        - type: custom:button-card
+          entity: input_select.kids_tts_target
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_select.kids_tts_target
+          - input_boolean.room3_sleep
+          tap_action:
+            action: call-service
+            service: input_select.select_option
+            service_data:
+              entity_id: input_select.kids_tts_target
+              option: 弟弟
+          custom_fields:
+            lbl: "[[[\n  const sel = entity && entity.state === '弟弟';\n  const sleep = states['input_boolean.room3_sleep']\
+              \ && states['input_boolean.room3_sleep'].state === 'on';\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:2px;\"\
+              >\n    <span style=\"font-size:14px;font-weight:700;color:${sel ? '#38bdf8' : 'var(--primary-text-color)'};\"\
+              >弟弟房</span>\n    ${sleep ? '<span style=\"font-size:11px;color:#a5b4fc;\">睡眠勿擾</span>' : ''}\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 10px 6px
+            - border-radius: 999px
+            - cursor: pointer
+            - background: '[[[ return (entity && entity.state === ''弟弟'') ? ''rgba(14, 165, 233, 0.22)'' : ''var(--ha-card-background,
+                var(--card-background-color))''; ]]]'
+            - border: '[[[ return (entity && entity.state === ''弟弟'') ? ''1.5px solid #38bdf8'' : ''1px solid rgba(148, 163,
+                184, 0.22)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''弟弟'') ? ''0 0 12px rgba(56, 189, 248, 0.35)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"lbl"'
+            - grid-template-columns: 1fr
+        - type: custom:button-card
+          entity: input_select.kids_tts_target
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_select.kids_tts_target
+          tap_action:
+            action: call-service
+            service: input_select.select_option
+            service_data:
+              entity_id: input_select.kids_tts_target
+              option: 兩間一起
+          custom_fields:
+            lbl: "[[[\n  const sel = entity && entity.state === '兩間一起';\n  return `<span style=\"font-size:14px;font-weight:700;color:${sel\
+              \ ? '#38bdf8' : 'var(--primary-text-color)'};\">兩間一起</span>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 10px 6px
+            - border-radius: 999px
+            - cursor: pointer
+            - background: '[[[ return (entity && entity.state === ''兩間一起'') ? ''rgba(14, 165, 233, 0.22)'' : ''var(--ha-card-background,
+                var(--card-background-color))''; ]]]'
+            - border: '[[[ return (entity && entity.state === ''兩間一起'') ? ''1.5px solid #38bdf8'' : ''1px solid rgba(148,
+                163, 184, 0.22)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''兩間一起'') ? ''0 0 12px rgba(56, 189, 248, 0.35)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"lbl"'
+            - grid-template-columns: 1fr
+      - type: entities
+        show_header_toggle: false
+        entities:
+        - entity: input_text.kids_tts_message
+          name: 輸入要念出的話（建議 50 字內）
+      - type: custom:button-card
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+        - input_text.kids_tts_message
+        - input_select.kids_tts_target
+        tap_action:
+          action: call-service
+          service: script.kids_room_tts_broadcast
+        custom_fields:
+          btn: "[[[\n  const msg = states['input_text.kids_tts_message'] ? String(states['input_text.kids_tts_message'].state\
+            \ || '').trim() : '';\n  const target = states['input_select.kids_tts_target'] ? states['input_select.kids_tts_target'].state\
+            \ : '哥哥';\n  const targetLabel = target === '兩間一起' ? '兩間一起' : `${target}房`;\n  const hasText = msg.length > 0;\n\
+            \  return `<div style=\"display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:${hasText\
+            \ ? '#fff' : 'var(--primary-text-color)'};\">\n    <ha-icon icon=\"mdi:bullhorn\" style=\"--mdc-icon-size:20px;color:${hasText\
+            \ ? '#fff' : '#38bdf8'};\"></ha-icon>\n    <span>立即念出廣播（→ ${targetLabel}）</span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 13px 16px
+          - border-radius: 14px
+          - cursor: pointer
+          - background: '[[[ const msg = states[''input_text.kids_tts_message''] ? String(states[''input_text.kids_tts_message''].state
+              || '''').trim() : ''''; return msg.length > 0 ? ''linear-gradient(135deg, #0ea5e9, #10b981)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          - border: '[[[ const msg = states[''input_text.kids_tts_message''] ? String(states[''input_text.kids_tts_message''].state
+              || '''').trim() : ''''; return msg.length > 0 ? ''1.5px solid #7dd3fc'' : ''1px solid rgba(56, 189, 248, 0.4)'';
+              ]]]'
+          - box-shadow: '[[[ const msg = states[''input_text.kids_tts_message''] ? String(states[''input_text.kids_tts_message''].state
+              || '''').trim() : ''''; return msg.length > 0 ? ''0 4px 16px rgba(14, 165, 233, 0.45)'' : ''none''; ]]]'
+          grid:
+          - grid-template-areas: '"btn"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            btn:
+            - width: 100%
+    - type: vertical-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: heading
+        heading: 常用單次廣播
+        heading_style: subtitle
+        icon: mdi:account-voice
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_select.kids_tts_target
+          - input_boolean.room2_sleep
+          - input_boolean.room3_sleep
+          tap_action:
+            action: call-service
+            service: script.kids_room_quick_speak
+            service_data:
+              message: 注意～爸爸媽媽請你出來一下
+          custom_fields:
+            tile: "[[[\n  const t = states['input_select.kids_tts_target'] ? states['input_select.kids_tts_target'].state\
+              \ : '哥哥';\n  const lbl = t === '兩間一起' ? '兩間一起' : `${t}房`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+              >\n    <ha-icon icon=\"mdi:hand-wave\" style=\"--mdc-icon-size:24px;color:#38bdf8;\"></ha-icon>\n    <span style=\"\
+              font-size:13px;font-weight:700;color:var(--primary-text-color);\">請出來一下</span>\n    <span style=\"font-size:11px;color:var(--secondary-text-color);\"\
+              >→ ${lbl}</span>\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 13px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - border: 1px solid rgba(56, 189, 248, 0.28)
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_select.kids_tts_target
+          - input_boolean.room2_sleep
+          - input_boolean.room3_sleep
+          tap_action:
+            action: call-service
+            service: script.kids_room_quick_speak
+            service_data:
+              message: 吃飯囉，快點出來吃飯囉！
+          custom_fields:
+            tile: "[[[\n  const t = states['input_select.kids_tts_target'] ? states['input_select.kids_tts_target'].state\
+              \ : '哥哥';\n  const lbl = t === '兩間一起' ? '兩間一起' : `${t}房`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+              >\n    <ha-icon icon=\"mdi:silverware-fork-knife\" style=\"--mdc-icon-size:24px;color:#f59e0b;\"></ha-icon>\n\
+              \    <span style=\"font-size:13px;font-weight:700;color:var(--primary-text-color);\">吃飯囉</span>\n    <span style=\"\
+              font-size:11px;color:var(--secondary-text-color);\">→ ${lbl}</span>\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 13px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - border: 1px solid rgba(245, 158, 11, 0.28)
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_select.kids_tts_target
+          - input_boolean.room2_sleep
+          - input_boolean.room3_sleep
+          tap_action:
+            action: call-service
+            service: script.kids_room_quick_speak
+            service_data:
+              message: 提醒一下，該去洗澡囉！
+          custom_fields:
+            tile: "[[[\n  const t = states['input_select.kids_tts_target'] ? states['input_select.kids_tts_target'].state\
+              \ : '哥哥';\n  const lbl = t === '兩間一起' ? '兩間一起' : `${t}房`;\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;\"\
+              >\n    <ha-icon icon=\"mdi:shower-head\" style=\"--mdc-icon-size:24px;color:#2dd4bf;\"></ha-icon>\n    <span\
+              \ style=\"font-size:13px;font-weight:700;color:var(--primary-text-color);\">該去洗澡</span>\n    <span style=\"\
+              font-size:11px;color:var(--secondary-text-color);\">→ ${lbl}</span>\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 13px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - border: 1px solid rgba(45, 212, 191, 0.28)
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+    - type: vertical-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: heading
+        heading: 洗衣服／曬衣服提醒
+        heading_style: subtitle
+        icon: mdi:washing-machine
+      - type: custom:button-card
+        entity: input_boolean.kids_laundry_repeat
+        show_icon: false
+        show_name: false
+        show_state: false
+        tap_action:
+          action: toggle
+        custom_fields:
+          row: "[[[\n  const on = entity && entity.state === 'on';\n  const icon = on ? 'mdi:checkbox-marked' : 'mdi:checkbox-blank-outline';\n\
+            \  const color = on ? '#f59e0b' : 'var(--secondary-text-color)';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:${on\
+            \ ? '#fcd34d' : 'var(--primary-text-color)'};\">\n      <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;color:${color};flex-shrink:0;\"\
+            ></ha-icon>\n      <span>每 5 分鐘循環提醒（直到家長關閉，上限 60 分鐘）</span>\n    </span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 10px 12px
+          - border-radius: 12px
+          - cursor: pointer
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(245, 158, 11, 0.14)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1px solid rgba(245, 158, 11, 0.55)'' : ''1px solid
+              rgba(148, 163, 184, 0.2)''; ]]]'
+          grid:
+          - grid-template-areas: '"row"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            row:
+            - width: 100%
+            - text-align: left
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: custom:button-card
+          entity: input_boolean.room2_laundry_reminder
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_boolean.room2_laundry_reminder
+          - input_boolean.room2_sleep
+          - input_boolean.kids_laundry_repeat
+          tap_action:
+            action: call-service
+            service: script.kids_room_reminder_action
+            service_data:
+              room: room2
+              reminder_type: laundry
+          custom_fields:
+            tile: "[[[\n  const active = entity && entity.state === 'on';\n  const sleep = states['input_boolean.room2_sleep']\
+              \ && states['input_boolean.room2_sleep'].state === 'on';\n  const rep = states['input_boolean.kids_laundry_repeat']\
+              \ && states['input_boolean.kids_laundry_repeat'].state === 'on';\n  const sub = active ? '循環中 · 點擊停止' : (sleep\
+              \ ? '睡眠勿擾' : (rep ? '點擊開始循環' : '單次播報'));\n  const subColor = active ? '#fef08a' : (sleep ? '#a5b4fc' : 'var(--secondary-text-color)');\n\
+              \  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;\">\n    <span\
+              \ style=\"font-size:14px;font-weight:700;color:${active ? '#fff' : (sleep ? 'var(--secondary-text-color)' :\
+              \ 'var(--primary-text-color)')};\">哥哥房</span>\n    <span style=\"font-size:11px;color:${subColor};\">${sub}</span>\n\
+              \  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 12px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - background: '[[[ if (entity && entity.state === ''on'') return ''linear-gradient(135deg, #f59e0b, #b45309)'';
+                return ''var(--ha-card-background, var(--card-background-color))''; ]]]'
+            - border: '[[[ if (entity && entity.state === ''on'') return ''1.5px solid #fde68a''; if (states[''input_boolean.room2_sleep'']
+                && states[''input_boolean.room2_sleep''].state === ''on'') return ''1px solid rgba(129, 140, 248, 0.3)'';
+                return ''1px solid rgba(245, 158, 11, 0.25)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.5)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+        - type: custom:button-card
+          entity: input_boolean.room3_laundry_reminder
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_boolean.room3_laundry_reminder
+          - input_boolean.room3_sleep
+          - input_boolean.kids_laundry_repeat
+          tap_action:
+            action: call-service
+            service: script.kids_room_reminder_action
+            service_data:
+              room: room3
+              reminder_type: laundry
+          custom_fields:
+            tile: "[[[\n  const active = entity && entity.state === 'on';\n  const sleep = states['input_boolean.room3_sleep']\
+              \ && states['input_boolean.room3_sleep'].state === 'on';\n  const rep = states['input_boolean.kids_laundry_repeat']\
+              \ && states['input_boolean.kids_laundry_repeat'].state === 'on';\n  const sub = active ? '循環中 · 點擊停止' : (sleep\
+              \ ? '睡眠勿擾' : (rep ? '點擊開始循環' : '單次播報'));\n  const subColor = active ? '#fef08a' : (sleep ? '#a5b4fc' : 'var(--secondary-text-color)');\n\
+              \  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;\">\n    <span\
+              \ style=\"font-size:14px;font-weight:700;color:${active ? '#fff' : (sleep ? 'var(--secondary-text-color)' :\
+              \ 'var(--primary-text-color)')};\">弟弟房</span>\n    <span style=\"font-size:11px;color:${subColor};\">${sub}</span>\n\
+              \  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 12px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - background: '[[[ if (entity && entity.state === ''on'') return ''linear-gradient(135deg, #f59e0b, #b45309)'';
+                return ''var(--ha-card-background, var(--card-background-color))''; ]]]'
+            - border: '[[[ if (entity && entity.state === ''on'') return ''1.5px solid #fde68a''; if (states[''input_boolean.room3_sleep'']
+                && states[''input_boolean.room3_sleep''].state === ''on'') return ''1px solid rgba(129, 140, 248, 0.3)'';
+                return ''1px solid rgba(245, 158, 11, 0.25)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(245, 158, 11, 0.5)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_boolean.room2_laundry_reminder
+          - input_boolean.room3_laundry_reminder
+          - input_boolean.kids_laundry_repeat
+          tap_action:
+            action: call-service
+            service: script.kids_room_reminder_action
+            service_data:
+              room: both
+              reminder_type: laundry
+          custom_fields:
+            tile: "[[[\n  const r2 = states['input_boolean.room2_laundry_reminder'] && states['input_boolean.room2_laundry_reminder'].state\
+              \ === 'on';\n  const r3 = states['input_boolean.room3_laundry_reminder'] && states['input_boolean.room3_laundry_reminder'].state\
+              \ === 'on';\n  const bothOn = r2 && r3;\n  const rep = states['input_boolean.kids_laundry_repeat'] && states['input_boolean.kids_laundry_repeat'].state\
+              \ === 'on';\n  const sub = bothOn ? '全部停止' : (rep ? '兩間一起循環' : '兩間單次播報');\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;\"\
+              >\n    <span style=\"font-size:14px;font-weight:700;color:${bothOn ? '#fff' : 'var(--primary-text-color)'};\"\
+              >兩間一起</span>\n    <span style=\"font-size:11px;color:${bothOn ? '#fef08a' : 'var(--secondary-text-color)'};\"\
+              >${sub}</span>\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 12px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - background: '[[[ const r2 = states[''input_boolean.room2_laundry_reminder''] && states[''input_boolean.room2_laundry_reminder''].state
+                === ''on''; const r3 = states[''input_boolean.room3_laundry_reminder''] && states[''input_boolean.room3_laundry_reminder''].state
+                === ''on''; return (r2 && r3) ? ''linear-gradient(135deg, #f59e0b, #b45309)'' : ''var(--ha-card-background,
+                var(--card-background-color))''; ]]]'
+            - border: '[[[ const r2 = states[''input_boolean.room2_laundry_reminder''] && states[''input_boolean.room2_laundry_reminder''].state
+                === ''on''; const r3 = states[''input_boolean.room3_laundry_reminder''] && states[''input_boolean.room3_laundry_reminder''].state
+                === ''on''; return (r2 && r3) ? ''1.5px solid #fde68a'' : ''1px solid rgba(245, 158, 11, 0.25)''; ]]]'
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+    - type: vertical-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: heading
+        heading: 上床睡覺提醒
+        heading_style: subtitle
+        icon: mdi:weather-night
+      - type: custom:button-card
+        entity: input_boolean.kids_bedtime_repeat
+        show_icon: false
+        show_name: false
+        show_state: false
+        tap_action:
+          action: toggle
+        custom_fields:
+          row: "[[[\n  const on = entity && entity.state === 'on';\n  const icon = on ? 'mdi:checkbox-marked' : 'mdi:checkbox-blank-outline';\n\
+            \  const color = on ? '#818cf8' : 'var(--secondary-text-color)';\n  return `<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;\"\
+            >\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:${on\
+            \ ? '#c7d2fe' : 'var(--primary-text-color)'};\">\n      <ha-icon icon=\"${icon}\" style=\"--mdc-icon-size:20px;color:${color};flex-shrink:0;\"\
+            ></ha-icon>\n      <span>每 5 分鐘循環提醒（直到睡眠模式開啟，上限 60 分鐘）</span>\n    </span>\n  </div>`;\n]]]\n"
+        styles:
+          card:
+          - padding: 10px 12px
+          - border-radius: 12px
+          - cursor: pointer
+          - background: '[[[ return (entity && entity.state === ''on'') ? ''rgba(99, 102, 241, 0.16)'' : ''var(--ha-card-background,
+              var(--card-background-color))''; ]]]'
+          - border: '[[[ return (entity && entity.state === ''on'') ? ''1px solid rgba(129, 140, 248, 0.55)'' : ''1px solid
+              rgba(148, 163, 184, 0.2)''; ]]]'
+          grid:
+          - grid-template-areas: '"row"'
+          - grid-template-columns: 1fr
+          custom_fields:
+            row:
+            - width: 100%
+            - text-align: left
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: custom:button-card
+          entity: input_boolean.room2_bedtime_reminder
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_boolean.room2_bedtime_reminder
+          - input_boolean.room2_sleep
+          - input_boolean.kids_bedtime_repeat
+          tap_action:
+            action: call-service
+            service: script.kids_room_reminder_action
+            service_data:
+              room: room2
+              reminder_type: bedtime
+          custom_fields:
+            tile: "[[[\n  const active = entity && entity.state === 'on';\n  const sleep = states['input_boolean.room2_sleep']\
+              \ && states['input_boolean.room2_sleep'].state === 'on';\n  const rep = states['input_boolean.kids_bedtime_repeat']\
+              \ && states['input_boolean.kids_bedtime_repeat'].state === 'on';\n  const sub = active ? '循環中 · 點擊停止' : (sleep\
+              \ ? '已進入睡眠' : (rep ? '點擊開始循環' : '單次播報'));\n  const subColor = active ? '#e0e7ff' : (sleep ? '#a5b4fc' : 'var(--secondary-text-color)');\n\
+              \  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;\">\n    <span\
+              \ style=\"font-size:14px;font-weight:700;color:${active ? '#fff' : (sleep ? 'var(--secondary-text-color)' :\
+              \ 'var(--primary-text-color)')};\">哥哥房</span>\n    <span style=\"font-size:11px;color:${subColor};\">${sub}</span>\n\
+              \  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 12px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - background: '[[[ if (entity && entity.state === ''on'') return ''linear-gradient(135deg, #6366f1, #4338ca)'';
+                return ''var(--ha-card-background, var(--card-background-color))''; ]]]'
+            - border: '[[[ if (entity && entity.state === ''on'') return ''1.5px solid #c7d2fe''; if (states[''input_boolean.room2_sleep'']
+                && states[''input_boolean.room2_sleep''].state === ''on'') return ''1px solid rgba(129, 140, 248, 0.35)'';
+                return ''1px solid rgba(99, 102, 241, 0.25)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(99, 102, 241, 0.5)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+        - type: custom:button-card
+          entity: input_boolean.room3_bedtime_reminder
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_boolean.room3_bedtime_reminder
+          - input_boolean.room3_sleep
+          - input_boolean.kids_bedtime_repeat
+          tap_action:
+            action: call-service
+            service: script.kids_room_reminder_action
+            service_data:
+              room: room3
+              reminder_type: bedtime
+          custom_fields:
+            tile: "[[[\n  const active = entity && entity.state === 'on';\n  const sleep = states['input_boolean.room3_sleep']\
+              \ && states['input_boolean.room3_sleep'].state === 'on';\n  const rep = states['input_boolean.kids_bedtime_repeat']\
+              \ && states['input_boolean.kids_bedtime_repeat'].state === 'on';\n  const sub = active ? '循環中 · 點擊停止' : (sleep\
+              \ ? '已進入睡眠' : (rep ? '點擊開始循環' : '單次播報'));\n  const subColor = active ? '#e0e7ff' : (sleep ? '#a5b4fc' : 'var(--secondary-text-color)');\n\
+              \  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;\">\n    <span\
+              \ style=\"font-size:14px;font-weight:700;color:${active ? '#fff' : (sleep ? 'var(--secondary-text-color)' :\
+              \ 'var(--primary-text-color)')};\">弟弟房</span>\n    <span style=\"font-size:11px;color:${subColor};\">${sub}</span>\n\
+              \  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 12px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - background: '[[[ if (entity && entity.state === ''on'') return ''linear-gradient(135deg, #6366f1, #4338ca)'';
+                return ''var(--ha-card-background, var(--card-background-color))''; ]]]'
+            - border: '[[[ if (entity && entity.state === ''on'') return ''1.5px solid #c7d2fe''; if (states[''input_boolean.room3_sleep'']
+                && states[''input_boolean.room3_sleep''].state === ''on'') return ''1px solid rgba(129, 140, 248, 0.35)'';
+                return ''1px solid rgba(99, 102, 241, 0.25)''; ]]]'
+            - box-shadow: '[[[ return (entity && entity.state === ''on'') ? ''0 0 14px rgba(99, 102, 241, 0.5)'' : ''none'';
+                ]]]'
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+        - type: custom:button-card
+          show_icon: false
+          show_name: false
+          show_state: false
+          triggers_update:
+          - input_boolean.room2_bedtime_reminder
+          - input_boolean.room3_bedtime_reminder
+          - input_boolean.kids_bedtime_repeat
+          tap_action:
+            action: call-service
+            service: script.kids_room_reminder_action
+            service_data:
+              room: both
+              reminder_type: bedtime
+          custom_fields:
+            tile: "[[[\n  const r2 = states['input_boolean.room2_bedtime_reminder'] && states['input_boolean.room2_bedtime_reminder'].state\
+              \ === 'on';\n  const r3 = states['input_boolean.room3_bedtime_reminder'] && states['input_boolean.room3_bedtime_reminder'].state\
+              \ === 'on';\n  const bothOn = r2 && r3;\n  const rep = states['input_boolean.kids_bedtime_repeat'] && states['input_boolean.kids_bedtime_repeat'].state\
+              \ === 'on';\n  const sub = bothOn ? '全部停止' : (rep ? '兩間一起循環' : '兩間單次播報');\n  return `<div style=\"display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;\"\
+              >\n    <span style=\"font-size:14px;font-weight:700;color:${bothOn ? '#fff' : 'var(--primary-text-color)'};\"\
+              >兩間一起</span>\n    <span style=\"font-size:11px;color:${bothOn ? '#e0e7ff' : 'var(--secondary-text-color)'};\"\
+              >${sub}</span>\n  </div>`;\n]]]\n"
+          styles:
+            card:
+            - padding: 12px 6px
+            - border-radius: 14px
+            - cursor: pointer
+            - background: '[[[ const r2 = states[''input_boolean.room2_bedtime_reminder''] && states[''input_boolean.room2_bedtime_reminder''].state
+                === ''on''; const r3 = states[''input_boolean.room3_bedtime_reminder''] && states[''input_boolean.room3_bedtime_reminder''].state
+                === ''on''; return (r2 && r3) ? ''linear-gradient(135deg, #6366f1, #4338ca)'' : ''var(--ha-card-background,
+                var(--card-background-color))''; ]]]'
+            - border: '[[[ const r2 = states[''input_boolean.room2_bedtime_reminder''] && states[''input_boolean.room2_bedtime_reminder''].state
+                === ''on''; const r3 = states[''input_boolean.room3_bedtime_reminder''] && states[''input_boolean.room3_bedtime_reminder''].state
+                === ''on''; return (r2 && r3) ? ''1.5px solid #c7d2fe'' : ''1px solid rgba(99, 102, 241, 0.25)''; ]]]'
+            grid:
+            - grid-template-areas: '"tile"'
+            - grid-template-columns: 1fr
+            custom_fields:
+              tile:
+              - width: 100%
+- title: 平日鬧鐘
+  path: alarm
+  icon: mdi:alarm
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:button-card
+      grid_options:
+        columns: full
+      show_icon: false
+      show_name: false
+      show_state: false
+      tap_action:
+        action: none
+      triggers_update:
+      - input_boolean.room1_alarm_enabled
+      - input_boolean.room2_alarm_enabled
+      - input_boolean.room3_alarm_enabled
+      - input_datetime.room1_alarm_time
+      - input_datetime.room2_alarm_time
+      - input_datetime.room3_alarm_time
+      custom_fields:
+        summary: |
+          [[[
+            const renderAlarm = (name, boolId, timeId) => {
+              const on = states[boolId] && states[boolId].state === 'on';
+              const rawTime = states[timeId] ? String(states[timeId].state || '') : '';
+              const hhmm = rawTime.length >= 5 ? rawTime.slice(0, 5) : '--:--';
+              if (on) {
+                return `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(20,184,166,0.18);color:#2dd4bf;border:1px solid rgba(45,212,191,0.45);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;">
+                  <ha-icon icon="mdi:alarm-check" style="--mdc-icon-size:14px;"></ha-icon>${name} ${hhmm}
+                </span>`;
+              }
+              return `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(148,163,184,0.12);color:var(--secondary-text-color);border:1px solid rgba(148,163,184,0.22);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;">
+                <ha-icon icon="mdi:alarm-off" style="--mdc-icon-size:14px;"></ha-icon>${name} 關閉
+              </span>`;
+            };
+            return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;">
+              ${renderAlarm('主臥', 'input_boolean.room1_alarm_enabled', 'input_datetime.room1_alarm_time')}
+              ${renderAlarm('哥哥', 'input_boolean.room2_alarm_enabled', 'input_datetime.room2_alarm_time')}
+              ${renderAlarm('弟弟', 'input_boolean.room3_alarm_enabled', 'input_datetime.room3_alarm_time')}
+            </div>`;
+          ]]]
+      styles:
+        card:
+        - padding: 11px 14px
+        - border-radius: 14px
+        - cursor: default
+        grid:
+        - grid-template-areas: '"summary"'
+        - grid-template-columns: 1fr
+        custom_fields:
+          summary:
+          - width: 100%
+          - text-align: left
+    - type: vertical-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: heading
+        heading: 平日鬧鐘（週一～五）
+        heading_style: subtitle
+        icon: mdi:alarm
+      - type: entities
+        show_header_toggle: false
+        entities:
+        - entity: input_boolean.room1_alarm_enabled
+          name: 主臥平日鬧鐘
+        - entity: input_datetime.room1_alarm_time
+          name: 主臥鬧鐘時間
+        - type: divider
+        - entity: input_boolean.room2_alarm_enabled
+          name: 哥哥房間平日鬧鐘
+        - entity: input_datetime.room2_alarm_time
+          name: 哥哥鬧鐘時間
+        - type: divider
+        - entity: input_boolean.room3_alarm_enabled
+          name: 弟弟房間平日鬧鐘
+        - entity: input_datetime.room3_alarm_time
+          name: 弟弟鬧鐘時間
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試主臥
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room1
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room1
+              test_mode: true
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試哥哥
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room2
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room2
+              test_mode: true
+        - type: tile
+          entity: script.bedroom_alarm_ring
+          name: 測試弟弟
+          icon: mdi:bell-ring-outline
+          color: teal
+          hide_state: true
+          tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room3
+              test_mode: true
+          icon_tap_action:
+            action: perform-action
+            perform_action: script.bedroom_alarm_ring
+            data:
+              room: room3
+              test_mode: true
 kiosk_mode:
   non_admin_settings:
     hide_sidebar: true

@@ -1,0 +1,67 @@
+id: kids_reminder_room3_laundry
+alias: 弟弟房 | 洗曬衣循環提醒
+description: 每 5 分鐘提醒弟弟房洗衣服或曬衣服，上限 12 輪（60 分鐘），遇家長關閉、進入睡眠或重啟 HA 自動停止
+triggers:
+- id: start
+  trigger: state
+  entity_id: input_boolean.room3_laundry_reminder
+  to: 'on'
+- id: stop
+  trigger: state
+  entity_id: input_boolean.room3_laundry_reminder
+  to: 'off'
+- id: sleep_on
+  trigger: state
+  entity_id: input_boolean.room3_sleep
+  to: 'on'
+- id: ha_start
+  trigger: homeassistant
+  event: start
+actions:
+- choose:
+  - conditions:
+    - condition: trigger
+      id:
+      - stop
+      - sleep_on
+      - ha_start
+    sequence:
+    - if:
+      - condition: state
+        entity_id: input_boolean.room3_laundry_reminder
+        state: 'on'
+      then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.room3_laundry_reminder
+  - conditions:
+    - condition: trigger
+      id: start
+    sequence:
+    - if:
+      - condition: state
+        entity_id: input_boolean.room3_sleep
+        state: 'on'
+      then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.room3_laundry_reminder
+      else:
+      - repeat:
+          count: 12
+          sequence:
+          - condition: state
+            entity_id: input_boolean.room3_laundry_reminder
+            state: 'on'
+          - condition: state
+            entity_id: input_boolean.room3_sleep
+            state: 'off'
+          - action: script.kids_room_speak
+            data:
+              target: room3
+              message: 提醒一下，該去洗衣服或曬衣服囉！
+          - delay: 00:05:00
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.room3_laundry_reminder
+mode: restart

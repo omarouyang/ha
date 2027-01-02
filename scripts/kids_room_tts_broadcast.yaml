@@ -1,0 +1,25 @@
+alias: 即時輸入文字廣播
+description: 讀取 input_text.kids_tts_message 與廣播對象後立即念出並清空輸入框（含 500ms 等待前端失焦提交）
+icon: mdi:message-text-fast-outline
+mode: single
+sequence:
+- alias: 等待前端輸入框失焦提交
+  delay:
+    milliseconds: 500
+- variables:
+    msg: '{{ states(''input_text.kids_tts_message'') | string | trim }}'
+    target: '{{ states(''input_select.kids_tts_target'') }}'
+- alias: 確認文字非空白
+  condition: template
+  value_template: '{{ msg != '''' }}'
+- alias: 立即清空輸入框
+  action: input_text.set_value
+  target:
+    entity_id: input_text.kids_tts_message
+  data:
+    value: ''
+- alias: 送出廣播
+  action: script.kids_room_speak
+  data:
+    target: '{{ target }}'
+    message: '{{ msg }}'

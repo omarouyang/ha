@@ -17,14 +17,9 @@ fields:
 sequence:
 - variables:
     req_mode: '{{ mode_override | default(''auto'') }}'
-    should_work_on: >-
-      {% if req_mode == 'work_on' %}
-        true
-      {% elif req_mode == 'follow_living' %}
-        false
-      {% else %}
-        {{ is_state('sensor.work', '有人') and is_state('light.work_group', 'on') and is_state('input_boolean.home_away_mode', 'off') }}
-      {% endif %}
+    should_work_on: "{% if req_mode == 'work_on' %}\n  true\n{% elif req_mode == 'follow_living' %}\n  false\n{% else %}\n\
+      \  {{ is_state('sensor.work', '有人') and is_state('light.work_group', 'on') and is_state('input_boolean.home_away_mode',\
+      \ 'off') }}\n{% endif %}"
     living_main_lights:
     - light.seomsh_cn_2000009080_wy0a01_s_2
     - light.seomsh_cn_2000017128_wy0a01_s_2
@@ -41,26 +36,17 @@ sequence:
     - light.lemesh_cn_2002234933_wy0d02_s_2
     - light.lemesh_cn_2002243945_wy0d02_s_2
     living_main_on: '{{ expand(living_main_lights) | selectattr(''state'', ''eq'', ''on'') | list | length > 0 }}'
-    living_movie_on: '{{ is_state(''input_boolean.living_movie_mode_active'', ''on'') and (is_state(''light.zhunen_cn_2042347611_wy0a01_s_2'', ''on'') or is_state(''light.ftd_cn_1129959085_nomain_s_2'', ''on'')) }}'
-    living_brightness_pct: >-
-      {% set is_day = 6 <= now().hour < 19 %}
-      {% set fallback = states('input_number.mi_brightness_reading') | int(95) if is_day else states('input_number.mi_brightness_reading_evening') | int(75) %}
-      {% set on_br = expand(living_main_lights) | selectattr('state', 'eq', 'on') | map(attribute='attributes.brightness') | select('number') | list %}
-      {% if on_br | length > 0 %}
-        {% set pct = (on_br[0] / 255 * 100) | round | int %}
-        {{ [1, [100, pct] | min] | max }}
-      {% else %}
-        {{ fallback }}
-      {% endif %}
-    living_kelvin: >-
-      {% set is_day = 6 <= now().hour < 19 %}
-      {% set fallback = states('input_number.mi_kelvin_reading') | int(4800) if is_day else states('input_number.mi_kelvin_reading_evening') | int(4000) %}
-      {% set on_k = expand(living_main_lights) | selectattr('state', 'eq', 'on') | map(attribute='attributes.color_temp_kelvin') | select('number') | list %}
-      {% if on_k | length > 0 %}
-        {{ on_k[0] | int }}
-      {% else %}
-        {{ fallback }}
-      {% endif %}
+    living_movie_on: '{{ is_state(''input_boolean.living_movie_mode_active'', ''on'') and (is_state(''light.zhunen_cn_2042347611_wy0a01_s_2'',
+      ''on'') or is_state(''light.ftd_cn_1129959085_nomain_s_2'', ''on'')) }}'
+    living_brightness_pct: "{% set is_day = 6 <= now().hour < 19 %} {% set fallback = states('input_number.mi_brightness_reading')\
+      \ | int(95) if is_day else states('input_number.mi_brightness_reading_evening') | int(75) %} {% set on_br = expand(living_main_lights)\
+      \ | selectattr('state', 'eq', 'on') | map(attribute='attributes.brightness') | select('number') | list %} {% if on_br\
+      \ | length > 0 %}\n  {% set pct = (on_br[0] / 255 * 100) | round | int %}\n  {{ [1, [100, pct] | min] | max }}\n{% else\
+      \ %}\n  {{ fallback }}\n{% endif %}"
+    living_kelvin: "{% set is_day = 6 <= now().hour < 19 %} {% set fallback = states('input_number.mi_kelvin_reading') | int(4800)\
+      \ if is_day else states('input_number.mi_kelvin_reading_evening') | int(4000) %} {% set on_k = expand(living_main_lights)\
+      \ | selectattr('state', 'eq', 'on') | map(attribute='attributes.color_temp_kelvin') | select('number') | list %} {%\
+      \ if on_k | length > 0 %}\n  {{ on_k[0] | int }}\n{% else %}\n  {{ fallback }}\n{% endif %}"
 - choose:
   - alias: 工作區有人且開燈 → 保持客廳書桌條燈 100% / 5000K
     conditions:

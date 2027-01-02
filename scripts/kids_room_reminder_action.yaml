@@ -1,0 +1,139 @@
+alias: 小孩房日常提醒操作
+description: 處理洗曬衣／上床睡覺提醒的單次播報與 5 分鐘循環開關（含睡眠保護）
+icon: mdi:bell-ring-outline
+mode: parallel
+max: 5
+fields:
+  room:
+    name: 房間對象
+    required: true
+    selector:
+      select:
+        options:
+        - room2
+        - room3
+        - both
+  reminder_type:
+    name: 提醒類型
+    required: true
+    selector:
+      select:
+        options:
+        - laundry
+        - bedtime
+sequence:
+- variables:
+    is_laundry: '{{ reminder_type == ''laundry'' }}'
+    repeat_bool: '{{ ''input_boolean.kids_laundry_repeat'' if is_laundry else ''input_boolean.kids_bedtime_repeat'' }}'
+    repeat_on: '{{ is_state(repeat_bool, ''on'') }}'
+    msg_text: '{{ ''提醒一下，該去洗衣服或曬衣服囉！'' if is_laundry else ''提醒一下，時間到了，該上床睡覺囉！'' }}'
+    r2_active: '{{ ''input_boolean.room2_laundry_reminder'' if is_laundry else ''input_boolean.room2_bedtime_reminder'' }}'
+    r3_active: '{{ ''input_boolean.room3_laundry_reminder'' if is_laundry else ''input_boolean.room3_bedtime_reminder'' }}'
+- choose:
+  - conditions:
+    - condition: template
+      value_template: '{{ room == ''room2'' }}'
+    sequence:
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ is_state(r2_active, ''on'') }}'
+        sequence:
+        - alias: 停止哥哥房循環提醒
+          action: input_boolean.turn_off
+          target:
+            entity_id: '{{ r2_active }}'
+      - conditions:
+        - condition: state
+          entity_id: input_boolean.room2_sleep
+          state: 'on'
+        sequence: []
+      - conditions:
+        - condition: template
+          value_template: '{{ repeat_on }}'
+        sequence:
+        - alias: 啟動哥哥房循環提醒
+          action: input_boolean.turn_on
+          target:
+            entity_id: '{{ r2_active }}'
+      default:
+      - alias: 哥哥房單次播報
+        action: script.kids_room_speak
+        data:
+          target: room2
+          message: '{{ msg_text }}'
+  - conditions:
+    - condition: template
+      value_template: '{{ room == ''room3'' }}'
+    sequence:
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ is_state(r3_active, ''on'') }}'
+        sequence:
+        - alias: 停止弟弟房循環提醒
+          action: input_boolean.turn_off
+          target:
+            entity_id: '{{ r3_active }}'
+      - conditions:
+        - condition: state
+          entity_id: input_boolean.room3_sleep
+          state: 'on'
+        sequence: []
+      - conditions:
+        - condition: template
+          value_template: '{{ repeat_on }}'
+        sequence:
+        - alias: 啟動弟弟房循環提醒
+          action: input_boolean.turn_on
+          target:
+            entity_id: '{{ r3_active }}'
+      default:
+      - alias: 弟弟房單次播報
+        action: script.kids_room_speak
+        data:
+          target: room3
+          message: '{{ msg_text }}'
+  - conditions:
+    - condition: template
+      value_template: '{{ room == ''both'' }}'
+    sequence:
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ is_state(r2_active, ''on'') and is_state(r3_active, ''on'') }}'
+        sequence:
+        - alias: 停止兩間房循環提醒
+          action: input_boolean.turn_off
+          target:
+            entity_id:
+            - '{{ r2_active }}'
+            - '{{ r3_active }}'
+      - conditions:
+        - condition: template
+          value_template: '{{ repeat_on }}'
+        sequence:
+        - if:
+          - condition: state
+            entity_id: input_boolean.room2_sleep
+            state: 'off'
+          then:
+          - alias: 啟動哥哥房循環提醒
+            action: input_boolean.turn_on
+            target:
+              entity_id: '{{ r2_active }}'
+        - if:
+          - condition: state
+            entity_id: input_boolean.room3_sleep
+            state: 'off'
+          then:
+          - alias: 啟動弟弟房循環提醒
+            action: input_boolean.turn_on
+            target:
+              entity_id: '{{ r3_active }}'
+      default:
+      - alias: 兩間一起單次播報
+        action: script.kids_room_speak
+        data:
+          target: both
+          message: '{{ msg_text }}'

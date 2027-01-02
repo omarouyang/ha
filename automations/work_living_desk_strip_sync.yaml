@@ -35,7 +35,8 @@ actions:
       entity_id: sensor.work
       state: 有人
     - condition: template
-      value_template: '{{ not (is_state(''light.ftd_cn_1129943717_nomain_s_2'', ''on'') and (state_attr(''light.ftd_cn_1129943717_nomain_s_2'', ''brightness'') | int(0) >= 245)) }}'
+      value_template: '{{ not (is_state(''light.ftd_cn_1129943717_nomain_s_2'', ''on'') and (state_attr(''light.ftd_cn_1129943717_nomain_s_2'',
+        ''brightness'') | int(0) >= 245)) }}'
     sequence:
     - action: script.sync_living_desk_strip
       data:

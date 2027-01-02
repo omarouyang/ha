@@ -1,0 +1,12 @@
+alias: 停止全部小孩房循環提醒
+description: 一次關閉哥哥房與弟弟房所有的洗曬衣與上床睡覺循環提醒
+icon: mdi:bell-off-outline
+mode: single
+sequence:
+- action: input_boolean.turn_off
+  target:
+    entity_id:
+    - input_boolean.room2_laundry_reminder
+    - input_boolean.room3_laundry_reminder
+    - input_boolean.room2_bedtime_reminder
+    - input_boolean.room3_bedtime_reminder

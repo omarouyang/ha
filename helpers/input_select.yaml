@@ -5,3 +5,10 @@
   - 電影
   - 睡眠
   - 關燈
+- id: kids_tts_target
+  name: 廣播對象
+  options:
+  - 哥哥
+  - 弟弟
+  - 兩間一起
+  icon: mdi:bullhorn-outline

@@ -1,0 +1,65 @@
+alias: 弟弟房床頭語音播報
+description: 睡眠模式關閉時，於弟弟房床頭開關播報語音，依字數動態等待播報完畢後自動還原原本音量
+icon: mdi:bullhorn
+mode: queued
+max: 5
+fields:
+  message:
+    name: 播報內容
+    description: 要念出的中文短句
+    required: true
+    selector:
+      text: {}
+  volume:
+    name: 播報音量
+    description: 播報時的暫時音量（0-100）
+    default: 50
+    selector:
+      number:
+        min: 10
+        max: 100
+        step: 5
+sequence:
+- alias: 睡眠保護與空白檢查
+  condition: template
+  value_template: '{{ is_state(''input_boolean.room3_sleep'', ''off'') and (message | default('''') | string | trim) != ''''
+    }}'
+- variables:
+    msg_text: '{{ message | string | trim }}'
+    vol_entity: number.xiaomi_cn_710431552_86v1_volume_p_2_1
+    notify_entity: notify.xiaomi_cn_710431552_86v1_play_text_a_5_3
+    has_vol: '{{ states(vol_entity) | is_number }}'
+    prev_vol: '{{ (states(vol_entity) | float(30)) | round(0) | int if has_vol else 30 }}'
+    target_vol: '{{ volume | default(50) | int(50) }}'
+    wait_sec: '{{ [([((msg_text | length) * 0.35 + 3) | round(0) | int, 5] | max), 18] | min }}'
+- if:
+  - condition: template
+    value_template: '{{ has_vol }}'
+  then:
+  - alias: 調高音量
+    action: number.set_value
+    target:
+      entity_id: '{{ vol_entity }}'
+    data:
+      value: '{{ target_vol | int }}'
+  - delay: 00:00:01
+- alias: 播報語音
+  action: notify.send_message
+  target:
+    entity_id: '{{ notify_entity }}'
+  data:
+    message: '{{ msg_text }}'
+- alias: 依字數等待播報完成
+  delay:
+    seconds: '{{ wait_sec | int }}'
+- if:
+  - condition: template
+    value_template: '{{ has_vol }}'
+  then:
+  - alias: 還原原本音量
+    action: number.set_value
+    target:
+      entity_id: '{{ vol_entity }}'
+    data:
+      value: '{{ prev_vol | int }}'
+  - delay: 00:00:01

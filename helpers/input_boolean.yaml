@@ -28,3 +28,21 @@
 - id: room3_sleep
   name: 弟弟房間睡眠模式
   icon: mdi:weather-night
+- id: kids_laundry_repeat
+  name: 洗曬衣提醒循環5分鐘
+  icon: mdi:repeat
+- id: kids_bedtime_repeat
+  name: 睡覺提醒循環5分鐘
+  icon: mdi:repeat
+- id: room2_laundry_reminder
+  name: 哥哥房洗曬衣提醒中
+  icon: mdi:washing-machine
+- id: room3_laundry_reminder
+  name: 弟弟房洗曬衣提醒中
+  icon: mdi:washing-machine
+- id: room2_bedtime_reminder
+  name: 哥哥房睡覺提醒中
+  icon: mdi:weather-night
+- id: room3_bedtime_reminder
+  name: 弟弟房睡覺提醒中
+  icon: mdi:weather-night

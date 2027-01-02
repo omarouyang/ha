@@ -1,0 +1,51 @@
+alias: 小孩房間語音廣播分派
+description: 依對象（哥哥／弟弟／兩間一起）平行派發至對應房間床頭開關播報腳本
+icon: mdi:bullhorn-outline
+mode: parallel
+max: 10
+fields:
+  target:
+    name: 廣播對象
+    required: true
+    selector:
+      select:
+        options:
+        - room2
+        - room3
+        - both
+        - 哥哥
+        - 弟弟
+        - 兩間一起
+  message:
+    name: 播報內容
+    required: true
+    selector:
+      text: {}
+  volume:
+    name: 播報音量
+    default: 50
+    selector:
+      number:
+        min: 10
+        max: 100
+        step: 5
+sequence:
+- parallel:
+  - if:
+    - condition: template
+      value_template: '{{ target in [''room2'', ''哥哥'', ''both'', ''兩間一起''] }}'
+    then:
+    - alias: 派發哥哥房播報
+      action: script.kids_room_speak_room2
+      data:
+        message: '{{ message }}'
+        volume: '{{ volume | default(50) | int(50) }}'
+  - if:
+    - condition: template
+      value_template: '{{ target in [''room3'', ''弟弟'', ''both'', ''兩間一起''] }}'
+    then:
+    - alias: 派發弟弟房播報
+      action: script.kids_room_speak_room3
+      data:
+        message: '{{ message }}'
+        volume: '{{ volume | default(50) | int(50) }}'

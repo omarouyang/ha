@@ -157,7 +157,7 @@ def export_all(client: HaClient):
             continue
         try:
             _, cfg = client.api("GET", f"/api/config/automation/config/{aid}")
-            fname = f"{aid}.yaml" if (aid.startswith(("migrated_", "bedroom_alarm_")) or (auto_dir / f"{aid}.yaml").exists()) else f"existing_{s['entity_id'].split('.', 1)[1]}.yaml"
+            fname = f"{aid}.yaml" if (aid.startswith(("migrated_", "bedroom_alarm_", "kids_reminder_")) or (auto_dir / f"{aid}.yaml").exists()) else f"existing_{s['entity_id'].split('.', 1)[1]}.yaml"
             (auto_dir / fname).write_text(dump_yaml(cfg), encoding="utf-8")
             exported_autos += 1
         except Exception as e:
@@ -217,7 +217,7 @@ def export_all(client: HaClient):
     dash_dir.mkdir(parents=True, exist_ok=True)
 
     with client.ws_session() as ws:
-        for htype in ("input_number", "input_boolean", "input_select", "input_datetime", "counter"):
+        for htype in ("input_number", "input_boolean", "input_select", "input_datetime", "input_text", "counter"):
             items = ws.call(f"{htype}/list")
             (helpers_dir / f"{htype}.yaml").write_text(dump_yaml(items), encoding="utf-8")
             print(f"Exported {len(items)} {htype} -> helpers/{htype}.yaml")

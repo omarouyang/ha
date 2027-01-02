@@ -1,0 +1,6 @@
+- id: kids_tts_message
+  name: 即時廣播內容
+  min: 0
+  max: 200
+  mode: text
+  icon: mdi:message-text-outline

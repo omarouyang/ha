@@ -1,0 +1,18 @@
+alias: 常用快捷語音廣播
+description: 依目前選擇的廣播對象（input_select.kids_tts_target）單次播報常用短句
+icon: mdi:account-voice
+mode: parallel
+max: 5
+fields:
+  message:
+    name: 播報內容
+    required: true
+    selector:
+      text: {}
+sequence:
+- variables:
+    target: '{{ states(''input_select.kids_tts_target'') }}'
+- action: script.kids_room_speak
+  data:
+    target: '{{ target }}'
+    message: '{{ message }}'
